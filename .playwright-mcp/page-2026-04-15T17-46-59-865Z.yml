@@ -1,0 +1,176 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "Cerebrovita ana sayfa" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - img "Cerebrovita" [ref=e6]
+      - navigation [ref=e7]:
+        - link "Blog" [ref=e8] [cursor=pointer]:
+          - /url: /blog
+        - generic [ref=e9]:
+          - button "Kategoriler" [ref=e10] [cursor=pointer]:
+            - text: Kategoriler
+            - img [ref=e11]
+          - generic:
+            - generic:
+              - link "Bilişsel Destek":
+                - /url: /kategori/bilissel-destek
+        - link "Canlı Yayınlar" [ref=e13] [cursor=pointer]:
+          - /url: /videolar
+          - img [ref=e14]
+          - text: Canlı Yayınlar
+        - link "Hakkımızda" [ref=e17] [cursor=pointer]:
+          - /url: /hakkimizda
+        - link "İletişim" [ref=e18] [cursor=pointer]:
+          - /url: /iletisim
+      - generic [ref=e19]:
+        - link "Giriş Yap" [ref=e20] [cursor=pointer]:
+          - /url: /giris
+        - link "Üye Ol" [ref=e21] [cursor=pointer]:
+          - /url: /kayit
+  - main [ref=e22]:
+    - img "Kıril Yağı Nedir, Nasıl Kullanılır ve Faydaları" [ref=e24]
+    - generic [ref=e26]:
+      - navigation "breadcrumb" [ref=e28]:
+        - link "Anasayfa" [ref=e30] [cursor=pointer]:
+          - /url: /
+        - generic [ref=e31]:
+          - img [ref=e32]
+          - link "Blog" [ref=e34] [cursor=pointer]:
+            - /url: /blog
+        - generic [ref=e35]:
+          - img [ref=e36]
+          - link "Bilişsel Destek" [ref=e38] [cursor=pointer]:
+            - /url: /kategori/bilissel-destek
+        - generic [ref=e39]:
+          - img [ref=e40]
+          - generic [ref=e42]: Kıril Yağı Nedir, Nasıl Kullanılır ve Faydaları
+      - generic [ref=e43]:
+        - generic [ref=e44]: Bilişsel Destek
+        - heading "Kıril Yağı Nedir, Nasıl Kullanılır ve Faydaları" [level=1] [ref=e45]
+        - paragraph [ref=e46]: "\"Yeni nesil beyin besini\" olarak tanımlanan kıril yağının zihinsel ve fiziksel gelişimi destekleme rolü ele alınmaktadır."
+        - generic [ref=e47]:
+          - generic [ref=e48]:
+            - generic [ref=e49]: C
+            - generic [ref=e50]:
+              - generic [ref=e51]: Cerebrovita Ekibi
+              - generic [ref=e52]: Yazar
+          - generic [ref=e54]:
+            - img [ref=e55]
+            - text: 25 Mart 2026
+          - generic [ref=e58]:
+            - img [ref=e59]
+            - text: 1 dk okuma
+      - article [ref=e63]:
+        - paragraph [ref=e64]:
+          - text: Kıril yağı, Antarktika'nın temiz sularında yaşayan karides benzeri küçük deniz canlılarından (
+          - emphasis [ref=e65]: Euphausia superba
+          - text: ) elde edilen besin kaynağıdır. Vücudun üretemediği Omega-3 çoklu doymamış yağ asitleri (EPA ve DHA) bakımından zengindir.
+        - heading "Kıril Yağı Nedir ve Temel Bileşenleri Nelerdir?" [level=2] [ref=e66]
+        - list [ref=e67]:
+          - listitem [ref=e68]:
+            - strong [ref=e69]: "Fosfolipid Formunda EPA ve DHA:"
+            - text: Beyin dokusunun ve hücre zarlarının temel yapı taşı olan fosfolipidlere bağlı Omega-3.
+          - listitem [ref=e70]:
+            - strong [ref=e71]: "Astaksantin:"
+            - text: Doğadaki en güçlü antioksidanlardan biri olarak kabul edilen pigment.
+          - listitem [ref=e72]:
+            - strong [ref=e73]: "Kolin:"
+            - text: Sinir iletimi, beyin gelişimi ve hafıza fonksiyonları için kritik bileşen.
+        - heading "Balık Yağıyla Arasındaki Fark Nedir?" [level=2] [ref=e74]
+        - paragraph [ref=e75]:
+          - text: Balık yağında Omega-3 trigliserit formunda bulunurken, kıril yağında ağırlıklı olarak
+          - strong [ref=e76]: fosfolipid
+          - text: formundadır. Bu sayede hücre zarlarıyla yapısal uyum sağlayan kıril yağı, kana-beyin bariyerini aşarak beyne çok daha hızlı entegre olur. Suda çözünebilme özelliği sayesinde mide yanması veya reflü gibi şikayetlere yol açmaz.
+        - heading "Beyin Gelişimi ve Bilişsel Fonksiyonlar" [level=2] [ref=e77]
+        - paragraph [ref=e78]: Yapılan plasebo kontrollü klinik çalışmalar, kıril yağı takviyesinin çalışma belleği görevleri sırasında beynin prefrontal korteksini aktif hale getirdiğini göstermiştir. Beyindeki oksidatif stresi ve nöronal hücre ölümünü azaltarak hafıza ve öğrenme yetilerini korur.
+        - 'heading "Astaksantin: Güçlü Antioksidan Kalkanı" [level=2] [ref=e79]'
+        - paragraph [ref=e80]: E vitamininden yüzlerce kat daha güçlü bir antioksidan olan astaksantin, hücreleri serbest radikallerin zararlı etkilerinden korur ve formülasyonun oksitlenmesini doğal olarak engeller.
+      - generic [ref=e84]: — Son —
+      - generic [ref=e86]:
+        - generic [ref=e87]:
+          - paragraph [ref=e88]: Devam Et
+          - heading "Aynı kategoriden diğer yazılar" [level=2] [ref=e89]
+        - generic [ref=e90]:
+          - link "Safran Nedir? Bilişsel Destek Safran Nedir? Safranın safranal, crocin ve picrocrocin gibi bileşenleriyle ruh hali, zihinsel canlılık ve antioksidan destek üzerindeki potansiyelini özetleyen bir giriş rehberi. Cerebrovita Ekibi 30 Eylül 2025" [ref=e91] [cursor=pointer]:
+            - /url: /blog/safran-nedir
+            - img "Safran Nedir?" [ref=e93]
+            - generic [ref=e94]:
+              - generic [ref=e95]: Bilişsel Destek
+              - generic [ref=e96]:
+                - heading "Safran Nedir?" [level=3] [ref=e97]
+                - paragraph [ref=e98]: Safranın safranal, crocin ve picrocrocin gibi bileşenleriyle ruh hali, zihinsel canlılık ve antioksidan destek üzerindeki potansiyelini özetleyen bir giriş rehberi.
+              - generic [ref=e99]:
+                - generic [ref=e100]:
+                  - img [ref=e101]
+                  - text: Cerebrovita Ekibi
+                - generic [ref=e104]:
+                  - img [ref=e105]
+                  - text: 30 Eylül 2025
+          - 'link "Balık Yağı ve Omega-3: Aileler İçin Kapsamlı Bilimsel Rehber Bilişsel Destek Balık Yağı ve Omega-3: Aileler İçin Kapsamlı Bilimsel Rehber Omega-3''ün çocukların beyin gelişiminden kalp sağlığına kadar aile bireyleri için neden önemli olduğunu özetleyen kapsamlı bir giriş içeriği. Cerebrovita Ekibi 29 Eylül 2025" [ref=e107] [cursor=pointer]':
+            - /url: /blog/balik-yagi-ve-omega-3-aileler-icin-kapsamli-bilimsel-rehber
+            - 'img "Balık Yağı ve Omega-3: Aileler İçin Kapsamlı Bilimsel Rehber" [ref=e109]'
+            - generic [ref=e110]:
+              - generic [ref=e111]: Bilişsel Destek
+              - generic [ref=e112]:
+                - 'heading "Balık Yağı ve Omega-3: Aileler İçin Kapsamlı Bilimsel Rehber" [level=3] [ref=e113]'
+                - paragraph [ref=e114]: Omega-3'ün çocukların beyin gelişiminden kalp sağlığına kadar aile bireyleri için neden önemli olduğunu özetleyen kapsamlı bir giriş içeriği.
+              - generic [ref=e115]:
+                - generic [ref=e116]:
+                  - img [ref=e117]
+                  - text: Cerebrovita Ekibi
+                - generic [ref=e120]:
+                  - img [ref=e121]
+                  - text: 29 Eylül 2025
+          - 'link "Fosfatidilserin: Nedir, Nasıl Kullanılır ve Faydaları Bilişsel Destek Fosfatidilserin: Nedir, Nasıl Kullanılır ve Faydaları Sinir sistemi işleyişi için önemli olan fosfatidilserinin ne olduğu, nasıl kullanıldığı ve hangi başlıklarda öne çıktığına dair özet bir rehber. Cerebrovita Ekibi 29 Eylül 2025" [ref=e123] [cursor=pointer]':
+            - /url: /blog/fosfatidilserin
+            - 'img "Fosfatidilserin: Nedir, Nasıl Kullanılır ve Faydaları" [ref=e125]'
+            - generic [ref=e126]:
+              - generic [ref=e127]: Bilişsel Destek
+              - generic [ref=e128]:
+                - 'heading "Fosfatidilserin: Nedir, Nasıl Kullanılır ve Faydaları" [level=3] [ref=e129]'
+                - paragraph [ref=e130]: Sinir sistemi işleyişi için önemli olan fosfatidilserinin ne olduğu, nasıl kullanıldığı ve hangi başlıklarda öne çıktığına dair özet bir rehber.
+              - generic [ref=e131]:
+                - generic [ref=e132]:
+                  - img [ref=e133]
+                  - text: Cerebrovita Ekibi
+                - generic [ref=e136]:
+                  - img [ref=e137]
+                  - text: 29 Eylül 2025
+  - contentinfo [ref=e139]:
+    - generic [ref=e140]:
+      - generic [ref=e141]:
+        - paragraph [ref=e142]: Cerebrovita
+        - paragraph [ref=e143]: Bilimsel bilgi akışını sade, hızlı ve markaya yakın bir editorial deneyimle sunan blog altyapısı.
+      - generic [ref=e144]:
+        - paragraph [ref=e145]: Hızlı Linkler
+        - generic [ref=e146]:
+          - link "Blog" [ref=e147] [cursor=pointer]:
+            - /url: /blog
+          - link "Videolar" [ref=e148] [cursor=pointer]:
+            - /url: /videolar
+          - link "Hakkımızda" [ref=e149] [cursor=pointer]:
+            - /url: /hakkimizda
+          - link "İletişim" [ref=e150] [cursor=pointer]:
+            - /url: /iletisim
+      - generic [ref=e151]:
+        - paragraph [ref=e152]: Kategoriler
+        - link "Bilişsel Destek" [ref=e154] [cursor=pointer]:
+          - /url: /kategori/bilissel-destek
+      - generic [ref=e155]:
+        - paragraph [ref=e156]: İletişim
+        - generic [ref=e157]:
+          - paragraph [ref=e158]:
+            - img [ref=e159]
+            - text: İstanbul merkezli editorial altyapı
+          - paragraph [ref=e162]:
+            - img [ref=e163]
+            - text: info@cerebrovita.com
+          - paragraph [ref=e166]:
+            - img [ref=e167]
+            - text: +90 212 000 00 00
+    - generic [ref=e170]:
+      - paragraph [ref=e171]: © 2026 Cerebrovita Blog. Tüm hakları saklıdır.
+      - generic [ref=e172]:
+        - generic [ref=e173]: Gizlilik
+        - generic [ref=e174]: Kullanım Koşulları

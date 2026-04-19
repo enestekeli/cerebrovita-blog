@@ -1,0 +1,486 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic:
+      - link [ref=e3] [cursor=pointer]:
+        - /url: /
+        - img [ref=e4]
+      - generic [ref=e5]:
+        - generic [ref=e6]:
+          - list [ref=e7]:
+            - listitem [ref=e8]:
+              - link "E-Kütüphane" [ref=e9] [cursor=pointer]:
+                - /url: /medikal-yayinlar
+            - listitem [ref=e10]:
+              - link "Medikal Hesaplayıcılar" [ref=e11] [cursor=pointer]:
+                - /url: /medikal-hesaplayicilar
+            - listitem [ref=e12]:
+              - link "Canlı Yayınlar" [ref=e13] [cursor=pointer]:
+                - /url: https://live.nobelyum.com/
+            - listitem [ref=e14]:
+              - link [ref=e15] [cursor=pointer]:
+                - /url: https://www.nobelyum.com/vademecum
+                - img [ref=e16]
+          - list [ref=e17]:
+            - listitem [ref=e18]:
+              - link "Giriş Yap" [ref=e19] [cursor=pointer]:
+                - /url: /giris
+                - generic [ref=e20]: Giriş Yap
+            - listitem [ref=e21]:
+              - generic [ref=e23] [cursor=pointer]: Ara
+        - list [ref=e24]:
+          - listitem [ref=e25]:
+            - link "NOBEL İLAÇ" [ref=e26] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=e27]:
+            - link "GÜNCEL GELİŞMELER" [ref=e28] [cursor=pointer]:
+              - /url: /guncel-gelismeler
+          - listitem [ref=e29]:
+            - link "VİDEOLAR" [ref=e30] [cursor=pointer]:
+              - /url: /videolar
+          - listitem [ref=e31]:
+            - link "TEDAVİ ALANLARI" [ref=e32] [cursor=pointer]:
+              - /url: /tedavi-alanlari
+          - listitem [ref=e33]:
+            - link "ÜRÜNLER" [ref=e34] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=e35]:
+            - link "PODCASTLER" [ref=e36] [cursor=pointer]:
+              - /url: /podcastler
+          - listitem [ref=e37]:
+            - link "ECZACIDAN AL HABERİ" [ref=e38] [cursor=pointer]:
+              - /url: /eczacilara-ozel
+          - text: Menü
+  - text:                     
+  - textbox "Arama" [ref=e41]
+  - generic [ref=e43]:
+    - text: Güncel Hikayeler  
+    - generic [ref=e46]:
+      - generic [ref=e47]:
+        - link "nbl-omega-3-fish-and-krill-oil" [ref=e49] [cursor=pointer]:
+          - /url: https://www.nobelyum.com/nobel-tuketici-sagligi-urunleri/nbl-omega-3-fish-and-krill-oil
+          - img "nbl-omega-3-fish-and-krill-oil" [ref=e50]
+        - link "gynobiotic-slider-09072025" [ref=e52] [cursor=pointer]:
+          - /url: /nobel-tuketici-sagligi-urunleri/nbl-probiotic-gynobiotic
+          - img "gynobiotic-slider-09072025" [ref=e53]
+        - link "gebelikte-gizli-aclik-olusumu-onleme-yollari-slider" [ref=e55] [cursor=pointer]:
+          - /url: https://www.nobelyum.com/guncel-gelismeler/gebelikte-gizli-aclik-olusumu-onleme-yollari
+          - img "gebelikte-gizli-aclik-olusumu-onleme-yollari-slider" [ref=e56]
+        - link "okullardaki-enfeksiyonlara-onlem-slider" [ref=e58] [cursor=pointer]:
+          - /url: https://www.nobelyum.com/guncel-gelismeler/okullardaki-enfeksiyonlara-onlem
+          - img "okullardaki-enfeksiyonlara-onlem-slider" [ref=e59]
+      - button "Next slide" [ref=e60] [cursor=pointer]: 
+      - button "Previous slide" [disabled]: 
+      - generic [ref=e61]:
+        - button "Go to slide 1" [ref=e62] [cursor=pointer]
+        - button "Go to slide 2" [ref=e63] [cursor=pointer]
+        - button "Go to slide 3" [ref=e64] [cursor=pointer]
+        - button "Go to slide 4" [ref=e65] [cursor=pointer]
+    - generic [ref=e67]:
+      - heading "Güncel Gelişmeler" [level=1] [ref=e68]
+      - generic [ref=e69]:
+        - article [ref=e71]:
+          - link "Zona 042026 Zona Hastalığı (Gece Yanığı) Nedir? Nedenleri ve Belirtileri Nelerdir? Gece yanığı olarak da bilinen zona hastalığı nedir? Nedenleri nelerdir ve kimlerde görülür? Cevaplar bu içeriğimizde!":
+            - /url: /guncel-gelismeler/zona-hastaligi-nedir
+            - img "Zona 042026" [ref=e73] [cursor=pointer]
+            - generic [ref=e74] [cursor=pointer]:
+              - heading "Zona Hastalığı (Gece Yanığı) Nedir? Nedenleri ve Belirtileri Nelerdir?" [level=3] [ref=e75]
+              - paragraph [ref=e76]: Gece yanığı olarak da bilinen zona hastalığı nedir? Nedenleri nelerdir ve kimlerde görülür? Cevaplar bu içeriğimizde!
+        - generic [ref=e77]:
+          - heading "Öne Çıkanlar" [level=2] [ref=e78]
+          - article [ref=e79]:
+            - link " Emzirme 042026 Emzirmenin Faydaları ve Anne Sütünün Bebeğe Etkileri" [ref=e80] [cursor=pointer]:
+              - /url: /guncel-gelismeler/emzirmenin-faydalari-ve-anne-sutunun-bebege-etkileri
+              - text: 
+              - img "Emzirme 042026" [ref=e82]
+              - heading "Emzirmenin Faydaları ve Anne Sütünün Bebeğe Etkileri" [level=3] [ref=e84]
+          - article [ref=e85]:
+            - link " sicak-0406 Aşırı Sıcak İçecek Tüketiminin Sindirim Sistemine Etkileri" [ref=e86] [cursor=pointer]:
+              - /url: /guncel-gelismeler/asiri-sicak-icecek-tuketiminin-sindirim-sistemine-etkileri
+              - text: 
+              - img "sicak-0406" [ref=e88]
+              - heading "Aşırı Sıcak İçecek Tüketiminin Sindirim Sistemine Etkileri" [level=3] [ref=e90]
+          - article [ref=e91]:
+            - link " 20 20 20 kuralı 032026 Bilgisayar Göz Yorgunluğunu Bitirecek \"20-20-20\" Kuralı" [ref=e92] [cursor=pointer]:
+              - /url: /guncel-gelismeler/bilgisayar-goz-yorgunlugunu-bitirecek-20-20-20-kurali
+              - text: 
+              - img "20 20 20 kuralı 032026" [ref=e94]
+              - heading "Bilgisayar Göz Yorgunluğunu Bitirecek \"20-20-20\" Kuralı" [level=3] [ref=e96]
+          - article [ref=e97]:
+            - link " Hayır diyememe032026 Hayır Diyememe Sorununun 5 Fiziksel ve Psikolojik Etkisi" [ref=e98] [cursor=pointer]:
+              - /url: /guncel-gelismeler/hayir-diyememe-sorununun-5-fiziksel-psikolojik-etkisi
+              - text: 
+              - img "Hayır diyememe032026" [ref=e100]
+              - heading "Hayır Diyememe Sorununun 5 Fiziksel ve Psikolojik Etkisi" [level=3] [ref=e102]
+    - generic [ref=e104]:
+      - generic [ref=e105]:
+        - article [ref=e107]:
+          - link "buzlu-032026-guncelgelismeler Buzlu Suya Girmek Vücut İçin Yararlı mı Zararlı mı? 24.02.2026" [ref=e108] [cursor=pointer]:
+            - /url: /guncel-gelismeler/buzlu-suya-girmek-yararli-mi-zararli-mi
+            - img "buzlu-032026-guncelgelismeler" [ref=e110]
+            - generic [ref=e111]:
+              - heading "Buzlu Suya Girmek Vücut İçin Yararlı mı Zararlı mı?" [level=3] [ref=e112]
+              - generic [ref=e113]: 24.02.2026
+        - article [ref=e115]:
+          - link "detoks-022026-guncelgelismeler Haftada Bir Gün Dijital Detoks Yapmanız İçin 5 Neden 23.02.2026" [ref=e116] [cursor=pointer]:
+            - /url: /guncel-gelismeler/dijital-detoks
+            - img "detoks-022026-guncelgelismeler" [ref=e118]
+            - generic [ref=e119]:
+              - heading "Haftada Bir Gün Dijital Detoks Yapmanız İçin 5 Neden" [level=3] [ref=e120]
+              - generic [ref=e121]: 23.02.2026
+        - article [ref=e123]:
+          - link "sivrisinek-012026-guncelgelismeler Sivrisinekler Bazı İnsanları Neden Daha Çok Isırır? 11.02.2026" [ref=e124] [cursor=pointer]:
+            - /url: /guncel-gelismeler/sivrisinekler-bazi-insanlari-neden-daha-cok-isirir
+            - img "sivrisinek-012026-guncelgelismeler" [ref=e126]
+            - generic [ref=e127]:
+              - heading "Sivrisinekler Bazı İnsanları Neden Daha Çok Isırır?" [level=3] [ref=e128]
+              - generic [ref=e129]: 11.02.2026
+        - article [ref=e131]:
+          - link "seker-012026-guncelgelismeler Şeker Tüketmeyi Bıraktığınızda Vücudunuzda Neler Değişir? 11.02.2026" [ref=e132] [cursor=pointer]:
+            - /url: /guncel-gelismeler/seker-tuketmeyi-biraktiginizda-vucudunuzda-neler-degisir
+            - img "seker-012026-guncelgelismeler" [ref=e134]
+            - generic [ref=e135]:
+              - heading "Şeker Tüketmeyi Bıraktığınızda Vücudunuzda Neler Değişir?" [level=3] [ref=e136]
+              - generic [ref=e137]: 11.02.2026
+        - article [ref=e139]:
+          - link "ciplak-032026-guncelgelismeler Çıplak Ayakla Yürümenin Vücuda Etkileri 06.03.2026" [ref=e140] [cursor=pointer]:
+            - /url: /guncel-gelismeler/ciplak-ayakla-yurumenin-vucuda-etkileri
+            - img "ciplak-032026-guncelgelismeler" [ref=e142]
+            - generic [ref=e143]:
+              - heading "Çıplak Ayakla Yürümenin Vücuda Etkileri" [level=3] [ref=e144]
+              - generic [ref=e145]: 06.03.2026
+        - article [ref=e147]:
+          - 'link "hafiza-032026-guncelgelismeler Hafızanızı Güçlendirmenin En Garip Yolu: Yumruk Sıkmak! 06.03.2026" [ref=e148] [cursor=pointer]':
+            - /url: /guncel-gelismeler/hafizanizi-guclendirmenin-en-garip-yolu-yumruk-sikmak
+            - img "hafiza-032026-guncelgelismeler" [ref=e150]
+            - generic [ref=e151]:
+              - 'heading "Hafızanızı Güçlendirmenin En Garip Yolu: Yumruk Sıkmak!" [level=3] [ref=e152]'
+              - generic [ref=e153]: 06.03.2026
+        - article [ref=e155]:
+          - link "aninden ayağa kalkma 032026 Aniden Ayağa Kalkınca Göz Kararması Neden Olur? 06.03.2026" [ref=e156] [cursor=pointer]:
+            - /url: /guncel-gelismeler/aniden-ayaga-kalkinca-goz-kararmasi-neden-olur
+            - img "aninden ayağa kalkma 032026" [ref=e158]
+            - generic [ref=e159]:
+              - heading "Aniden Ayağa Kalkınca Göz Kararması Neden Olur?" [level=3] [ref=e160]
+              - generic [ref=e161]: 06.03.2026
+        - article [ref=e163]:
+          - link "kendi kendine konuşmak 032026 Kendi Kendine Konuşmak Bir Hastalık mı, Yoksa Zeka Belirtisi mi? 06.03.2026" [ref=e164] [cursor=pointer]:
+            - /url: /guncel-gelismeler/kendi-kendine-konusmak-hastalik-mi-yoksa-zeka-belirtisi-mi
+            - img "kendi kendine konuşmak 032026" [ref=e166]
+            - generic [ref=e167]:
+              - heading "Kendi Kendine Konuşmak Bir Hastalık mı, Yoksa Zeka Belirtisi mi?" [level=3] [ref=e168]
+              - generic [ref=e169]: 06.03.2026
+        - article [ref=e171]:
+          - link "yalnizlik-032026-guncelgelismeler Yalnızlık Bağışıklık Sistemini Zayıflatır mı? 24.02.2026" [ref=e172] [cursor=pointer]:
+            - /url: /guncel-gelismeler/yalnizlik-bagisiklik-sistemini-zayiflatir-mi
+            - img "yalnizlik-032026-guncelgelismeler" [ref=e174]
+            - generic [ref=e175]:
+              - heading "Yalnızlık Bağışıklık Sistemini Zayıflatır mı?" [level=3] [ref=e176]
+              - generic [ref=e177]: 24.02.2026
+        - article [ref=e179]:
+          - link "yumurta-022026-guncelgelismeler Günde 1-2 Yumurta Yemenin Vücuttaki 8 Bilinen Etkisi 24.02.2026" [ref=e180] [cursor=pointer]:
+            - /url: /guncel-gelismeler/yumurta-yemenin-vucuttaki-8-bilinen-etkisi
+            - img "yumurta-022026-guncelgelismeler" [ref=e182]
+            - generic [ref=e183]:
+              - heading "Günde 1-2 Yumurta Yemenin Vücuttaki 8 Bilinen Etkisi" [level=3] [ref=e184]
+              - generic [ref=e185]: 24.02.2026
+        - article [ref=e187]:
+          - link "geceyemek-022026-guncelgelismeler Gece Yemek Yemek Gerçekten Kilo Aldırır mı? 24.02.2026" [ref=e188] [cursor=pointer]:
+            - /url: /guncel-gelismeler/gece-yemek-yemek-kilo-aldirir-mi
+            - img "geceyemek-022026-guncelgelismeler" [ref=e190]
+            - generic [ref=e191]:
+              - heading "Gece Yemek Yemek Gerçekten Kilo Aldırır mı?" [level=3] [ref=e192]
+              - generic [ref=e193]: 24.02.2026
+        - article [ref=e195]:
+          - link "buzlu-032026-guncelgelismeler Buzlu Suya Girmek Vücut İçin Yararlı mı Zararlı mı? 24.02.2026" [ref=e196] [cursor=pointer]:
+            - /url: /guncel-gelismeler/buzlu-suya-girmek-yararli-mi-zararli-mi
+            - img "buzlu-032026-guncelgelismeler" [ref=e198]
+            - generic [ref=e199]:
+              - heading "Buzlu Suya Girmek Vücut İçin Yararlı mı Zararlı mı?" [level=3] [ref=e200]
+              - generic [ref=e201]: 24.02.2026
+        - article [ref=e203]:
+          - link "detoks-022026-guncelgelismeler Haftada Bir Gün Dijital Detoks Yapmanız İçin 5 Neden 23.02.2026" [ref=e204] [cursor=pointer]:
+            - /url: /guncel-gelismeler/dijital-detoks
+            - img "detoks-022026-guncelgelismeler" [ref=e206]
+            - generic [ref=e207]:
+              - heading "Haftada Bir Gün Dijital Detoks Yapmanız İçin 5 Neden" [level=3] [ref=e208]
+              - generic [ref=e209]: 23.02.2026
+        - article [ref=e211]:
+          - link "sivrisinek-012026-guncelgelismeler Sivrisinekler Bazı İnsanları Neden Daha Çok Isırır? 11.02.2026" [ref=e212] [cursor=pointer]:
+            - /url: /guncel-gelismeler/sivrisinekler-bazi-insanlari-neden-daha-cok-isirir
+            - img "sivrisinek-012026-guncelgelismeler" [ref=e214]
+            - generic [ref=e215]:
+              - heading "Sivrisinekler Bazı İnsanları Neden Daha Çok Isırır?" [level=3] [ref=e216]
+              - generic [ref=e217]: 11.02.2026
+        - article [ref=e219]:
+          - link "seker-012026-guncelgelismeler Şeker Tüketmeyi Bıraktığınızda Vücudunuzda Neler Değişir? 11.02.2026" [ref=e220] [cursor=pointer]:
+            - /url: /guncel-gelismeler/seker-tuketmeyi-biraktiginizda-vucudunuzda-neler-degisir
+            - img "seker-012026-guncelgelismeler" [ref=e222]
+            - generic [ref=e223]:
+              - heading "Şeker Tüketmeyi Bıraktığınızda Vücudunuzda Neler Değişir?" [level=3] [ref=e224]
+              - generic [ref=e225]: 11.02.2026
+        - article [ref=e227]:
+          - link "ciplak-032026-guncelgelismeler Çıplak Ayakla Yürümenin Vücuda Etkileri 06.03.2026" [ref=e228] [cursor=pointer]:
+            - /url: /guncel-gelismeler/ciplak-ayakla-yurumenin-vucuda-etkileri
+            - img "ciplak-032026-guncelgelismeler" [ref=e230]
+            - generic [ref=e231]:
+              - heading "Çıplak Ayakla Yürümenin Vücuda Etkileri" [level=3] [ref=e232]
+              - generic [ref=e233]: 06.03.2026
+        - article [ref=e235]:
+          - 'link "hafiza-032026-guncelgelismeler Hafızanızı Güçlendirmenin En Garip Yolu: Yumruk Sıkmak! 06.03.2026" [ref=e236] [cursor=pointer]':
+            - /url: /guncel-gelismeler/hafizanizi-guclendirmenin-en-garip-yolu-yumruk-sikmak
+            - img "hafiza-032026-guncelgelismeler" [ref=e238]
+            - generic [ref=e239]:
+              - 'heading "Hafızanızı Güçlendirmenin En Garip Yolu: Yumruk Sıkmak!" [level=3] [ref=e240]'
+              - generic [ref=e241]: 06.03.2026
+        - article [ref=e243]:
+          - link "aninden ayağa kalkma 032026 Aniden Ayağa Kalkınca Göz Kararması Neden Olur? 06.03.2026" [ref=e244] [cursor=pointer]:
+            - /url: /guncel-gelismeler/aniden-ayaga-kalkinca-goz-kararmasi-neden-olur
+            - img "aninden ayağa kalkma 032026" [ref=e246]
+            - generic [ref=e247]:
+              - heading "Aniden Ayağa Kalkınca Göz Kararması Neden Olur?" [level=3] [ref=e248]
+              - generic [ref=e249]: 06.03.2026
+        - article [ref=e251]:
+          - link "kendi kendine konuşmak 032026 Kendi Kendine Konuşmak Bir Hastalık mı, Yoksa Zeka Belirtisi mi? 06.03.2026" [ref=e252] [cursor=pointer]:
+            - /url: /guncel-gelismeler/kendi-kendine-konusmak-hastalik-mi-yoksa-zeka-belirtisi-mi
+            - img "kendi kendine konuşmak 032026" [ref=e254]
+            - generic [ref=e255]:
+              - heading "Kendi Kendine Konuşmak Bir Hastalık mı, Yoksa Zeka Belirtisi mi?" [level=3] [ref=e256]
+              - generic [ref=e257]: 06.03.2026
+      - button "Next slide" [ref=e258] [cursor=pointer]: 
+      - button "Previous slide" [ref=e259] [cursor=pointer]: 
+      - generic [ref=e260]:
+        - button "Go to slide 1" [ref=e261] [cursor=pointer]
+        - button "Go to slide 2" [ref=e262] [cursor=pointer]
+        - button "Go to slide 3" [ref=e263] [cursor=pointer]
+    - generic [ref=e265]:
+      - heading "Tedavi Alanları" [level=1] [ref=e266]
+      - generic [ref=e267]:
+        - generic [ref=e268]:
+          - generic [ref=e269]:
+            - generic [ref=e270]:
+              - img "içerik" [ref=e271]
+              - img "beyinicon" [ref=e272]
+            - generic [ref=e273]:
+              - heading "Merkezi Sinir Sistemi Hastalıkları" [level=3] [ref=e274]
+              - paragraph
+              - link "Detaylı Bilgi" [ref=e275] [cursor=pointer]:
+                - /url: /tedavi-alanlari/merkezi-sinir-sistemi-hastaliklari
+          - generic [ref=e276]:
+            - generic [ref=e277]:
+              - img "Onkolojik Hastalıklar" [ref=e278]
+              - img "onkolojiicon" [ref=e279]
+            - generic [ref=e280]:
+              - heading "Onkolojik Hastalıklar" [level=3] [ref=e281]
+              - paragraph
+              - link "Detaylı Bilgi" [ref=e282] [cursor=pointer]:
+                - /url: /tedavi-alanlari/onkolojik-hastaliklar
+          - generic [ref=e283]:
+            - generic [ref=e284]:
+              - img "Hematolojik Hastalıklar" [ref=e285]
+              - img "hematolojiicon" [ref=e286]
+            - generic [ref=e287]:
+              - heading "Hematolojik Hastalıklar" [level=3] [ref=e288]
+              - paragraph
+              - link "Detaylı Bilgi" [ref=e289] [cursor=pointer]:
+                - /url: /tedavi-alanlari/hematolojik-hastaliklar
+        - button "Next slide" [ref=e290] [cursor=pointer]: 
+        - button "Previous slide" [disabled]: 
+        - generic [ref=e291]:
+          - button "Go to slide 1" [ref=e292] [cursor=pointer]: Merkezi Sinir Sistemi Hastalıkları
+          - button "Go to slide 2" [ref=e293] [cursor=pointer]: Onkolojik Hastalıklar
+          - button "Go to slide 3" [ref=e294] [cursor=pointer]: Hematolojik Hastalıklar
+          - button "Go to slide 4" [ref=e295] [cursor=pointer]: Nadir Hastalıklar
+          - button "Go to slide 5" [ref=e296] [cursor=pointer]: Genito-Üriner Sistem Hastalıkları
+          - button "Go to slide 6" [ref=e297] [cursor=pointer]: Gastroenterolojik ve Hepatolojik Hastalıklar
+          - button "Go to slide 7" [ref=e298] [cursor=pointer]: Kas İskelet Sistemi Hastalıkları
+          - button "Go to slide 8" [ref=e299] [cursor=pointer]: Enfeksiyon Hastalıkları
+          - button "Go to slide 9" [ref=e300] [cursor=pointer]: Kardiovasküler Sistem Hastalıkları
+          - button "Go to slide 10" [ref=e301] [cursor=pointer]: Endokrinolojik Hastalıklar
+          - button "Go to slide 11" [ref=e302] [cursor=pointer]: Biyoteknoloji
+          - button "Go to slide 12" [ref=e303] [cursor=pointer]: Üst ve Alt Solunum Yolu Hastalıkları
+          - button "Go to slide 13" [ref=e304] [cursor=pointer]: Nefroloji
+          - button "Go to slide 14" [ref=e305] [cursor=pointer]: Hepatoloji
+          - button "Go to slide 15" [ref=e306] [cursor=pointer]: Üroloji
+          - button "Go to slide 16" [ref=e307] [cursor=pointer]: Kadın Hastalıkları ve Doğum
+          - button "Go to slide 17" [ref=e308] [cursor=pointer]: Erkek Cinsel Sağlığı
+    - generic [ref=e310]:
+      - heading "Ürünler" [level=1] [ref=e311]
+      - generic [ref=e312]:
+        - generic [ref=e313]:
+          - link "NBL Glucosamine Chondroitin Advanced" [ref=e315] [cursor=pointer]:
+            - /url: /nobel-tuketici-sagligi-urunleri/nbl-glucosamine-chondroitin-advanced
+            - img "NBL Glucosamine Chondroitin Advanced" [ref=e316]
+          - link "NBL Osteo Formula-01" [ref=e318] [cursor=pointer]:
+            - /url: /nobel-tuketici-sagligi-urunleri/nbl-osteo-formula
+            - img "NBL Osteo Formula-01" [ref=e319]
+          - link "NBL Probiotic ATP" [ref=e321] [cursor=pointer]:
+            - /url: /nobel-tuketici-sagligi-urunleri/nbl-probiotic-atp
+            - img "NBL Probiotic ATP" [ref=e322]
+          - link "GOLD" [ref=e324] [cursor=pointer]:
+            - /url: /nobel-tuketici-sagligi-urunleri/nbl-probiotic-gold
+            - img "GOLD" [ref=e325]
+          - link "nbl-omega-3-fish-and-krill-oil-urun" [ref=e327] [cursor=pointer]:
+            - /url: /nobel-tuketici-sagligi-urunleri/nbl-omega-3-fish-and-krill-oil
+            - img "nbl-omega-3-fish-and-krill-oil-urun" [ref=e328]
+          - link "GYNO" [ref=e330] [cursor=pointer]:
+            - /url: /nobel-tuketici-sagligi-urunleri/nbl-probiotic-gynobiotic
+            - img "GYNO" [ref=e331]
+          - link "NBL Alora" [ref=e333] [cursor=pointer]:
+            - /url: /nobel-tuketici-sagligi-urunleri/alora-ultra
+            - img "NBL Alora" [ref=e334]
+          - link "NBL Probiotic Kids" [ref=e336] [cursor=pointer]:
+            - /url: /nobel-tuketici-sagligi-urunleri/nbl-probiotic-kids
+            - img "NBL Probiotic Kids" [ref=e337]
+          - link "NBL Probiotic Comfort" [ref=e339] [cursor=pointer]:
+            - /url: /nobel-tuketici-sagligi-urunleri/nbl-probiotic-comfort
+            - img "NBL Probiotic Comfort" [ref=e340]
+          - link "NBL Probiotic Drop" [ref=e342] [cursor=pointer]:
+            - /url: /nobel-tuketici-sagligi-urunleri/nbl-probiotic-d-drop
+            - img "NBL Probiotic Drop" [ref=e343]
+          - link "Optima" [ref=e345] [cursor=pointer]:
+            - /url: /nobel-tuketici-sagligi-urunleri/nbl-probiotic-optima
+            - img "Optima" [ref=e346]
+          - link "PREGNA" [ref=e348] [cursor=pointer]:
+            - /url: /nobel-tuketici-sagligi-urunleri/nbl-pregna-omega
+            - img "PREGNA" [ref=e349]
+          - link "NBL Focus Formula" [ref=e351] [cursor=pointer]:
+            - /url: /nobel-tuketici-sagligi-urunleri/nbl-focus-formula
+            - img "NBL Focus Formula" [ref=e352]
+          - link "NBL Immuno Formula" [ref=e354] [cursor=pointer]:
+            - /url: /nobel-tuketici-sagligi-urunleri/nbl-immuno-formula
+            - img "NBL Immuno Formula" [ref=e355]
+          - link "NBL Probiotic D3 Drop" [ref=e357] [cursor=pointer]:
+            - /url: /nobel-tuketici-sagligi-urunleri/nbl-probiotic-d3-drop
+            - img "NBL Probiotic D3 Drop" [ref=e358]
+          - link "NBL Glucosamine Collagen Active" [ref=e360] [cursor=pointer]:
+            - /url: /nobel-tuketici-sagligi-urunleri/nbl-collagen-plus
+            - img "NBL Glucosamine Collagen Active" [ref=e361]
+          - link "NBL Glukozamin Kondroitin MSM" [ref=e363] [cursor=pointer]:
+            - /url: /nobel-tuketici-sagligi-urunleri/nbl-glukozamin-kondroitin-msm
+            - img "NBL Glukozamin Kondroitin MSM" [ref=e364]
+        - generic [ref=e365]:
+          - button "Go to slide 1" [ref=e366] [cursor=pointer]
+          - button "Go to slide 2" [ref=e367] [cursor=pointer]
+          - button "Go to slide 3" [ref=e368] [cursor=pointer]
+          - button "Go to slide 4" [ref=e369] [cursor=pointer]
+    - generic [ref=e371]:
+      - link "guncel" [ref=e372] [cursor=pointer]:
+        - /url: https://www.nobelyum.com/guncel-gelismeler
+        - img "guncel" [ref=e373]
+      - link "medicus-banner-02102023" [ref=e374] [cursor=pointer]:
+        - /url: https://www.nobelmedicus.com/tr/
+        - img "medicus-banner-02102023" [ref=e375]
+  - contentinfo [ref=e376]:
+    - generic [ref=e378]:
+      - generic [ref=e379]:
+        - img [ref=e380]
+        - link [ref=e381] [cursor=pointer]:
+          - /url: https://www.nobel.com.tr/
+          - img [ref=e382]
+      - generic [ref=e383]:
+        - link [ref=e384] [cursor=pointer]:
+          - /url: https://nblturkiye.com/
+          - img [ref=e385]
+        - link [ref=e386] [cursor=pointer]:
+          - /url: https://haltron.com.tr/
+          - img [ref=e387]
+      - list [ref=e388]:
+        - listitem [ref=e389]:
+          - link "MEDICUS" [ref=e390] [cursor=pointer]:
+            - /url: https://www.nobelmedicus.com/tr/
+        - listitem [ref=e391]:
+          - link "GÜNCEL GELİŞMELER" [ref=e392] [cursor=pointer]:
+            - /url: /guncel-gelismeler
+        - listitem [ref=e393]:
+          - link "MEDİKAL YAYINLAR" [ref=e394] [cursor=pointer]:
+            - /url: /medikal-yayinlar
+        - listitem [ref=e395]:
+          - link "TEDAVİ ALANLARI" [ref=e396] [cursor=pointer]:
+            - /url: /tedavi-alanlari
+        - listitem [ref=e397]:
+          - link "NOBEL FARMA ÜRÜNLERİ" [ref=e398] [cursor=pointer]:
+            - /url: /nobel-farma-urunleri
+        - listitem [ref=e399]:
+          - link "NOBEL TÜKETİCİ SAĞLIĞI ÜRÜNLERİ" [ref=e400] [cursor=pointer]:
+            - /url: /nobel-tuketici-sagligi-urunleri
+        - listitem [ref=e401]:
+          - link "TÜKETİCİ SAĞLIĞI" [ref=e402] [cursor=pointer]:
+            - /url: /tuketici-sagligi
+        - listitem [ref=e403]:
+          - link "BİZE ULAŞIN" [ref=e404] [cursor=pointer]:
+            - /url: /bize-ulasin
+      - list [ref=e405]:
+        - listitem [ref=e406]:
+          - link "E-Kütüphane" [ref=e407] [cursor=pointer]:
+            - /url: /medikal-yayinlar
+        - listitem [ref=e408]:
+          - link "Medikal Hesaplayıcılar" [ref=e409] [cursor=pointer]:
+            - /url: /medikal-hesaplayicilar
+        - listitem [ref=e410]:
+          - link "Canlı Yayınlar" [ref=e411] [cursor=pointer]:
+            - /url: https://live.nobelyum.com/
+        - listitem [ref=e412]:
+          - link [ref=e413] [cursor=pointer]:
+            - /url: https://www.nobelyum.com/vademecum
+      - generic [ref=e414]:
+        - list [ref=e415]:
+          - listitem [ref=e416]:
+            - link "Kullanım Koşulları" [ref=e417] [cursor=pointer]:
+              - /url: /kullanim-kosullari
+          - listitem [ref=e418]:
+            - link "Kişisel Verilerin Korunması" [ref=e419] [cursor=pointer]:
+              - /url: /kisisel-verilerin-korunmasi
+          - listitem [ref=e420]:
+            - link "Çerez Aydınlatma Metni" [ref=e421] [cursor=pointer]:
+              - /url: /cerez-aydinlatma-metni
+          - listitem [ref=e422]:
+            - link "Bilgi Güvenliği Politikası" [ref=e423] [cursor=pointer]:
+              - /url: /uploads/2021/05/bilgi-guvenligi-politikasi.pdf
+          - listitem [ref=e424]:
+            - link "SMM Aydınlatma Metni" [ref=e425] [cursor=pointer]:
+              - /url: /smm-aydinlatma-metni
+          - listitem [ref=e426]:
+            - link "Yan Etki Bildirimi" [ref=e427] [cursor=pointer]:
+              - /url: https://www.nobel.com.tr/yan-etki-bildirimi
+        - paragraph [ref=e428]: "© Nobelyum 2026 | Bu sitedeki bilgiler, bir hekim veya eczacıya danışmanın yerine geçemez. Daha fazla bilgi için bir hekime ve/veya eczacıya başvurunuz. Güncellenme Tarihi : 15.04.2026"
+    - generic [ref=e430]:
+      - generic [ref=e431]: Nobel İlaç | Bizi Takip Edin
+      - list [ref=e432]:
+        - listitem [ref=e433]:
+          - link "" [ref=e434] [cursor=pointer]:
+            - /url: https://www.facebook.com/Nobelilac
+            - generic [ref=e435]: 
+        - listitem [ref=e436]:
+          - link "" [ref=e437] [cursor=pointer]:
+            - /url: https://twitter.com/NobelIac
+            - generic [ref=e438]: 
+        - listitem [ref=e439]:
+          - link "" [ref=e440] [cursor=pointer]:
+            - /url: https://www.instagram.com/nobel_ilac/
+            - generic [ref=e441]: 
+        - listitem [ref=e442]:
+          - link "" [ref=e443] [cursor=pointer]:
+            - /url: https://www.youtube.com/channel/UCu4JuJIROuDx6s2u9ZY6wYQ
+            - generic [ref=e444]: 
+        - listitem [ref=e445]:
+          - link "" [ref=e446] [cursor=pointer]:
+            - /url: https://www.linkedin.com/company/nobel-ilac-a-s/
+            - generic [ref=e447]: 
+  - text: 
+  - generic [ref=e448]:
+    - img [ref=e449]
+    - paragraph [ref=e450]: Nobel İlaç’ın Sağlık Profesyonellerine Yönelik Dijital Platformu
+  - generic [ref=e452]:
+    - paragraph [ref=e454]:
+      - text: Size daha iyi bir kullanıcı deneyimi yaşatmak ve hizmetlerimizi geliştirmek adına, üçüncü taraflara ait olanlar da dahil olmak üzere çerezler ve benzeri teknolojilerden faydalanmaktayız.
+      - text: Ayrıntılı bilgi edinmek için
+      - link "Kişisel Verilerin Korunması ve İşlenmesi Politikamızı" [ref=e455] [cursor=pointer]:
+        - /url: /uploads/2026/01/kvkk-2026.pdf
+      - text: ile
+      - link "Çerez Aydınlatma Metni’ni" [ref=e456] [cursor=pointer]:
+        - /url: /cerez-aydinlatma-metni
+      - text: inceleyebilirsiniz.
+    - generic [ref=e458]:
+      - link "Çerez Ayarları" [ref=e459] [cursor=pointer]:
+        - /url: /cerez-aydinlatma-metni
+      - button "Çerezleri Kabul Et" [ref=e460] [cursor=pointer]

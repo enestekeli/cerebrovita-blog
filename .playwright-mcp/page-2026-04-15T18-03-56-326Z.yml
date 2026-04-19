@@ -1,0 +1,121 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - generic [ref=e4]:
+        - link "Cerebrovita ana sayfa" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img "Cerebrovita" [ref=e6]
+        - navigation [ref=e7]:
+          - link "Blog" [ref=e8] [cursor=pointer]:
+            - /url: /blog
+          - generic [ref=e9]:
+            - button "Kategoriler" [ref=e10] [cursor=pointer]:
+              - text: Kategoriler
+              - img [ref=e11]
+            - generic:
+              - generic:
+                - link "Bilişsel Destek":
+                  - /url: /kategori/bilissel-destek
+          - link "Canlı Yayınlar" [ref=e13] [cursor=pointer]:
+            - /url: /videolar
+            - img [ref=e14]
+            - text: Canlı Yayınlar
+          - link "Hakkımızda" [ref=e17] [cursor=pointer]:
+            - /url: /hakkimizda
+          - link "İletişim" [ref=e18] [cursor=pointer]:
+            - /url: /iletisim
+        - generic [ref=e19]:
+          - link "Giriş Yap" [ref=e20] [cursor=pointer]:
+            - /url: /giris
+          - link "Üye Ol" [ref=e21] [cursor=pointer]:
+            - /url: /kayit
+    - main [ref=e22]:
+      - generic [ref=e23]:
+        - generic [ref=e24]:
+          - generic [ref=e25]:
+            - paragraph [ref=e26]: Marka Hikayesi
+            - heading "Cerebrovita blogu bilimsel içeriği daha okunur hale getirmek için tasarlandı." [level=1] [ref=e27]
+            - paragraph [ref=e28]: Bu alan, markanın bilgi aktarımı ile editorial sunum arasında net bir köprü kurar. Kanıta dayalı sağlık bilgisini herkes için erişilebilir kılmak temel misyonumuzdur.
+            - paragraph [ref=e29]: Cerebrovita Blog; beslenme, vitamin, nöroloji ve genel sağlık başlıklarında içerikleri kategori odaklı bir yapıda sunar. Faz 2 ve sonrasında üyelik, profil ve rol bazlı deneyim bu platform üzerinden genişletilecektir.
+          - generic [ref=e30]:
+            - generic [ref=e31]:
+              - paragraph [ref=e32]: Bilimsel Doğruluk
+              - paragraph [ref=e33]: Her içerik, uzman hekim ve akademisyenlerin incelemesinden geçerek yayımlanır.
+            - generic [ref=e34]:
+              - paragraph [ref=e35]: Sade Anlatım
+              - paragraph [ref=e36]: Karmaşık tıbbi bilgiyi herkesin anlayabileceği bir dile çeviririz.
+            - generic [ref=e37]:
+              - paragraph [ref=e38]: Editöryal Bağımsızlık
+              - paragraph [ref=e39]: İçerik kararlarımız tamamen editoryal ilkelere dayanır; reklam baskısından bağımsızdır.
+        - generic [ref=e40]:
+          - generic [ref=e41]:
+            - img [ref=e43]
+            - paragraph [ref=e45]: 500+
+            - paragraph [ref=e46]: Bilimsel Makale
+          - generic [ref=e47]:
+            - img [ref=e49]
+            - paragraph [ref=e54]: "12"
+            - paragraph [ref=e55]: Uzman Yazar
+          - generic [ref=e56]:
+            - img [ref=e58]
+            - paragraph [ref=e62]: 50K+
+            - paragraph [ref=e63]: Aylık Okuyucu
+          - generic [ref=e64]:
+            - img [ref=e66]
+            - paragraph [ref=e69]: "8"
+            - paragraph [ref=e70]: Kategori
+    - contentinfo [ref=e71]:
+      - generic [ref=e72]:
+        - generic [ref=e73]:
+          - link "Cerebrovita Ana Sayfa" [ref=e74] [cursor=pointer]:
+            - /url: /
+            - img "Cerebrovita" [ref=e75]
+          - paragraph [ref=e76]: Bilimsel bilgi akışını sade, hızlı ve markaya yakın bir editoryal deneyimle sunan blog altyapısı.
+          - generic [ref=e77]:
+            - link "Instagram" [ref=e78] [cursor=pointer]:
+              - /url: https://instagram.com/cerebrovita
+              - img [ref=e79]
+            - link "LinkedIn" [ref=e81] [cursor=pointer]:
+              - /url: https://linkedin.com/company/cerebrovita
+              - img [ref=e82]
+            - link "X (Twitter)" [ref=e84] [cursor=pointer]:
+              - /url: https://x.com/cerebrovita
+              - img [ref=e85]
+            - link "YouTube" [ref=e87] [cursor=pointer]:
+              - /url: https://youtube.com/@cerebrovita
+              - img [ref=e88]
+        - generic [ref=e90]:
+          - paragraph [ref=e91]: Hızlı Linkler
+          - generic [ref=e92]:
+            - link "Blog" [ref=e93] [cursor=pointer]:
+              - /url: /blog
+            - link "Canlı Yayınlar" [ref=e94] [cursor=pointer]:
+              - /url: /videolar
+            - link "Hakkımızda" [ref=e95] [cursor=pointer]:
+              - /url: /hakkimizda
+            - link "İletişim" [ref=e96] [cursor=pointer]:
+              - /url: /iletisim
+        - generic [ref=e97]:
+          - paragraph [ref=e98]: Kategoriler
+          - link "Bilişsel Destek" [ref=e100] [cursor=pointer]:
+            - /url: /kategori/bilissel-destek
+        - generic [ref=e101]:
+          - paragraph [ref=e102]: İletişim
+          - generic [ref=e103]:
+            - paragraph [ref=e104]:
+              - img [ref=e105]
+              - text: İstanbul merkezli editoryal altyapı
+            - paragraph [ref=e108]:
+              - img [ref=e109]
+              - text: info@cerebrovita.com
+            - paragraph [ref=e112]:
+              - img [ref=e113]
+              - text: +90 212 000 00 00
+      - generic [ref=e116]:
+        - paragraph [ref=e117]: © 2026 Cerebrovita Blog. Tüm hakları saklıdır.
+        - generic [ref=e118]:
+          - link "Gizlilik" [ref=e119] [cursor=pointer]:
+            - /url: "#"
+          - link "Kullanım Koşulları" [ref=e120] [cursor=pointer]:
+            - /url: "#"
+  - alert [ref=e121]

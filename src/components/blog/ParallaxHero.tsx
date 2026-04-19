@@ -1,0 +1,33 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useState } from "react";
+
+export function ParallaxHero({ src, alt }: { src: string; alt: string }) {
+  const [scrollY, setScrollY] = useState(0);
+
+  useEffect(() => {
+    const attachListener = () => setScrollY(window.scrollY);
+    window.addEventListener("scroll", attachListener, { passive: true });
+    return () => window.removeEventListener("scroll", attachListener);
+  }, []);
+
+  return (
+    <div className="relative w-full overflow-hidden bg-[var(--color-primary)]" style={{ aspectRatio: "21/7" }}>
+      <div 
+        className="absolute inset-0 h-[120%] w-full"
+        style={{ transform: `translateY(${scrollY * 0.4}px)` }}
+      >
+        <Image
+          alt={alt}
+          className="object-cover"
+          fill
+          priority
+          sizes="100vw"
+          src={src}
+        />
+      </div>
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a]/70 via-[#0f172a]/20 to-transparent" />
+    </div>
+  );
+}

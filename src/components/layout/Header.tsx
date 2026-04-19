@@ -1,0 +1,115 @@
+import Image from "next/image";
+import Link from "next/link";
+import { getServerSession } from "next-auth";
+import { PlayCircle } from "lucide-react";
+import { UserMenu } from "@/components/auth/UserMenu";
+import { Container } from "@/components/layout/Container";
+import { CategoriesDropdown } from "@/components/layout/CategoriesDropdown";
+import { MobileMenu } from "@/components/layout/MobileMenu";
+import { authOptions } from "@/lib/auth";
+import { getCategories } from "@/lib/content";
+
+export async function Header() {
+  const [categories, session] = await Promise.all([getCategories(), getServerSession(authOptions)]);
+
+  const sessionUser = session?.user
+    ? {
+        name: session.user.name ?? "Kullanıcı",
+        role: session.user.role,
+      }
+    : null;
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-black/5 bg-white/80 backdrop-blur-lg">
+      <Container className="flex h-16 items-center justify-between gap-6">
+        <Link
+          aria-label="Cerebrovita ana sayfa"
+          className="relative block h-8 w-[160px] shrink-0"
+          href="/"
+        >
+          <Image
+            alt="Cerebrovita"
+            className="object-contain object-left"
+            fill
+            priority
+            sizes="160px"
+            src="/image_540.webp"
+          />
+        </Link>
+
+        <nav className="hidden items-center gap-6 md:flex">
+          <Link
+            className="group relative inline-flex items-center leading-none text-xs font-medium uppercase tracking-[0.16em] text-[var(--color-text-muted)] transition hover:text-[var(--color-primary)]"
+            href="/blog"
+          >
+            Blog
+            <span className="absolute -bottom-2.5 left-1/2 h-[2px] w-0 -translate-x-1/2 rounded-full bg-[var(--color-accent)] transition-all duration-300 group-hover:w-full" />
+          </Link>
+
+          <CategoriesDropdown
+            categories={categories.map((category) => ({
+              id: category.id,
+              name: category.name,
+              slug: category.slug,
+            }))}
+          />
+
+          <Link
+            className="group relative inline-flex items-center gap-1.5 leading-none text-xs font-medium uppercase tracking-[0.16em] text-[var(--color-text-muted)] transition hover:text-[var(--color-primary)]"
+            href="/videolar"
+          >
+            <PlayCircle className="h-3.5 w-3.5" />
+            Canlı Yayınlar
+            <span className="absolute -bottom-2.5 left-1/2 h-[2px] w-0 -translate-x-1/2 rounded-full bg-[var(--color-accent)] transition-all duration-300 group-hover:w-full" />
+          </Link>
+
+          <Link
+            className="group relative inline-flex items-center leading-none text-xs font-medium uppercase tracking-[0.16em] text-[var(--color-text-muted)] transition hover:text-[var(--color-primary)]"
+            href="/hakkimizda"
+          >
+            Hakkımızda
+            <span className="absolute -bottom-2.5 left-1/2 h-[2px] w-0 -translate-x-1/2 rounded-full bg-[var(--color-accent)] transition-all duration-300 group-hover:w-full" />
+          </Link>
+
+          <Link
+            className="group relative inline-flex items-center leading-none text-xs font-medium uppercase tracking-[0.16em] text-[var(--color-text-muted)] transition hover:text-[var(--color-primary)]"
+            href="/iletisim"
+          >
+            İletişim
+            <span className="absolute -bottom-2.5 left-1/2 h-[2px] w-0 -translate-x-1/2 rounded-full bg-[var(--color-accent)] transition-all duration-300 group-hover:w-full" />
+          </Link>
+        </nav>
+
+        <div className="hidden items-center gap-3 md:flex">
+          {sessionUser ? (
+            <UserMenu name={sessionUser.name} role={sessionUser.role} />
+          ) : (
+            <>
+              <Link
+                className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--color-text-muted)] transition hover:text-[var(--color-primary)]"
+                href="/giris"
+              >
+                Giriş Yap
+              </Link>
+              <Link
+                className="rounded-full bg-[var(--color-accent)] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-primary)] transition hover:bg-[var(--color-accent-dark)]"
+                href="/kayit"
+              >
+                Üye Ol
+              </Link>
+            </>
+          )}
+        </div>
+
+        <MobileMenu
+          categories={categories.map((category) => ({
+            id: category.id,
+            name: category.name,
+            slug: category.slug,
+          }))}
+          sessionUser={sessionUser}
+        />
+      </Container>
+    </header>
+  );
+}

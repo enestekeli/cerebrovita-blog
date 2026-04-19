@@ -1,0 +1,77 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "Cerebrovita ana sayfa" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - img "Cerebrovita" [ref=e6]
+      - navigation [ref=e7]:
+        - link "Blog" [ref=e8] [cursor=pointer]:
+          - /url: /blog
+        - generic [ref=e9]:
+          - button "Kategoriler" [ref=e10] [cursor=pointer]:
+            - text: Kategoriler
+            - img [ref=e11]
+          - generic:
+            - generic:
+              - link "Bilişsel Destek":
+                - /url: /kategori/bilissel-destek
+        - link "Canlı Yayınlar" [ref=e13] [cursor=pointer]:
+          - /url: /videolar
+          - img [ref=e14]
+          - text: Canlı Yayınlar
+        - link "Hakkımızda" [ref=e17] [cursor=pointer]:
+          - /url: /hakkimizda
+        - link "İletişim" [ref=e18] [cursor=pointer]:
+          - /url: /iletisim
+      - generic [ref=e19]:
+        - link "Giriş Yap" [ref=e20] [cursor=pointer]:
+          - /url: /giris
+        - link "Üye Ol" [ref=e21] [cursor=pointer]:
+          - /url: /kayit
+  - main [ref=e22]:
+    - generic [ref=e24]:
+      - paragraph [ref=e25]: Giris
+      - heading "Kimlik dogrulama arayuzu Faz 2’de tamamlanacak." [level=1] [ref=e26]
+      - paragraph [ref=e27]: NextAuth altyapisi kuruldu. Form ve hata akislari bir sonraki fazda bu ekranin uzerine eklenecek.
+      - generic [ref=e28]:
+        - link "Uye Ol" [ref=e29] [cursor=pointer]:
+          - /url: /kayit
+        - link "Bloga Don" [ref=e30] [cursor=pointer]:
+          - /url: /blog
+  - contentinfo [ref=e31]:
+    - generic [ref=e32]:
+      - generic [ref=e33]:
+        - paragraph [ref=e34]: Cerebrovita
+        - paragraph [ref=e35]: Bilimsel bilgi akışını sade, hızlı ve markaya yakın bir editorial deneyimle sunan blog altyapısı.
+      - generic [ref=e36]:
+        - paragraph [ref=e37]: Hızlı Linkler
+        - generic [ref=e38]:
+          - link "Blog" [ref=e39] [cursor=pointer]:
+            - /url: /blog
+          - link "Videolar" [ref=e40] [cursor=pointer]:
+            - /url: /videolar
+          - link "Hakkımızda" [ref=e41] [cursor=pointer]:
+            - /url: /hakkimizda
+          - link "İletişim" [ref=e42] [cursor=pointer]:
+            - /url: /iletisim
+      - generic [ref=e43]:
+        - paragraph [ref=e44]: Kategoriler
+        - link "Bilişsel Destek" [ref=e46] [cursor=pointer]:
+          - /url: /kategori/bilissel-destek
+      - generic [ref=e47]:
+        - paragraph [ref=e48]: İletişim
+        - generic [ref=e49]:
+          - paragraph [ref=e50]:
+            - img [ref=e51]
+            - text: İstanbul merkezli editorial altyapı
+          - paragraph [ref=e54]:
+            - img [ref=e55]
+            - text: info@cerebrovita.com
+          - paragraph [ref=e58]:
+            - img [ref=e59]
+            - text: +90 212 000 00 00
+    - generic [ref=e62]:
+      - paragraph [ref=e63]: © 2026 Cerebrovita Blog. Tüm hakları saklıdır.
+      - generic [ref=e64]:
+        - generic [ref=e65]: Gizlilik
+        - generic [ref=e66]: Kullanım Koşulları

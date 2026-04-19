@@ -1,0 +1,149 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "Cerebrovita ana sayfa" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - img "Cerebrovita" [ref=e6]
+      - navigation [ref=e7]:
+        - link "Blog" [ref=e8] [cursor=pointer]:
+          - /url: /blog
+        - generic [ref=e9]:
+          - button "Kategoriler" [ref=e10] [cursor=pointer]:
+            - text: Kategoriler
+            - img [ref=e11]
+          - generic:
+            - generic:
+              - link "Bilişsel Destek":
+                - /url: /kategori/bilissel-destek
+        - link "Canlı Yayınlar" [ref=e13] [cursor=pointer]:
+          - /url: /videolar
+          - img [ref=e14]
+          - text: Canlı Yayınlar
+        - link "Hakkımızda" [ref=e17] [cursor=pointer]:
+          - /url: /hakkimizda
+        - link "İletişim" [ref=e18] [cursor=pointer]:
+          - /url: /iletisim
+      - generic [ref=e19]:
+        - link "Giriş Yap" [ref=e20] [cursor=pointer]:
+          - /url: /giris
+        - link "Üye Ol" [ref=e21] [cursor=pointer]:
+          - /url: /kayit
+  - main [ref=e22]:
+    - generic [ref=e23]:
+      - generic [ref=e24]:
+        - paragraph [ref=e25]: Tüm Yazılar
+        - heading "Sağlık profesyonelleri için editorial blog akışı" [level=1] [ref=e26]
+        - paragraph [ref=e27]: Yayımlanmış tüm içerikler bu sayfada kategorilerden bağımsız olarak listelenir.
+      - generic [ref=e28]:
+        - link "Kıril Yağı Nedir, Nasıl Kullanılır ve Faydaları Bilişsel Destek Kıril Yağı Nedir, Nasıl Kullanılır ve Faydaları \"Yeni nesil beyin besini\" olarak tanımlanan kıril yağının zihinsel ve fiziksel gelişimi destekleme rolü ele alınmaktadır. Cerebrovita Ekibi 25 Mart 2026" [ref=e29] [cursor=pointer]:
+          - /url: /blog/kiril-yagi-nedir-nasil-kullanilir-ve-faydalari
+          - img "Kıril Yağı Nedir, Nasıl Kullanılır ve Faydaları" [ref=e31]
+          - generic [ref=e32]:
+            - generic [ref=e33]: Bilişsel Destek
+            - generic [ref=e34]:
+              - heading "Kıril Yağı Nedir, Nasıl Kullanılır ve Faydaları" [level=3] [ref=e35]
+              - paragraph [ref=e36]: "\"Yeni nesil beyin besini\" olarak tanımlanan kıril yağının zihinsel ve fiziksel gelişimi destekleme rolü ele alınmaktadır."
+            - generic [ref=e37]:
+              - generic [ref=e38]:
+                - img [ref=e39]
+                - text: Cerebrovita Ekibi
+              - generic [ref=e42]:
+                - img [ref=e43]
+                - text: 25 Mart 2026
+        - link "Safran Nedir? Bilişsel Destek Safran Nedir? Safranın safranal, crocin ve picrocrocin gibi bileşenleriyle ruh hali, zihinsel canlılık ve antioksidan destek üzerindeki potansiyelini özetleyen bir giriş rehberi. Cerebrovita Ekibi 30 Eylül 2025" [ref=e45] [cursor=pointer]:
+          - /url: /blog/safran-nedir
+          - img "Safran Nedir?" [ref=e47]
+          - generic [ref=e48]:
+            - generic [ref=e49]: Bilişsel Destek
+            - generic [ref=e50]:
+              - heading "Safran Nedir?" [level=3] [ref=e51]
+              - paragraph [ref=e52]: Safranın safranal, crocin ve picrocrocin gibi bileşenleriyle ruh hali, zihinsel canlılık ve antioksidan destek üzerindeki potansiyelini özetleyen bir giriş rehberi.
+            - generic [ref=e53]:
+              - generic [ref=e54]:
+                - img [ref=e55]
+                - text: Cerebrovita Ekibi
+              - generic [ref=e58]:
+                - img [ref=e59]
+                - text: 30 Eylül 2025
+        - 'link "Balık Yağı ve Omega-3: Aileler İçin Kapsamlı Bilimsel Rehber Bilişsel Destek Balık Yağı ve Omega-3: Aileler İçin Kapsamlı Bilimsel Rehber Omega-3''ün çocukların beyin gelişiminden kalp sağlığına kadar aile bireyleri için neden önemli olduğunu özetleyen kapsamlı bir giriş içeriği. Cerebrovita Ekibi 29 Eylül 2025" [ref=e61] [cursor=pointer]':
+          - /url: /blog/balik-yagi-ve-omega-3-aileler-icin-kapsamli-bilimsel-rehber
+          - 'img "Balık Yağı ve Omega-3: Aileler İçin Kapsamlı Bilimsel Rehber" [ref=e63]'
+          - generic [ref=e64]:
+            - generic [ref=e65]: Bilişsel Destek
+            - generic [ref=e66]:
+              - 'heading "Balık Yağı ve Omega-3: Aileler İçin Kapsamlı Bilimsel Rehber" [level=3] [ref=e67]'
+              - paragraph [ref=e68]: Omega-3'ün çocukların beyin gelişiminden kalp sağlığına kadar aile bireyleri için neden önemli olduğunu özetleyen kapsamlı bir giriş içeriği.
+            - generic [ref=e69]:
+              - generic [ref=e70]:
+                - img [ref=e71]
+                - text: Cerebrovita Ekibi
+              - generic [ref=e74]:
+                - img [ref=e75]
+                - text: 29 Eylül 2025
+        - 'link "Fosfatidilserin: Nedir, Nasıl Kullanılır ve Faydaları Bilişsel Destek Fosfatidilserin: Nedir, Nasıl Kullanılır ve Faydaları Sinir sistemi işleyişi için önemli olan fosfatidilserinin ne olduğu, nasıl kullanıldığı ve hangi başlıklarda öne çıktığına dair özet bir rehber. Cerebrovita Ekibi 29 Eylül 2025" [ref=e77] [cursor=pointer]':
+          - /url: /blog/fosfatidilserin
+          - 'img "Fosfatidilserin: Nedir, Nasıl Kullanılır ve Faydaları" [ref=e79]'
+          - generic [ref=e80]:
+            - generic [ref=e81]: Bilişsel Destek
+            - generic [ref=e82]:
+              - 'heading "Fosfatidilserin: Nedir, Nasıl Kullanılır ve Faydaları" [level=3] [ref=e83]'
+              - paragraph [ref=e84]: Sinir sistemi işleyişi için önemli olan fosfatidilserinin ne olduğu, nasıl kullanıldığı ve hangi başlıklarda öne çıktığına dair özet bir rehber.
+            - generic [ref=e85]:
+              - generic [ref=e86]:
+                - img [ref=e87]
+                - text: Cerebrovita Ekibi
+              - generic [ref=e90]:
+                - img [ref=e91]
+                - text: 29 Eylül 2025
+        - link "Sitikolin Nedir ve Ne İşe Yarar? Bilişsel Destek Sitikolin Nedir ve Ne İşe Yarar? Sitikolinin beyin enerji metabolizması, sinir iletimi ve bilişsel destek başlıklarında neden öne çıktığını anlatan özet giriş yazısı. Cerebrovita Ekibi 22 Eylül 2025" [ref=e93] [cursor=pointer]:
+          - /url: /blog/sitikolin
+          - img "Sitikolin Nedir ve Ne İşe Yarar?" [ref=e95]
+          - generic [ref=e96]:
+            - generic [ref=e97]: Bilişsel Destek
+            - generic [ref=e98]:
+              - heading "Sitikolin Nedir ve Ne İşe Yarar?" [level=3] [ref=e99]
+              - paragraph [ref=e100]: Sitikolinin beyin enerji metabolizması, sinir iletimi ve bilişsel destek başlıklarında neden öne çıktığını anlatan özet giriş yazısı.
+            - generic [ref=e101]:
+              - generic [ref=e102]:
+                - img [ref=e103]
+                - text: Cerebrovita Ekibi
+              - generic [ref=e106]:
+                - img [ref=e107]
+                - text: 22 Eylül 2025
+  - contentinfo [ref=e109]:
+    - generic [ref=e110]:
+      - generic [ref=e111]:
+        - paragraph [ref=e112]: Cerebrovita
+        - paragraph [ref=e113]: Bilimsel bilgi akışını sade, hızlı ve markaya yakın bir editorial deneyimle sunan blog altyapısı.
+      - generic [ref=e114]:
+        - paragraph [ref=e115]: Hızlı Linkler
+        - generic [ref=e116]:
+          - link "Blog" [ref=e117] [cursor=pointer]:
+            - /url: /blog
+          - link "Videolar" [ref=e118] [cursor=pointer]:
+            - /url: /videolar
+          - link "Hakkımızda" [ref=e119] [cursor=pointer]:
+            - /url: /hakkimizda
+          - link "İletişim" [ref=e120] [cursor=pointer]:
+            - /url: /iletisim
+      - generic [ref=e121]:
+        - paragraph [ref=e122]: Kategoriler
+        - link "Bilişsel Destek" [ref=e124] [cursor=pointer]:
+          - /url: /kategori/bilissel-destek
+      - generic [ref=e125]:
+        - paragraph [ref=e126]: İletişim
+        - generic [ref=e127]:
+          - paragraph [ref=e128]:
+            - img [ref=e129]
+            - text: İstanbul merkezli editorial altyapı
+          - paragraph [ref=e132]:
+            - img [ref=e133]
+            - text: info@cerebrovita.com
+          - paragraph [ref=e136]:
+            - img [ref=e137]
+            - text: +90 212 000 00 00
+    - generic [ref=e140]:
+      - paragraph [ref=e141]: © 2026 Cerebrovita Blog. Tüm hakları saklıdır.
+      - generic [ref=e142]:
+        - generic [ref=e143]: Gizlilik
+        - generic [ref=e144]: Kullanım Koşulları

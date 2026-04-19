@@ -1,0 +1,288 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "Cerebrovita ana sayfa" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - img "Cerebrovita" [ref=e6]
+      - navigation [ref=e7]:
+        - link "Blog" [ref=e8] [cursor=pointer]:
+          - /url: /blog
+        - generic [ref=e9]:
+          - button "Kategoriler" [ref=e10] [cursor=pointer]:
+            - text: Kategoriler
+            - img [ref=e11]
+          - generic:
+            - generic:
+              - link "Bilişsel Destek":
+                - /url: /kategori/bilissel-destek
+        - link "Canlı Yayınlar" [ref=e13] [cursor=pointer]:
+          - /url: /videolar
+          - img [ref=e14]
+          - text: Canlı Yayınlar
+        - link "Hakkımızda" [ref=e17] [cursor=pointer]:
+          - /url: /hakkimizda
+        - link "İletişim" [ref=e18] [cursor=pointer]:
+          - /url: /iletisim
+      - generic [ref=e19]:
+        - link "Giriş Yap" [ref=e20] [cursor=pointer]:
+          - /url: /giris
+        - link "Üye Ol" [ref=e21] [cursor=pointer]:
+          - /url: /kayit
+  - main [ref=e22]:
+    - generic [ref=e23]:
+      - generic [ref=e24]:
+        - generic [ref=e26]:
+          - generic [ref=e28]:
+            - img "Beyin sağlığını destekleyen içerikleri tek merkezde toplayın." [ref=e29]
+            - generic [ref=e32]:
+              - generic [ref=e33]: Cerebrovita Editör Seçimi
+              - heading "Beyin sağlığını destekleyen içerikleri tek merkezde toplayın." [level=1] [ref=e34]
+              - paragraph [ref=e35]: Nobel benzeri editorial yapı ile hekimler ve bilinçli okuyucular için düzenlenmiş içerik akışı.
+              - generic [ref=e36]:
+                - link "İçeriği Keşfet" [ref=e37] [cursor=pointer]:
+                  - /url: /blog
+                - link "İletişime Geç" [ref=e38] [cursor=pointer]:
+                  - /url: /iletisim
+          - generic [ref=e40]:
+            - img "Beslenme, vitamin ve nöroloji kategorilerini hızlı şekilde tarayın." [ref=e41]
+            - generic [ref=e44]:
+              - generic [ref=e45]: Cerebrovita Editör Seçimi
+              - heading "Beslenme, vitamin ve nöroloji kategorilerini hızlı şekilde tarayın." [level=1] [ref=e46]
+              - paragraph [ref=e47]: Kategori odaklı gezinme ve editör seçimleriyle doğru konuya daha kısa yoldan ulaşın.
+              - generic [ref=e48]:
+                - link "İçeriği Keşfet" [ref=e49] [cursor=pointer]:
+                  - /url: /kategori/genel-saglik
+                - link "İletişime Geç" [ref=e50] [cursor=pointer]:
+                  - /url: /iletisim
+          - generic [ref=e52]:
+            - img "Doktorlara özel video arşivine geçiş için güçlü bir giriş noktası." [ref=e53]
+            - generic [ref=e56]:
+              - generic [ref=e57]: Cerebrovita Editör Seçimi
+              - heading "Doktorlara özel video arşivine geçiş için güçlü bir giriş noktası." [level=1] [ref=e58]
+              - paragraph [ref=e59]: Blog ile video kütüphanesini aynı markasal dil içinde birleştiren public homepage akışı.
+              - generic [ref=e60]:
+                - link "İçeriği Keşfet" [ref=e61] [cursor=pointer]:
+                  - /url: /videolar
+                - link "İletişime Geç" [ref=e62] [cursor=pointer]:
+                  - /url: /iletisim
+        - generic [ref=e63]:
+          - generic [ref=e64]:
+            - button "Slide 1" [ref=e65] [cursor=pointer]
+            - button "Slide 2" [ref=e66] [cursor=pointer]
+            - button "Slide 3" [ref=e67] [cursor=pointer]
+          - generic [ref=e68]:
+            - button "Önceki slide" [ref=e69] [cursor=pointer]:
+              - img [ref=e70]
+            - button "Sonraki slide" [ref=e72] [cursor=pointer]:
+              - img [ref=e73]
+      - generic [ref=e75]:
+        - generic [ref=e77]:
+          - paragraph [ref=e78]: Öne Çıkanlar
+          - heading "Haftanın editör seçimi" [level=2] [ref=e79]
+        - generic [ref=e80]:
+          - link "Kıril Yağı Nedir, Nasıl Kullanılır ve Faydaları Bilişsel Destek Kıril Yağı Nedir, Nasıl Kullanılır ve Faydaları \"Yeni nesil beyin besini\" olarak tanımlanan kıril yağının zihinsel ve fiziksel gelişimi destekleme rolü ele alınmaktadır. C Cerebrovita Ekibi 25 Mart 2026" [ref=e82] [cursor=pointer]:
+            - /url: /blog/kiril-yagi-nedir-nasil-kullanilir-ve-faydalari
+            - img "Kıril Yağı Nedir, Nasıl Kullanılır ve Faydaları" [ref=e84]
+            - generic [ref=e86]:
+              - generic [ref=e87]: Bilişsel Destek
+              - heading "Kıril Yağı Nedir, Nasıl Kullanılır ve Faydaları" [level=3] [ref=e88]
+              - paragraph [ref=e89]: "\"Yeni nesil beyin besini\" olarak tanımlanan kıril yağının zihinsel ve fiziksel gelişimi destekleme rolü ele alınmaktadır."
+              - generic [ref=e90]:
+                - generic [ref=e91]:
+                  - generic [ref=e92]: C
+                  - text: Cerebrovita Ekibi
+                - generic [ref=e93]:
+                  - img [ref=e94]
+                  - text: 25 Mart 2026
+          - generic [ref=e96]:
+            - link "Safran Nedir? Bilişsel Destek Safran Nedir? Safranın safranal, crocin ve picrocrocin gibi bileşenleriyle ruh hali, zihinsel canlılık ve antioksidan destek üzerindeki potansiyelini özetleyen bir giriş rehberi. C Cerebrovita Ekibi 30 Eylül 2025" [ref=e97] [cursor=pointer]:
+              - /url: /blog/safran-nedir
+              - img "Safran Nedir?" [ref=e99]
+              - generic [ref=e100]:
+                - generic [ref=e101]: Bilişsel Destek
+                - generic [ref=e102]:
+                  - heading "Safran Nedir?" [level=3] [ref=e103]
+                  - paragraph [ref=e104]: Safranın safranal, crocin ve picrocrocin gibi bileşenleriyle ruh hali, zihinsel canlılık ve antioksidan destek üzerindeki potansiyelini özetleyen bir giriş rehberi.
+                - generic [ref=e105]:
+                  - generic [ref=e106]:
+                    - generic [ref=e107]: C
+                    - text: Cerebrovita Ekibi
+                  - generic [ref=e108]:
+                    - img [ref=e109]
+                    - text: 30 Eylül 2025
+            - 'link "Balık Yağı ve Omega-3: Aileler İçin Kapsamlı Bilimsel Rehber Bilişsel Destek Balık Yağı ve Omega-3: Aileler İçin Kapsamlı Bilimsel Rehber Omega-3''ün çocukların beyin gelişiminden kalp sağlığına kadar aile bireyleri için neden önemli olduğunu özetleyen kapsamlı bir giriş içeriği. C Cerebrovita Ekibi 29 Eylül 2025" [ref=e111] [cursor=pointer]':
+              - /url: /blog/balik-yagi-ve-omega-3-aileler-icin-kapsamli-bilimsel-rehber
+              - 'img "Balık Yağı ve Omega-3: Aileler İçin Kapsamlı Bilimsel Rehber" [ref=e113]'
+              - generic [ref=e114]:
+                - generic [ref=e115]: Bilişsel Destek
+                - generic [ref=e116]:
+                  - 'heading "Balık Yağı ve Omega-3: Aileler İçin Kapsamlı Bilimsel Rehber" [level=3] [ref=e117]'
+                  - paragraph [ref=e118]: Omega-3'ün çocukların beyin gelişiminden kalp sağlığına kadar aile bireyleri için neden önemli olduğunu özetleyen kapsamlı bir giriş içeriği.
+                - generic [ref=e119]:
+                  - generic [ref=e120]:
+                    - generic [ref=e121]: C
+                    - text: Cerebrovita Ekibi
+                  - generic [ref=e122]:
+                    - img [ref=e123]
+                    - text: 29 Eylül 2025
+            - 'link "Fosfatidilserin: Nedir, Nasıl Kullanılır ve Faydaları Bilişsel Destek Fosfatidilserin: Nedir, Nasıl Kullanılır ve Faydaları Sinir sistemi işleyişi için önemli olan fosfatidilserinin ne olduğu, nasıl kullanıldığı ve hangi başlıklarda öne çıktığına dair özet bir rehber. C Cerebrovita Ekibi 29 Eylül 2025" [ref=e125] [cursor=pointer]':
+              - /url: /blog/fosfatidilserin
+              - 'img "Fosfatidilserin: Nedir, Nasıl Kullanılır ve Faydaları" [ref=e127]'
+              - generic [ref=e128]:
+                - generic [ref=e129]: Bilişsel Destek
+                - generic [ref=e130]:
+                  - 'heading "Fosfatidilserin: Nedir, Nasıl Kullanılır ve Faydaları" [level=3] [ref=e131]'
+                  - paragraph [ref=e132]: Sinir sistemi işleyişi için önemli olan fosfatidilserinin ne olduğu, nasıl kullanıldığı ve hangi başlıklarda öne çıktığına dair özet bir rehber.
+                - generic [ref=e133]:
+                  - generic [ref=e134]:
+                    - generic [ref=e135]: C
+                    - text: Cerebrovita Ekibi
+                  - generic [ref=e136]:
+                    - img [ref=e137]
+                    - text: 29 Eylül 2025
+      - generic [ref=e139]:
+        - generic [ref=e140]:
+          - generic [ref=e141]:
+            - paragraph [ref=e142]: Son Yazılar
+            - heading "Güncel yayındaki içerikler" [level=2] [ref=e143]
+          - link "Tüm yazılar" [ref=e144] [cursor=pointer]:
+            - /url: /blog
+        - generic [ref=e145]:
+          - link "Kıril Yağı Nedir, Nasıl Kullanılır ve Faydaları Bilişsel Destek Kıril Yağı Nedir, Nasıl Kullanılır ve Faydaları \"Yeni nesil beyin besini\" olarak tanımlanan kıril yağının zihinsel ve fiziksel gelişimi destekleme rolü ele alınmaktadır. C Cerebrovita Ekibi 25 Mart 2026" [ref=e146] [cursor=pointer]:
+            - /url: /blog/kiril-yagi-nedir-nasil-kullanilir-ve-faydalari
+            - img "Kıril Yağı Nedir, Nasıl Kullanılır ve Faydaları" [ref=e148]
+            - generic [ref=e149]:
+              - generic [ref=e150]: Bilişsel Destek
+              - generic [ref=e151]:
+                - heading "Kıril Yağı Nedir, Nasıl Kullanılır ve Faydaları" [level=3] [ref=e152]
+                - paragraph [ref=e153]: "\"Yeni nesil beyin besini\" olarak tanımlanan kıril yağının zihinsel ve fiziksel gelişimi destekleme rolü ele alınmaktadır."
+              - generic [ref=e154]:
+                - generic [ref=e155]:
+                  - generic [ref=e156]: C
+                  - text: Cerebrovita Ekibi
+                - generic [ref=e157]:
+                  - img [ref=e158]
+                  - text: 25 Mart 2026
+          - link "Safran Nedir? Bilişsel Destek Safran Nedir? Safranın safranal, crocin ve picrocrocin gibi bileşenleriyle ruh hali, zihinsel canlılık ve antioksidan destek üzerindeki potansiyelini özetleyen bir giriş rehberi. C Cerebrovita Ekibi 30 Eylül 2025" [ref=e160] [cursor=pointer]:
+            - /url: /blog/safran-nedir
+            - img "Safran Nedir?" [ref=e162]
+            - generic [ref=e163]:
+              - generic [ref=e164]: Bilişsel Destek
+              - generic [ref=e165]:
+                - heading "Safran Nedir?" [level=3] [ref=e166]
+                - paragraph [ref=e167]: Safranın safranal, crocin ve picrocrocin gibi bileşenleriyle ruh hali, zihinsel canlılık ve antioksidan destek üzerindeki potansiyelini özetleyen bir giriş rehberi.
+              - generic [ref=e168]:
+                - generic [ref=e169]:
+                  - generic [ref=e170]: C
+                  - text: Cerebrovita Ekibi
+                - generic [ref=e171]:
+                  - img [ref=e172]
+                  - text: 30 Eylül 2025
+          - 'link "Balık Yağı ve Omega-3: Aileler İçin Kapsamlı Bilimsel Rehber Bilişsel Destek Balık Yağı ve Omega-3: Aileler İçin Kapsamlı Bilimsel Rehber Omega-3''ün çocukların beyin gelişiminden kalp sağlığına kadar aile bireyleri için neden önemli olduğunu özetleyen kapsamlı bir giriş içeriği. C Cerebrovita Ekibi 29 Eylül 2025" [ref=e174] [cursor=pointer]':
+            - /url: /blog/balik-yagi-ve-omega-3-aileler-icin-kapsamli-bilimsel-rehber
+            - 'img "Balık Yağı ve Omega-3: Aileler İçin Kapsamlı Bilimsel Rehber" [ref=e176]'
+            - generic [ref=e177]:
+              - generic [ref=e178]: Bilişsel Destek
+              - generic [ref=e179]:
+                - 'heading "Balık Yağı ve Omega-3: Aileler İçin Kapsamlı Bilimsel Rehber" [level=3] [ref=e180]'
+                - paragraph [ref=e181]: Omega-3'ün çocukların beyin gelişiminden kalp sağlığına kadar aile bireyleri için neden önemli olduğunu özetleyen kapsamlı bir giriş içeriği.
+              - generic [ref=e182]:
+                - generic [ref=e183]:
+                  - generic [ref=e184]: C
+                  - text: Cerebrovita Ekibi
+                - generic [ref=e185]:
+                  - img [ref=e186]
+                  - text: 29 Eylül 2025
+      - generic [ref=e188]:
+        - generic [ref=e189]:
+          - generic [ref=e190]:
+            - paragraph [ref=e191]: Kategori Şeridi
+            - heading "Konular arasında hızlı geçiş" [level=2] [ref=e192]
+          - link "Tüm yazılar" [ref=e193] [cursor=pointer]:
+            - /url: /blog
+        - link "B Bilişsel Destek Kategori yazılarını ve editör seçimlerini inceleyin." [ref=e195] [cursor=pointer]:
+          - /url: /kategori/bilissel-destek
+          - generic [ref=e196]: B
+          - heading "Bilişsel Destek" [level=3] [ref=e197]
+          - paragraph [ref=e198]: Kategori yazılarını ve editör seçimlerini inceleyin.
+      - generic [ref=e201]:
+        - generic [ref=e202]:
+          - generic [ref=e203]: Video Arşivi
+          - heading "Doktor üyeler için arşivlenmiş canlı yayın kütüphanesine erişim hazır." [level=2] [ref=e204]
+          - paragraph [ref=e205]: Cerebrovita'nın doktora özel içerik platformuna erişmek için üyeliğinizi oluşturun ve canlı yayın arşivinin tüm içeriklerinden yararlanın.
+          - generic [ref=e206]:
+            - link "Videoları İncele" [ref=e207] [cursor=pointer]:
+              - /url: /videolar
+              - img [ref=e208]
+              - text: Videoları İncele
+            - link "Üye Ol" [ref=e211] [cursor=pointer]:
+              - /url: /kayit
+              - img [ref=e212]
+              - text: Üye Ol
+        - generic [ref=e214]:
+          - generic [ref=e215]:
+            - img [ref=e217]
+            - paragraph [ref=e221]: Uzman hekimler tarafından hazırlanan içerikler
+          - generic [ref=e222]:
+            - img [ref=e224]
+            - paragraph [ref=e229]: Doktorlara özel içerik erişimi
+          - generic [ref=e230]:
+            - img [ref=e232]
+            - paragraph [ref=e234]: Her hafta yeni canlı yayın arşivi
+          - generic [ref=e235]:
+            - img [ref=e237]
+            - paragraph [ref=e240]: Güvenli ve şifreli erişim altyapısı
+  - contentinfo [ref=e241]:
+    - generic [ref=e242]:
+      - generic [ref=e243]:
+        - link "Cerebrovita Ana Sayfa" [ref=e244] [cursor=pointer]:
+          - /url: /
+          - img "Cerebrovita" [ref=e245]
+        - paragraph [ref=e246]: Bilimsel bilgi akışını sade, hızlı ve markaya yakın bir editoryal deneyimle sunan blog altyapısı.
+        - generic [ref=e247]:
+          - link "Instagram" [ref=e248] [cursor=pointer]:
+            - /url: https://instagram.com/cerebrovita
+            - img [ref=e249]
+          - link "LinkedIn" [ref=e251] [cursor=pointer]:
+            - /url: https://linkedin.com/company/cerebrovita
+            - img [ref=e252]
+          - link "X (Twitter)" [ref=e254] [cursor=pointer]:
+            - /url: https://x.com/cerebrovita
+            - img [ref=e255]
+          - link "YouTube" [ref=e257] [cursor=pointer]:
+            - /url: https://youtube.com/@cerebrovita
+            - img [ref=e258]
+      - generic [ref=e260]:
+        - paragraph [ref=e261]: Hızlı Linkler
+        - generic [ref=e262]:
+          - link "Blog" [ref=e263] [cursor=pointer]:
+            - /url: /blog
+          - link "Canlı Yayınlar" [ref=e264] [cursor=pointer]:
+            - /url: /videolar
+          - link "Hakkımızda" [ref=e265] [cursor=pointer]:
+            - /url: /hakkimizda
+          - link "İletişim" [ref=e266] [cursor=pointer]:
+            - /url: /iletisim
+      - generic [ref=e267]:
+        - paragraph [ref=e268]: Kategoriler
+        - link "Bilişsel Destek" [ref=e270] [cursor=pointer]:
+          - /url: /kategori/bilissel-destek
+      - generic [ref=e271]:
+        - paragraph [ref=e272]: İletişim
+        - generic [ref=e273]:
+          - paragraph [ref=e274]:
+            - img [ref=e275]
+            - text: İstanbul merkezli editoryal altyapı
+          - paragraph [ref=e278]:
+            - img [ref=e279]
+            - text: info@cerebrovita.com
+          - paragraph [ref=e282]:
+            - img [ref=e283]
+            - text: +90 212 000 00 00
+    - generic [ref=e286]:
+      - paragraph [ref=e287]: © 2026 Cerebrovita Blog. Tüm hakları saklıdır.
+      - generic [ref=e288]:
+        - link "Gizlilik" [ref=e289] [cursor=pointer]:
+          - /url: "#"
+        - link "Kullanım Koşulları" [ref=e290] [cursor=pointer]:
+          - /url: "#"

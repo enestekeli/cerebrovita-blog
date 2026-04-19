@@ -1,0 +1,77 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "Cerebrovita ana sayfa" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - img "Cerebrovita" [ref=e6]
+      - navigation [ref=e7]:
+        - link "Blog" [ref=e8] [cursor=pointer]:
+          - /url: /blog
+        - generic [ref=e9]:
+          - button "Kategoriler" [ref=e10] [cursor=pointer]:
+            - text: Kategoriler
+            - img [ref=e11]
+          - generic:
+            - generic:
+              - link "Bilişsel Destek":
+                - /url: /kategori/bilissel-destek
+        - link "Canlı Yayınlar" [ref=e13] [cursor=pointer]:
+          - /url: /videolar
+          - img [ref=e14]
+          - text: Canlı Yayınlar
+        - link "Hakkımızda" [ref=e17] [cursor=pointer]:
+          - /url: /hakkimizda
+        - link "İletişim" [ref=e18] [cursor=pointer]:
+          - /url: /iletisim
+      - generic [ref=e19]:
+        - link "Giriş Yap" [ref=e20] [cursor=pointer]:
+          - /url: /giris
+        - link "Üye Ol" [ref=e21] [cursor=pointer]:
+          - /url: /kayit
+  - main [ref=e22]:
+    - generic [ref=e24]:
+      - generic [ref=e25]:
+        - paragraph [ref=e26]: Marka Hikayesi
+        - heading "Cerebrovita blogu bilimsel icerigi daha okunur hale getirmek icin tasarlandi." [level=1] [ref=e27]
+        - paragraph [ref=e28]: Bu alan, markanin bilgi aktarimi ile editorial sunum arasinda net bir kopru kurar. Faz 1 tesliminde temel anlatim ve sayfa iskeleti kurulur.
+      - generic [ref=e30]:
+        - paragraph [ref=e31]: Cerebrovita Blog; beslenme, vitamin, noroloji ve genel saglik basliklarinda icerikleri kategori odakli bir yapida sunar.
+        - paragraph [ref=e32]: Amaç, siteye gelen ziyaretcinin hem blog yazilarini hem de doktor uyelere ozel video alanina giden akisi ayni marka dili icinde takip edebilmesidir.
+        - paragraph [ref=e33]: FAZE 2 ve sonrasinda uyelik, profil ve rol bazli deneyim bu public shell uzerinden genisletilecektir.
+  - contentinfo [ref=e34]:
+    - generic [ref=e35]:
+      - generic [ref=e36]:
+        - paragraph [ref=e37]: Cerebrovita
+        - paragraph [ref=e38]: Bilimsel bilgi akışını sade, hızlı ve markaya yakın bir editorial deneyimle sunan blog altyapısı.
+      - generic [ref=e39]:
+        - paragraph [ref=e40]: Hızlı Linkler
+        - generic [ref=e41]:
+          - link "Blog" [ref=e42] [cursor=pointer]:
+            - /url: /blog
+          - link "Videolar" [ref=e43] [cursor=pointer]:
+            - /url: /videolar
+          - link "Hakkımızda" [ref=e44] [cursor=pointer]:
+            - /url: /hakkimizda
+          - link "İletişim" [ref=e45] [cursor=pointer]:
+            - /url: /iletisim
+      - generic [ref=e46]:
+        - paragraph [ref=e47]: Kategoriler
+        - link "Bilişsel Destek" [ref=e49] [cursor=pointer]:
+          - /url: /kategori/bilissel-destek
+      - generic [ref=e50]:
+        - paragraph [ref=e51]: İletişim
+        - generic [ref=e52]:
+          - paragraph [ref=e53]:
+            - img [ref=e54]
+            - text: İstanbul merkezli editorial altyapı
+          - paragraph [ref=e57]:
+            - img [ref=e58]
+            - text: info@cerebrovita.com
+          - paragraph [ref=e61]:
+            - img [ref=e62]
+            - text: +90 212 000 00 00
+    - generic [ref=e65]:
+      - paragraph [ref=e66]: © 2026 Cerebrovita Blog. Tüm hakları saklıdır.
+      - generic [ref=e67]:
+        - generic [ref=e68]: Gizlilik
+        - generic [ref=e69]: Kullanım Koşulları

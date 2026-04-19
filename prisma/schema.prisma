@@ -1,0 +1,160 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                       Int                  @id @default(autoincrement())
+  name                     String
+  email                    String               @unique
+  pendingEmail             String?              @unique @map("pending_email")
+  emailVerifiedAt          DateTime?            @map("email_verified_at")
+  passwordHash             String               @map("password_hash")
+  specialty                String?
+  role                     Role                 @default(MEMBER)
+  isApproved               Boolean              @default(true) @map("is_approved")
+  createdAt                DateTime             @default(now()) @map("created_at")
+  updatedAt                DateTime             @updatedAt @map("updated_at")
+  posts                    Post[]
+  auditLogs                AuditLog[]
+  verificationTokens       VerificationToken[]
+  passwordResetTokens      PasswordResetToken[]
+  createdDoctorAccessCodes DoctorAccessCode[]   @relation("DoctorAccessCodeCreatedBy")
+  usedDoctorAccessCode     DoctorAccessCode?    @relation("DoctorAccessCodeUsedBy")
+
+  @@index([role])
+  @@map("users")
+}
+
+model Category {
+  id          Int      @id @default(autoincrement())
+  name        String
+  slug        String   @unique
+  description String?
+  color       String   @default("#8FCAF1")
+  createdAt   DateTime @default(now()) @map("created_at")
+  posts       Post[]
+
+  @@map("categories")
+}
+
+model Post {
+  id            Int        @id @default(autoincrement())
+  title         String
+  slug          String     @unique
+  content       String
+  excerpt       String?
+  featuredImage String?    @map("featured_image")
+  status        PostStatus @default(DRAFT)
+  views         Int        @default(0)
+  deletedAt     DateTime?  @map("deleted_at")
+  createdAt     DateTime   @default(now()) @map("created_at")
+  updatedAt     DateTime   @updatedAt @map("updated_at")
+  category      Category?  @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  categoryId    Int?       @map("category_id")
+  author        User?      @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  authorId      Int?       @map("author_id")
+
+  @@index([status, deletedAt, createdAt(sort: Desc)])
+  @@index([categoryId, status, deletedAt])
+  @@map("posts")
+}
+
+model Video {
+  id            Int       @id @default(autoincrement())
+  title         String
+  description   String?
+  youtubeUrl    String    @map("youtube_url")
+  youtubeId     String    @map("youtube_id")
+  thumbnail     String?
+  category      String?
+  speaker       String?
+  isActive      Boolean   @default(true) @map("is_active")
+  views         Int       @default(0)
+  broadcastDate DateTime? @map("broadcast_date")
+  createdAt     DateTime  @default(now()) @map("created_at")
+
+  @@index([isActive, broadcastDate(sort: Desc)])
+  @@map("videos")
+}
+
+model AuditLog {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  action    String
+  entity    String
+  entityId  Int?     @map("entity_id")
+  meta      String?
+  createdAt DateTime @default(now()) @map("created_at")
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([createdAt(sort: Desc)])
+  @@map("audit_logs")
+}
+
+model VerificationToken {
+  id          Int                   @id @default(autoincrement())
+  userId      Int                   @map("user_id")
+  tokenHash   String                @unique @map("token_hash")
+  type        VerificationTokenType
+  targetEmail String?               @map("target_email")
+  expiresAt   DateTime              @map("expires_at")
+  consumedAt  DateTime?             @map("consumed_at")
+  createdAt   DateTime              @default(now()) @map("created_at")
+  user        User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, type])
+  @@index([expiresAt])
+  @@map("verification_tokens")
+}
+
+model PasswordResetToken {
+  id         Int       @id @default(autoincrement())
+  userId     Int       @map("user_id")
+  tokenHash  String    @unique @map("token_hash")
+  expiresAt  DateTime  @map("expires_at")
+  consumedAt DateTime? @map("consumed_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("password_reset_tokens")
+}
+
+model DoctorAccessCode {
+  id          Int       @id @default(autoincrement())
+  codeHash    String    @unique @map("code_hash")
+  isActive    Boolean   @default(true) @map("is_active")
+  expiresAt   DateTime? @map("expires_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  usedAt      DateTime? @map("used_at")
+  createdById Int?      @map("created_by_id")
+  usedById    Int?      @unique @map("used_by_id")
+  createdBy   User?     @relation("DoctorAccessCodeCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  usedBy      User?     @relation("DoctorAccessCodeUsedBy", fields: [usedById], references: [id], onDelete: SetNull)
+
+  @@index([isActive, expiresAt])
+  @@map("doctor_access_codes")
+}
+
+enum Role {
+  ADMIN
+  DOCTOR
+  MEMBER
+}
+
+enum PostStatus {
+  PUBLISHED
+  DRAFT
+}
+
+enum VerificationTokenType {
+  EMAIL_VERIFY
+  EMAIL_CHANGE
+}
