@@ -38,11 +38,12 @@ export default async function VideosPage({
           <div className="mx-auto mb-8 flex h-20 w-20 items-center justify-center rounded-full bg-[var(--color-accent-soft)] text-[var(--color-accent-dark)]">
             <span className="text-3xl">🔒</span>
           </div>
-          <p className="eyebrow">Özel İçerik</p>
-          <h1 className="section-title">Bu içerik yalnızca doktor ve admin hesaplarına açıktır.</h1>
+          <p className="eyebrow">Doktorlara Özel</p>
+          <h1 className="section-title">Canlı yayın arşivi yalnızca üye hekimlere açıktır.</h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-[var(--color-text-muted)]">
-            Canlı yayın arşivine erişmek için giriş yapmanız ve hesabınızın doktor erişim kodu ile
-            oluşturulmuş olması gerekir.
+            {!user
+              ? "Geçmiş yayınlara, vaka analizlerine ve uzman panellerine erişmek için hekim hesabınızla giriş yapın."
+              : "Bu içeriğe erişim için hekim üyeliği gerekmektedir. Hesabınızla ilgili destek almak için bizimle iletişime geçin."}
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             {!user ? (
@@ -57,15 +58,15 @@ export default async function VideosPage({
                   className="rounded-full bg-[var(--color-accent)] px-8 py-4 text-sm font-bold text-black transition hover:bg-[var(--color-accent-dark)] shadow-lg"
                   href="/kayit"
                 >
-                  Kayıt Ol
+                  Üye Ol
                 </Link>
               </>
             ) : (
               <Link
                 className="rounded-full bg-[var(--color-accent)] px-8 py-4 text-sm font-bold text-black transition hover:bg-[var(--color-accent-dark)] shadow-lg"
-                href="/profil"
+                href="/iletisim"
               >
-                Profile Git
+                İletişime Geç
               </Link>
             )}
           </div>
