@@ -42,7 +42,7 @@ export default async function VideosPage({
           <h1 className="section-title">Canlı yayın arşivi yalnızca üye hekimlere açıktır.</h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-[var(--color-text-muted)]">
             {!user
-              ? "Geçmiş yayınlara ve uzman panellerine erişmek için hekim hesabınızla giriş yapın."
+              ? "Canlı yayın geçmişine erişmek için hekim hesabınızla giriş yapın."
               : "Bu içeriğe erişim için hekim üyeliği gerekmektedir. Hesabınızla ilgili destek almak için bizimle iletişime geçin."}
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
