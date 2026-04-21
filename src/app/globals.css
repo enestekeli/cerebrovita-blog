@@ -21,7 +21,9 @@ html {
 
 body {
   min-height: 100%;
-  background: var(--color-bg);
+  background:
+    radial-gradient(circle at top, rgba(13, 148, 136, 0.08), transparent 28%),
+    linear-gradient(180deg, #f7fbfa 0%, #ffffff 24%);
   color: var(--color-text);
   font-feature-settings: "ss01" 1, "cv01" 1, "liga" 1;
   -webkit-font-smoothing: antialiased;
@@ -47,6 +49,10 @@ a {
 
   .section-title {
     @apply font-display text-3xl font-bold tracking-tight md:text-4xl;
+  }
+
+  .editorial-panel {
+    @apply rounded-[2rem] border border-[var(--color-border)] bg-white/80 shadow-[0_18px_54px_rgba(15,23,42,0.06)] backdrop-blur-sm;
   }
 
   .eyebrow {

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { getCategories } from "@/lib/content";
+import { NewsletterForm } from "@/components/layout/NewsletterForm";
 
 const socialLinks = [
   {
@@ -57,20 +58,7 @@ export async function Footer() {
               Sektördeki en son gelişmeleri, yayımlanan son araştırmaları ve doktorlara özel webinarları e-posta kutunuza gönderelim.
             </p>
           </div>
-          <form className="flex w-full gap-2 md:w-auto">
-            <input
-              className="flex-1 rounded-full border border-white/10 bg-black/20 px-5 py-3 text-sm text-white placeholder-white/40 focus:border-[var(--color-accent)] focus:outline-none focus:ring-1 focus:ring-[var(--color-accent)] md:w-72"
-              placeholder="E-posta adresiniz"
-              required
-              type="email"
-            />
-            <button
-              className="rounded-full bg-[var(--color-accent)] px-6 py-3 text-sm font-semibold text-[var(--color-primary)] transition hover:scale-105 hover:bg-[var(--color-accent-dark)] hover:text-white"
-              type="submit"
-            >
-              Kayıt Ol
-            </button>
-          </form>
+          <NewsletterForm />
         </div>
 
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">

@@ -1,11 +1,11 @@
 # Cerebrovita Blog - Mimari Dokümantasyonu
 
 > Proje: `blog.cerebrovita.com`  
-> Son güncelleme: 20 Nisan 2026 (Faz 2.1 — Rol sistemi + Admin panel başlangıcı)
+> Son güncelleme: 21 Nisan 2026 (rev 2)
 
 ## 1. Mevcut Mimari Durum
 
-Proje `Next.js 14 App Router` üstünde çalışan bir içerik ve üyelik platformu haline geldi. Public frontend, gerçek Neon veritabanı, FAZE 2 auth akışları ve admin doktor kodu yönetim paneli aktif durumda. Video arşivi yönetimi ve tam kapsamlı admin CRUD henüz tamamlanmadı.
+Proje `Next.js 14 App Router` üstünde çalışan bir içerik ve üyelik platformu haline geldi. Public frontend, gerçek Neon veritabanı, FAZE 2 auth akışları, video arşivi ve admin tarafının ilk kapsamlı yüzeyleri repo içinde mevcut.
 
 Ana teknoloji seti:
 
@@ -26,7 +26,7 @@ Ana teknoloji seti:
 
 ### App Router
 
-Aktif route'lar:
+Repo içinde görülen aktif route yüzeyleri:
 
 - `/`
 - `/blog`
@@ -42,9 +42,18 @@ Aktif route'lar:
 - `/dogrulama-gonder`
 - `/sifremi-unuttum`
 - `/sifre-sifirla`
-- `/admin` (→ redirect)
-- `/admin/kodlar` (ADMIN rolü zorunlu)
+- `/admin`
+- `/admin/kodlar`
+- `/admin/kullanicilar/erisim-kodlari`
+- `/admin/yazilar`
+- `/admin/yazilar/yeni`
+- `/admin/yazilar/[id]/duzenle`
+- `/admin/kategoriler`
+- `/admin/videolar`
+- `/admin/kullanicilar`
+- `/admin/audit`
 - `/api/auth/[...nextauth]`
+- `/api/health`
 
 ### Layout Katmanı
 
@@ -83,7 +92,7 @@ Ana public bileşenler:
 
 ### Auth Katmanı
 
-Yeni auth yüzeyleri:
+Auth yüzeyleri:
 
 - `RegisterForm`
 - `SignInForm`
@@ -94,12 +103,53 @@ Yeni auth yüzeyleri:
 - `ResendVerificationForm`
 - `UserMenu`
 
+Production davranışı:
+
+- Vercel production ortamında `UPSTASH_*`, `RESEND_*` ve güçlü `ADMIN_ACCESS_CODE` zorunludur.
+- Bu env'lerden biri eksikse uygulama fail-fast durur; local geliştirme fallback'leri yalnızca production dışı ortamda çalışır.
+
+### Video Katmanı
+
+Video yüzeyleri:
+
+- `src/app/videolar/page.tsx`
+- `src/components/videos/VideoListClient.tsx`
+- `src/components/videos/VideoModal.tsx`
+- `src/lib/videos.ts`
+
+Davranış:
+
+- Guest kullanıcı CTA görür
+- Giriş yapmış yetkisiz kullanıcı senaryosu artık yoktur
+- `DOCTOR` ve `ADMIN` kullanıcı video arşivine erişir
+
 ### Admin Katmanı
 
-- `src/app/admin/layout.tsx` — ADMIN rolü dışındaki kullanıcıları `/profil`'e yönlendirir
-- `src/app/admin/kodlar/page.tsx` — Doktor kodu listeleme ve üretme (server component)
-- `src/app/admin/kodlar/GenerateCodesForm.tsx` — Kod üretme formu (client component)
-- `src/lib/admin-actions.ts` — `generateDoctorAccessCodeAction`, `deactivateDoctorAccessCodeAction`
+Repo içinde bulunan admin yüzeyleri:
+
+- `src/app/admin/layout.tsx`
+- `src/app/admin/page.tsx`
+- `src/app/admin/kodlar/page.tsx`
+- `src/app/admin/yazilar/*`
+- `src/app/admin/kategoriler/page.tsx`
+- `src/app/admin/videolar/page.tsx`
+- `src/app/admin/kullanicilar/page.tsx`
+- `src/app/admin/kullanicilar/erisim-kodlari/page.tsx`
+- `src/app/admin/audit/page.tsx`
+
+İlgili action katmanları:
+
+- `src/lib/admin-actions.ts`
+- `src/lib/admin-posts-actions.ts`
+- `src/lib/admin-categories-actions.ts`
+- `src/lib/admin-videos-actions.ts`
+- `src/lib/admin-users-actions.ts`
+
+Durum:
+
+- Admin dashboard gerçek sayaçlar ve son aktivitelerle çalışır.
+- Yazılar için arşiv, geri yükleme ve kalıcı silme akışı aktiftir.
+- Kategori, video, kullanıcı ve erişim kodu mutasyonları audit log üretir.
 
 ## 3. Veri Akışı
 
@@ -118,16 +168,13 @@ Route Server Component
 
 ```text
 Register form
-  -> Zod validation (erişim kodu zorunlu)
-  -> Rate limit (kayıt + erişim kodu)
-  -> Erişim kodu kontrolü:
-       - ADMIN_ACCESS_CODE eşleşirse → Role.ADMIN (DB sorgusu yok)
-       - DB'de geçerli DoctorAccessCode varsa → Role.DOCTOR + kodu tüket
-       - Geçersiz kod → kayıt reddedilir (MEMBER rolü artık atanmaz)
+  -> Zod validation
+  -> Rate limit
+  -> Erişim kodu kontrolü
   -> bcrypt hash
-  -> Prisma user create (transaction içinde)
+  -> Prisma user create
   -> Verification token create
-  -> Resend mail gönderimi
+  -> Mail gönderimi
 
 Verify link
   -> token hash compare
@@ -141,6 +188,40 @@ Login form
   -> isApproved + emailVerifiedAt check
   -> bcrypt compare
   -> JWT session oluştur
+```
+
+### Video Akışı
+
+```text
+/videolar
+  -> getServerSession(authOptions)
+  -> rol kontrolü
+  -> getVideos / getVideoCategories
+  -> client-side arama / filtre / modal
+```
+
+### Admin Akışı
+
+```text
+/admin/*
+  -> getServerSession(authOptions)
+  -> ADMIN guard
+  -> ilgili Prisma sorguları / server action'lar
+  -> mutation sonrası revalidatePath
+```
+
+```text
+/admin/kullanicilar/erisim-kodlari
+  -> tek tuşla rastgele 7 haneli plain kod üretilir
+  -> DB'ye yalnızca hash yazılır
+  -> doktor kayıt ekranı bu kodu doğrular
+  -> kod kullanıldığında usedById / usedAt ile tüketilir
+```
+
+```text
+/api/health
+  -> Prisma bağlantısı `SELECT 1` ile doğrulanır
+  -> app status + env mode + db status JSON olarak döner
 ```
 
 ## 4. Content Helper Katmanı
@@ -167,9 +248,23 @@ Strateji:
 - DB boşsa fallback mock veri döner.
 - Seed ile mock veri aynı editoryal setten beslendiği için iki akış uyumludur.
 
-## 5. Veritabanı ve Prisma
+## 5. Video Helper Katmanı
 
-Veritabanı: `PostgreSQL / Neon Free`
+İlgili dosyalar:
+
+- `src/lib/videos.ts`
+- `src/lib/video-actions.ts`
+- `src/lib/mock-content.ts`
+
+Durum:
+
+- Video arşivi aktif.
+- Veri katmanı hâlâ mock ağırlıklı.
+- Admin video CRUD yüzeyleri repo içinde mevcut.
+
+## 6. Veritabanı ve Prisma
+
+Veritabanı: `PostgreSQL / Neon`
 
 Prisma client kararı:
 
@@ -179,7 +274,7 @@ Prisma client kararı:
 Client kullanım kuralı:
 
 - Public frontend: `prisma`
-- Auth / user yönetimi: `prismaAdmin`
+- Auth / admin / user yönetimi: `prismaAdmin`
 - Arşiv / restore / hard delete: `prismaAdmin`
 
 ### Aktif modeller
@@ -210,20 +305,11 @@ Tip alanı:
 - `EMAIL_VERIFY`
 - `EMAIL_CHANGE`
 
-Alanlar:
-
-- `tokenHash`
-- `targetEmail`
-- `expiresAt`
-- `consumedAt`
-
 ### PasswordResetToken
 
-Alanlar:
+Amaç:
 
-- `tokenHash`
-- `expiresAt`
-- `consumedAt`
+- Şifre sıfırlama
 
 ### DoctorAccessCode
 
@@ -241,7 +327,8 @@ Kurallar:
 - Kod plaintext tutulmaz.
 - Kod `7 haneli` olmalıdır.
 - Kod tek kullanımlıktır.
-- Kayıt sırasında valid ise aynı transaction içinde kullanıcıya bağlanır ve tüketilir.
+- Kayıt sırasında valid ise transaction içinde kullanıcıya bağlanır ve tüketilir.
+- Plain kod yalnızca admin üretim ekranında bir kez gösterilir.
 
 ### Migration durumu
 
@@ -249,14 +336,29 @@ Aktif migration'lar:
 
 - `prisma/migrations/0001_init/migration.sql`
 - `prisma/migrations/20260420_faze2_auth/migration.sql`
+- `prisma/migrations/20260420_remove_member_role/migration.sql`
+- `prisma/migrations/20260420_add_video_views/migration.sql`
 
-Son doğrulama:
+### Operasyon script'leri
 
-- Migration Neon DB'ye uygulandı.
-- Seed tekrar çalıştırıldı.
-- Admin hesabı doğrulanmış hale getirildi.
+- `npm run users:clear`: kullanıcılar, token'lar, audit log'lar ve doktor erişim kodlarını temizler
+- `npm run prisma:seed`: temiz admin hesabı ve içerik seed'ini yeniden kurar
+- `npm run smoke:production`: canlı URL üzerinde temel public ve korumalı route kontrollerini yapar
 
-## 6. Auth Mimarisi
+20 Nisan 2026 itibarıyla kullanıcı verisi temizlenmiş ve yeniden seed edilmiştir:
+
+- `1 ADMIN`
+- `0 DOCTOR`
+- `0 aktif erişim kodu`
+
+21 Nisan 2026 itibarıyla Faz 4 doğrulaması:
+
+- Local `lint` ve `build` başarılı
+- Strict production env rollout tamamlandı
+- Yeni production deploy başarılı geçti
+- `npm run smoke:production` production URL üzerinde başarılı geçti
+
+## 7. Auth Mimarisi
 
 Kullanılan paket: `NextAuth.js v4`
 
@@ -273,19 +375,22 @@ Login şartları:
 
 ### Register davranışı
 
-- Kayıt için 7 haneli **erişim kodu zorunludur** (`doctorAccessCode` alanı required)
-- Kod `ADMIN_ACCESS_CODE` ile eşleşirse kullanıcı `ADMIN` olur (env: `ADMIN_ACCESS_CODE`, varsayılan: `0101010`)
-- Kod DB'deki geçerli `DoctorAccessCode` kaydıyla eşleşirse kullanıcı `DOCTOR` olur
-- Geçersiz / tüketilmiş / süresi dolmuş kod → kayıt reddedilir
-- `MEMBER` rolü yeni kayıtlarda artık atanmaz (Prisma enum'da hâlâ mevcut, eski kayıtlar için korunuyor)
+- Kayıt için erişim kodu zorunlu
+- Kod `ADMIN_ACCESS_CODE` ile eşleşirse kullanıcı `ADMIN` olur
+- Kod geçerli `DoctorAccessCode` ile eşleşirse kullanıcı `DOCTOR` olur
+- Geçersiz / tüketilmiş / süresi dolmuş kod kayıt reddeder
 - Kayıt sonrası otomatik login yok
 - Önce e-posta doğrulama gerekiyor
+
+Not:
+
+- Aktif rol modeli yalnızca `ADMIN` ve `DOCTOR` olarak çalışır.
+- Kayıt akışında erişim kodu zorunlu olduğu için kodsuz genel üyelik yoktur.
 
 ### E-posta değişikliği davranışı
 
 - Profil ekranında e-posta güncellenebilir
-- Yeni adres doğrudan ana `email` alanına yazılmaz
-- Önce `pendingEmail` alanına alınır
+- Yeni adres önce `pendingEmail` alanına alınır
 - Yeni doğrulama maili gönderilir
 - Doğrulanınca `email` alanı değiştirilir
 
@@ -296,7 +401,7 @@ Login şartları:
 - `/sifre-sifirla` üzerinden yeni parola alınır
 - Token tek kullanımlıktır
 
-## 7. Güvenlik Kararları
+## 8. Güvenlik Kararları
 
 Aktif güvenlik kararları:
 
@@ -309,6 +414,7 @@ Aktif güvenlik kararları:
 - `isomorphic-dompurify` sanitization
 - Auth rate-limit helper
 - Token hashleme (`sha256`)
+- `callbackUrl` için relatif path doğrulaması
 
 ### Rate limit
 
@@ -317,16 +423,16 @@ Dosya: `src/lib/rate-limit.ts`
 Çalışma şekli:
 
 - Upstash env varsa gerçek Redis üstünden çalışır
-- Env yoksa local geliştirmeyi kırmamak için geçici local store fallback kullanır
+- Env yoksa local geliştirmeyi kırmamak için local store fallback kullanır
 
 Korunan yüzeyler:
 
-- `login` — 10 / 15 dakika / (IP + e-posta)
-- `register` — 6 / saat / IP
-- `access-code` — 5 / 15 dakika / (IP + e-posta) — hem admin hem doktor kodu
-- `forgot-password` — 5 / saat / (IP + e-posta)
-- `change-password` — 10 / 15 dakika / (IP + kullanıcı ID)
-- `resend-verify` — 3 / saat / (IP + e-posta)
+- `login`
+- `register`
+- `access-code`
+- `forgot-password`
+- `change-password`
+- `resend-verify`
 
 ### Mail
 
@@ -337,9 +443,9 @@ Dosya: `src/lib/email.ts`
 - `RESEND_API_KEY` varsa gerçek mail gönderir
 - Env yoksa local debug için console fallback kullanır
 
-## 8. Performans ve Cache
+## 9. Performans ve Cache
 
-Public sayfa standardı:
+Public içerik standardı:
 
 ```ts
 export const revalidate = 60;
@@ -351,7 +457,11 @@ Kararlar:
 - Auth ve kullanıcıya özel sayfalarda server-rendered dinamik akış kullanılır
 - Mutation sonrası ilgili route'lar `revalidatePath` ile yenilenir
 
-## 9. Tipografi ve Görsel Kararlar
+Video notu:
+
+- `/videolar` sayfası dinamik davranır ve role göre içerik üretir
+
+## 10. Tipografi ve Görsel Kararlar
 
 Mevcut durum:
 
@@ -364,7 +474,7 @@ Teknik not:
 - Terminalde görülen bozuk karakterler shell encoding kaynaklı olabilir
 - Kaynak dosyalar UTF-8 olduğundan uygulama içinde Türkçe metinler korunur
 
-## 10. Image Optimization
+## 11. Image Optimization
 
 Kararlar:
 
@@ -379,7 +489,7 @@ Aktif remote kaynaklar:
 - Cloudinary
 - İkas CDN
 
-## 11. SEO
+## 12. SEO
 
 Aktif SEO parçaları:
 
@@ -387,20 +497,33 @@ Aktif SEO parçaları:
 - Blog detail metadata
 - Canonical URL
 - JSON-LD `Article`
+- JSON-LD `Organization`
+- JSON-LD `WebSite`
+- `robots.txt`
+- `sitemap.xml`
 
 Açık kalan SEO işleri:
 
-- `Organization` schema
-- `WebSite` schema
-- Sitemap
-- Robots
+- Open Graph görsellerinin standardizasyonu
 - Daha zengin kategori metadata
 
-## 12. Sonraki Öncelikler
+## 13. Production Notu
 
-1. ~~Gerçek Upstash env tanımları~~ ✅ Vercel'e eklendi
-2. ~~Gerçek Resend env tanımları~~ ✅ Vercel'e eklendi
-3. ~~Admin paneli doktor kodu üretim yüzeyi~~ ✅ `/admin/kodlar` aktif
-4. Admin paneli tam CRUD (yazı, video, kategori, kullanıcı)
-5. Video arşivi erişim modeli
-6. Sitemap, robots, SEO şema tamamlaması
+Kod tabanı production env ve dış servis entegrasyonlarını destekliyor. Bu turda canlı `robots.txt`, `sitemap.xml` ve `/api/health` doğrulandı; production alias `https://cerebrovita-blog-hazel.vercel.app` üstünde erişilebilir. Custom domain tarafı ise hâlâ ayrıca kapanmalıdır.
+
+Lighthouse son ölçümü:
+
+- Performance: `94`
+- Accessibility: `92`
+- Best Practices: `100`
+- SEO: `100`
+- LCP: `2.9s`
+- CLS: `0`
+
+## 14. Sonraki Öncelikler
+
+1. Admin yüzeylerinin QA ve UX rafinesi
+2. Video verisini admin akışıyla daha gerçek hale getirme
+3. Custom domain ve DNS kapanışı
+4. Open Graph görsel standardizasyonu
+5. Son görsel rafine turu

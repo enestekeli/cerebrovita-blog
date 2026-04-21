@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { type PostStatus, type Category } from "@prisma/client";
 import { Editor } from "./Editor";
-import { useRouter } from "next/navigation";
 import { createPostAction, updatePostAction } from "@/lib/admin-posts-actions";
 import { ArrowLeft, Save, Globe, FileText } from "lucide-react";
 import Link from "next/link";
@@ -22,34 +21,41 @@ interface PostFormProps {
 }
 
 export function PostForm({ initialData, categories }: PostFormProps) {
-  const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [content, setContent] = useState(initialData?.content || "");
   const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
     setError(null);
+    setFieldErrors({});
 
     const formData = new FormData(e.currentTarget);
-    formData.set("content", content); // Add the editor content
+    formData.set("content", content);
 
     try {
-      const result = initialData 
+      const result = initialData
         ? await updatePostAction({ status: "idle" }, formData)
         : await createPostAction({ status: "idle" }, formData);
 
       if (result.status === "error") {
-        setError(result.message);
+        setError(result.message ?? "Bir hata oluştu.");
+        if (result.fieldErrors) setFieldErrors(result.fieldErrors as Record<string, string[]>);
       }
-      // Success is handled by redirects in server actions
-    } catch (err) {
+      // Başarıda server action redirect yapıyor
+    } catch {
       setError("Beklenmedik bir hata oluştu.");
-      console.error(err);
     } finally {
       setLoading(false);
     }
+  }
+
+  function fieldError(name: string) {
+    const msgs = fieldErrors[name];
+    if (!msgs?.length) return null;
+    return <p className="mt-1 text-xs text-red-500">{msgs[0]}</p>;
   }
 
   return (
@@ -89,11 +95,13 @@ export function PostForm({ initialData, categories }: PostFormProps) {
               placeholder="Yazı başlığını girin..."
               className="w-full rounded-2xl border border-[var(--color-border)] bg-white p-4 text-lg font-bold outline-none transition-all focus:border-[var(--color-accent)] focus:ring-4 focus:ring-[var(--color-accent)]/10"
             />
+            {fieldError("title")}
           </div>
 
           <div className="space-y-2">
             <label className="text-sm font-semibold text-[var(--color-text)]">İçerik</label>
             <Editor content={content} onChange={setContent} />
+            {fieldError("content")}
           </div>
         </div>
 
@@ -146,6 +154,7 @@ export function PostForm({ initialData, categories }: PostFormProps) {
                 placeholder="https://..."
                 className="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-soft)] p-3 text-sm outline-none focus:border-[var(--color-accent)] transition-all"
               />
+              {fieldError("featuredImage")}
             </div>
 
             <div className="space-y-2">
@@ -157,6 +166,7 @@ export function PostForm({ initialData, categories }: PostFormProps) {
                 placeholder="Yazı hakkında kısa bir özet..."
                 className="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-soft)] p-3 text-sm outline-none focus:border-[var(--color-accent)] transition-all resize-none"
               />
+              {fieldError("excerpt")}
             </div>
           </div>
         </div>

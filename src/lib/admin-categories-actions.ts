@@ -6,6 +6,7 @@ import { requireAdmin } from "@/lib/admin-guard";
 import { prismaAdmin } from "@/lib/prisma";
 import { categorySchema } from "@/lib/validations";
 import type { ActionState } from "@/lib/action-state";
+import { createAuditLog } from "@/lib/audit";
 
 function toSlug(text: string) {
   return slugify(text, { lower: true, strict: true, locale: "tr" });
@@ -51,13 +52,20 @@ export async function createCategoryAction(
 
   const slug = await uniqueCategorySlug(toSlug(parsed.data.name));
 
-  await prismaAdmin.category.create({
+  const category = await prismaAdmin.category.create({
     data: {
       name: parsed.data.name,
       slug,
       description: parsed.data.description || null,
       color: parsed.data.color,
     },
+  });
+
+  await createAuditLog({
+    action: "CREATE_CATEGORY",
+    entity: "Category",
+    entityId: category.id,
+    meta: `Kategori oluşturuldu: ${category.name}`,
   });
 
   revalidatePath("/admin/kategoriler");
@@ -94,7 +102,7 @@ export async function updateCategoryAction(
 
   const slug = await uniqueCategorySlug(toSlug(parsed.data.name), id);
 
-  await prismaAdmin.category.update({
+  const category = await prismaAdmin.category.update({
     where: { id },
     data: {
       name: parsed.data.name,
@@ -102,6 +110,13 @@ export async function updateCategoryAction(
       description: parsed.data.description || null,
       color: parsed.data.color,
     },
+  });
+
+  await createAuditLog({
+    action: "UPDATE_CATEGORY",
+    entity: "Category",
+    entityId: id,
+    meta: `Kategori güncellendi: ${category.name}`,
   });
 
   revalidatePath("/admin/kategoriler");
@@ -114,8 +129,21 @@ export async function deleteCategoryAction(id: number) {
   const guard = await requireAdmin();
   if (!guard.ok) return { ok: false as const, message: guard.error };
 
+  const category = await prismaAdmin.category.findUnique({
+    where: { id },
+    select: { id: true, name: true },
+  });
+  if (!category) return { ok: false as const, message: "Kategori bulunamadı." };
+
   // Kategoriye bağlı yazıları null yap (schema: onDelete: SetNull)
   await prismaAdmin.category.delete({ where: { id } });
+
+  await createAuditLog({
+    action: "DELETE_CATEGORY",
+    entity: "Category",
+    entityId: id,
+    meta: `Kategori silindi: ${category.name}`,
+  });
 
   revalidatePath("/admin/kategoriler");
   revalidatePath("/blog");

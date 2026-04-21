@@ -78,7 +78,7 @@ export const authOptions: NextAuthOptions = {
     async session({ session, token }) {
       if (session.user) {
         session.user.id = token.sub ?? "";
-        session.user.role = (token.role as "ADMIN" | "DOCTOR" | "MEMBER") ?? "MEMBER";
+        session.user.role = token.role as import("@prisma/client").Role;
       }
       return session;
     },

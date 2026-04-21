@@ -6,6 +6,7 @@ import { requireAdmin } from "@/lib/admin-guard";
 import { prismaAdmin } from "@/lib/prisma";
 import { userRoleSchema } from "@/lib/validations";
 import type { ActionState } from "@/lib/action-state";
+import { createAuditLog } from "@/lib/audit";
 
 export async function updateUserRoleAction(
   _prev: ActionState,
@@ -27,9 +28,22 @@ export async function updateUserRoleAction(
     return { status: "error", message: "Geçersiz rol." };
   }
 
+  const existingUser = await prismaAdmin.user.findUnique({
+    where: { id },
+    select: { id: true, name: true, role: true },
+  });
+  if (!existingUser) return { status: "error", message: "Kullanıcı bulunamadı." };
+
   await prismaAdmin.user.update({
     where: { id },
     data: { role: parsed.data.role as Role },
+  });
+
+  await createAuditLog({
+    action: "UPDATE_USER_ROLE",
+    entity: "User",
+    entityId: id,
+    meta: `Kullanıcı rolü güncellendi: ${existingUser.name} (${existingUser.role} -> ${parsed.data.role})`,
   });
 
   revalidatePath("/admin/kullanicilar");
@@ -45,9 +59,17 @@ export async function toggleUserApprovedAction(id: number, currentlyApproved: bo
     return { ok: false as const, message: "Kendi hesabınızı devre dışı bırakamazsınız." };
   }
 
-  await prismaAdmin.user.update({
+  const user = await prismaAdmin.user.update({
     where: { id },
     data: { isApproved: !currentlyApproved },
+    select: { id: true, name: true, isApproved: true },
+  });
+
+  await createAuditLog({
+    action: user.isApproved ? "APPROVE_USER" : "SUSPEND_USER",
+    entity: "User",
+    entityId: id,
+    meta: `Kullanıcı durumu güncellendi: ${user.name}`,
   });
 
   revalidatePath("/admin/kullanicilar");

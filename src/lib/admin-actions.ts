@@ -1,9 +1,11 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { hashDoctorAccessCode } from "@/lib/auth-tokens";
 import { prismaAdmin } from "@/lib/prisma";
+import { createAuditLog } from "@/lib/audit";
 
 function generateDoctorCode(): string {
   // 7 haneli rastgele sayı (1000000–9999999)
@@ -37,12 +39,18 @@ export async function generateDoctorAccessCodeAction(
       const codeHash = hashDoctorAccessCode(plain);
       const existing = await prismaAdmin.doctorAccessCode.findUnique({ where: { codeHash } });
       if (!existing) {
-        await prismaAdmin.doctorAccessCode.create({
+        const createdCode = await prismaAdmin.doctorAccessCode.create({
           data: {
             codeHash,
             isActive: true,
             createdById: Number(session.user.id),
           },
+        });
+        await createAuditLog({
+          action: "CREATE_DOCTOR_ACCESS_CODE",
+          entity: "DoctorAccessCode",
+          entityId: createdCode.id,
+          meta: "Yeni doktor erişim kodu üretildi.",
         });
         codes.push(plain);
         break;
@@ -60,11 +68,11 @@ export async function generateDoctorAccessCodeAction(
   };
 }
 
-export async function deactivateDoctorAccessCodeAction(id: number): Promise<{ ok: boolean; message: string }> {
+export async function deactivateDoctorAccessCodeAction(id: number): Promise<void> {
   const session = await getServerSession(authOptions);
 
   if (!session?.user || session.user.role !== "ADMIN") {
-    return { ok: false, message: "Yetkisiz işlem." };
+    return;
   }
 
   await prismaAdmin.doctorAccessCode.update({
@@ -72,5 +80,16 @@ export async function deactivateDoctorAccessCodeAction(id: number): Promise<{ ok
     data: { isActive: false },
   });
 
-  return { ok: true, message: "Kod devre dışı bırakıldı." };
+  await createAuditLog({
+    action: "DEACTIVATE_DOCTOR_ACCESS_CODE",
+    entity: "DoctorAccessCode",
+    entityId: id,
+    meta: "Doktor erişim kodu devre dışı bırakıldı.",
+  });
+
+  revalidatePath("/admin/kullanicilar/erisim-kodlari");
+  revalidatePath("/admin/kodlar");
+  revalidatePath("/admin");
+
+  return;
 }

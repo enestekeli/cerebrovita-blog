@@ -83,13 +83,22 @@ export const videoSchema = z.object({
   }),
 });
 
-// ─── Admin şemaları ────────────────────────────────────────────────────────────
+// Admin post şemasında görsel URL domain kısıtlaması yok;
+// admin güvenilir kullanıcıdır, herhangi bir HTTPS URL'ye izin verilir.
+const adminImageUrlSchema = z
+  .string()
+  .url("Geçerli bir URL girin. (https://...)")
+  .refine((url) => url.startsWith("https://"), {
+    message: "Görsel URL'si HTTPS ile başlamalıdır.",
+  })
+  .optional()
+  .or(z.literal(""));
 
 export const postSchema = z.object({
   title: z.string().min(3, "Başlık en az 3 karakter olmalıdır.").max(300),
   content: z.string().min(1, "İçerik boş olamaz."),
   excerpt: z.string().max(500).optional().or(z.literal("")),
-  featuredImage: imageUrlSchema,
+  featuredImage: adminImageUrlSchema,
   categoryId: z.string().optional().or(z.literal("")),
   status: z.enum(["PUBLISHED", "DRAFT"]),
 });
@@ -116,5 +125,5 @@ export const categorySchema = z.object({
 });
 
 export const userRoleSchema = z.object({
-  role: z.enum(["ADMIN", "DOCTOR", "MEMBER"]),
+  role: z.enum(["ADMIN", "DOCTOR"]),
 });

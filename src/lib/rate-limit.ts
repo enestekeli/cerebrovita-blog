@@ -1,4 +1,5 @@
 import { Redis } from "@upstash/redis";
+import { env } from "@/lib/env";
 
 type RateLimitOptions = {
   key: string;
@@ -51,6 +52,9 @@ async function consumeLocalStore({
 
 export async function enforceRateLimit(options: RateLimitOptions): Promise<RateLimitResult> {
   if (!redis) {
+    if (env.isStrictProduction) {
+      throw new Error("[Rate Limit Error] Redis is not configured in production.");
+    }
     return consumeLocalStore(options);
   }
 

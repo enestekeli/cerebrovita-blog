@@ -1,3 +1,4 @@
+import { PostStatus } from "@prisma/client";
 import { prismaAdmin } from "@/lib/prisma";
 import { Container } from "@/components/layout/Container";
 import { PostListClient } from "./PostListClient";
@@ -12,24 +13,35 @@ export default async function AdminPostsPage({
   searchParams: { status?: string };
 }) {
   const statusFilter = searchParams.status;
-
-  const posts = await prismaAdmin.post.findMany({
-    where: {
-      ...(statusFilter === "archived"
-        ? { NOT: { deletedAt: null } }
-        : {
-            deletedAt: null,
-            ...(statusFilter && statusFilter !== "all" 
-                ? { status: statusFilter as any } 
+  const [posts, counts] = await Promise.all([
+    prismaAdmin.post.findMany({
+      where: {
+        ...(statusFilter === "archived"
+          ? { NOT: { deletedAt: null } }
+          : {
+              deletedAt: null,
+              ...(statusFilter && statusFilter !== "all"
+                ? { status: statusFilter as PostStatus }
                 : {}),
-          }),
-    },
-    include: {
-      category: { select: { name: true } },
-      author: { select: { name: true } },
-    },
-    orderBy: { createdAt: "desc" },
-  });
+            }),
+      },
+      include: {
+        category: { select: { name: true } },
+        author: { select: { name: true } },
+      },
+      orderBy: { createdAt: "desc" },
+    }),
+    prismaAdmin.post.groupBy({
+      by: ["status"],
+      where: { deletedAt: null },
+      _count: { _all: true },
+    }),
+  ]);
+
+  const archivedCount = await prismaAdmin.post.count({ where: { NOT: { deletedAt: null } } });
+  const publishedCount = counts.find((item) => item.status === "PUBLISHED")?._count._all ?? 0;
+  const draftCount = counts.find((item) => item.status === "DRAFT")?._count._all ?? 0;
+  const activeTotal = publishedCount + draftCount;
 
   return (
     <Container className="py-10">
@@ -37,7 +49,7 @@ export default async function AdminPostsPage({
         <div>
           <h1 className="font-display text-2xl font-bold text-[var(--color-text)]">Blog Yazıları</h1>
           <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-            Tüm içerikleri buradan yönetebilir, yeni yazı ekleyebilirsiniz.
+            {activeTotal} aktif yazı · {publishedCount} yayında · {draftCount} taslak · {archivedCount} arşivde
           </p>
         </div>
         <Link

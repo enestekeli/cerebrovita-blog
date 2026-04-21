@@ -37,7 +37,9 @@ export function UserMenu({ name, role }: UserMenuProps) {
           {name.slice(0, 1).toUpperCase()}
         </span>
         <span className="text-xs font-medium">{name}</span>
-        <ChevronDown className={`h-3.5 w-3.5 text-[var(--color-text-muted)] transition ${open ? "rotate-180" : ""}`} />
+        <ChevronDown
+          className={`h-3.5 w-3.5 text-[var(--color-text-muted)] transition ${open ? "rotate-180" : ""}`}
+        />
       </button>
 
       {open ? (

@@ -67,9 +67,7 @@ export function RegisterForm() {
       {state.message ? (
         <p
           className={`rounded-2xl px-4 py-3 text-sm ${
-            state.status === "success"
-              ? "bg-emerald-50 text-emerald-700"
-              : "bg-red-50 text-red-700"
+            state.status === "success" ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700"
           }`}
         >
           {state.message}

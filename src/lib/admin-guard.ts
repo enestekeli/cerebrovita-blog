@@ -3,9 +3,7 @@ import "server-only";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 
-export type AdminGuardResult =
-  | { ok: true; userId: number }
-  | { ok: false; error: string };
+export type AdminGuardResult = { ok: true; userId: number } | { ok: false; error: string };
 
 export async function requireAdmin(): Promise<AdminGuardResult> {
   const session = await getServerSession(authOptions);

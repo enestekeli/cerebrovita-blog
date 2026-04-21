@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { Fragment, useState, useTransition } from "react";
 import { useFormState } from "react-dom";
 import Image from "next/image";
 import { Pencil, Trash2, Plus, X, Check, Eye, EyeOff } from "lucide-react";
@@ -180,8 +180,8 @@ export function VideoList({ videos }: { videos: Video[] }) {
             </thead>
             <tbody className="divide-y divide-[var(--color-border)]">
               {videos.map((video) => (
-                <>
-                  <tr key={video.id} className="hover:bg-[var(--color-bg-soft)] transition-colors">
+                <Fragment key={video.id}>
+                  <tr className="hover:bg-[var(--color-bg-soft)] transition-colors">
                     <td className="px-6 py-4">
                       {video.thumbnail ? (
                         <div className="relative h-10 w-16 overflow-hidden rounded-lg">
@@ -237,8 +237,8 @@ export function VideoList({ videos }: { videos: Video[] }) {
                     </td>
                   </tr>
                   {editId === video.id && (
-                    <tr key={`${video.id}-edit`}>
-                      <td colSpan={5} className="px-6 py-4">
+                    <tr>
+                      <td colSpan={6} className="px-6 py-4">
                         <VideoForm
                           action={updateVideoAction}
                           initialData={video}
@@ -247,7 +247,7 @@ export function VideoList({ videos }: { videos: Video[] }) {
                       </td>
                     </tr>
                   )}
-                </>
+                </Fragment>
               ))}
             </tbody>
           </table>

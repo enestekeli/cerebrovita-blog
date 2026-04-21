@@ -10,29 +10,20 @@ export function GenerateCodesForm() {
 
   return (
     <div className="rounded-[28px] border border-[var(--color-border)] bg-white p-6 shadow-sm">
-      <h2 className="mb-4 text-lg font-bold text-[var(--color-primary)]">Yeni Doktor Kodu Oluştur</h2>
+      <h2 className="mb-2 text-lg font-bold text-[var(--color-primary)]">Yeni Doktor Kodu Oluştur</h2>
+      <p className="mb-4 text-sm text-[var(--color-text-muted)]">
+        Aşağıdaki buton her tıklamada rastgele, 7 haneli ve tek kullanımlık bir doktor erişim kodu üretir.
+      </p>
       <form action={formAction} className="grid gap-4">
-        <div className="flex items-end gap-3">
-          <div className="grid gap-1.5">
-            <label className="text-sm font-medium text-[var(--color-text-muted)]" htmlFor="count">
-              Adet (maks. 20)
-            </label>
-            <input
-              className="w-28 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-soft)] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
-              defaultValue={1}
-              id="count"
-              max={20}
-              min={1}
-              name="count"
-              type="number"
-            />
-          </div>
+        <input name="count" type="hidden" value="1" />
+        <div className="flex items-center gap-3">
           <button
             className="rounded-xl bg-[var(--color-primary)] px-5 py-2 text-sm font-semibold text-white transition hover:opacity-90"
             type="submit"
           >
-            Oluştur
+            Rastgele Kod Üret
           </button>
+          <span className="text-xs text-[var(--color-text-muted)]">Kod üretildikten sonra yalnızca bu ekranda görünür.</span>
         </div>
 
         {state.message ? (
@@ -54,9 +45,8 @@ export function GenerateCodesForm() {
       </form>
 
       <p className="mt-4 text-xs leading-6 text-[var(--color-text-muted)]">
-        Oluşturulan kodlar{" "}
-        <span className="font-semibold text-red-600">yalnızca bu ekranda bir kez görüntülenir</span>
-        . Güvenli bir yere kopyalayın; veritabanında yalnızca karma hali saklanır.
+        Oluşturulan kodlar <span className="font-semibold text-red-600">yalnızca bu ekranda bir kez görüntülenir</span>.
+        Doktorlar bu kodla kayıt olur; veritabanında yalnızca karma hali saklanır.
       </p>
     </div>
   );

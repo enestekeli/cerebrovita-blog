@@ -6,6 +6,7 @@ import { prismaAdmin } from "@/lib/prisma";
 import { adminVideoSchema } from "@/lib/validations";
 import { parseYouTubeId, getYouTubeThumbnail } from "@/lib/youtube";
 import type { ActionState } from "@/lib/action-state";
+import { createAuditLog } from "@/lib/audit";
 
 function flattenErrors(error: { flatten: () => { fieldErrors: Record<string, string[]> } }) {
   return error.flatten().fieldErrors;
@@ -46,7 +47,7 @@ export async function createVideoAction(
       ? new Date(parsed.data.broadcastDate)
       : null;
 
-  await prismaAdmin.video.create({
+  const video = await prismaAdmin.video.create({
     data: {
       title: parsed.data.title,
       youtubeUrl: parsed.data.youtubeUrl,
@@ -58,6 +59,13 @@ export async function createVideoAction(
       broadcastDate,
       isActive: parsed.data.isActive ?? true,
     },
+  });
+
+  await createAuditLog({
+    action: "CREATE_VIDEO",
+    entity: "Video",
+    entityId: video.id,
+    meta: `Video oluşturuldu: ${video.title}`,
   });
 
   revalidatePath("/admin/videolar");
@@ -92,7 +100,7 @@ export async function updateVideoAction(
       ? new Date(parsed.data.broadcastDate)
       : null;
 
-  await prismaAdmin.video.update({
+  const video = await prismaAdmin.video.update({
     where: { id },
     data: {
       title: parsed.data.title,
@@ -107,6 +115,13 @@ export async function updateVideoAction(
     },
   });
 
+  await createAuditLog({
+    action: "UPDATE_VIDEO",
+    entity: "Video",
+    entityId: id,
+    meta: `Video güncellendi: ${video.title}`,
+  });
+
   revalidatePath("/admin/videolar");
   revalidatePath("/videolar");
 
@@ -117,7 +132,20 @@ export async function deleteVideoAction(id: number) {
   const guard = await requireAdmin();
   if (!guard.ok) return { ok: false as const, message: guard.error };
 
+  const video = await prismaAdmin.video.findUnique({
+    where: { id },
+    select: { id: true, title: true },
+  });
+  if (!video) return { ok: false as const, message: "Video bulunamadı." };
+
   await prismaAdmin.video.delete({ where: { id } });
+
+  await createAuditLog({
+    action: "DELETE_VIDEO",
+    entity: "Video",
+    entityId: id,
+    meta: `Video silindi: ${video.title}`,
+  });
 
   revalidatePath("/admin/videolar");
   revalidatePath("/videolar");
@@ -129,9 +157,17 @@ export async function toggleVideoActiveAction(id: number, isActive: boolean) {
   const guard = await requireAdmin();
   if (!guard.ok) return { ok: false as const, message: guard.error };
 
-  await prismaAdmin.video.update({
+  const video = await prismaAdmin.video.update({
     where: { id },
     data: { isActive: !isActive },
+    select: { id: true, title: true, isActive: true },
+  });
+
+  await createAuditLog({
+    action: video.isActive ? "ACTIVATE_VIDEO" : "DEACTIVATE_VIDEO",
+    entity: "Video",
+    entityId: id,
+    meta: `Video görünürlüğü güncellendi: ${video.title}`,
   });
 
   revalidatePath("/admin/videolar");

@@ -3,11 +3,6 @@ import { mockCategories, mockPosts } from "@/lib/mock-content";
 
 const postInclude = {
   category: true,
-  author: {
-    select: {
-      name: true,
-    },
-  },
 } as const;
 
 export type PublicCategory = {
@@ -32,9 +27,7 @@ export type PublicPost = {
   createdAt: Date;
   updatedAt: Date;
   categoryId: number | null;
-  authorId: number | null;
   category: PublicCategory | null;
-  author: { name: string } | null;
 };
 
 export type HeroSlide = {

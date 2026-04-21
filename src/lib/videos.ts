@@ -7,7 +7,11 @@ export async function getVideos({
   search?: string;
   category?: string;
 } = {}) {
-  const where: any = {
+  const where: {
+    isActive: boolean;
+    OR?: Array<Record<string, unknown>>;
+    category?: string;
+  } = {
     isActive: true,
   };
 
@@ -24,14 +28,12 @@ export async function getVideos({
   }
 
   try {
-    const videos = await prisma.video.findMany({
+    return await prisma.video.findMany({
       where,
       orderBy: {
         broadcastDate: "desc",
       },
     });
-
-    return videos;
   } catch (error) {
     console.error("Error fetching videos:", error);
     return [];
@@ -46,10 +48,8 @@ export async function getVideoCategories() {
       distinct: ["category"],
     });
 
-    const categories = videos
-      .map((v) => v.category)
-      .filter((c): c is string => !!c);
-    
+    const categories = videos.map((video) => video.category).filter((category): category is string => !!category);
+
     return ["Tümü", ...categories];
   } catch (error) {
     console.error("Error fetching video categories:", error);

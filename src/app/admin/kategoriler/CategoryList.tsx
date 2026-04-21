@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { Fragment, useState, useTransition } from "react";
 import { useFormState } from "react-dom";
 import { Pencil, Trash2, Plus, X, Check } from "lucide-react";
 import { AdminField } from "@/components/admin/AdminField";
@@ -138,8 +138,8 @@ export function CategoryList({ categories }: { categories: Category[] }) {
             </thead>
             <tbody className="divide-y divide-[var(--color-border)]">
               {categories.map((cat) => (
-                <>
-                  <tr key={cat.id} className="hover:bg-[var(--color-bg-soft)] transition-colors">
+                <Fragment key={cat.id}>
+                  <tr className="hover:bg-[var(--color-bg-soft)] transition-colors">
                     <td className="px-6 py-4">
                       <span
                         className="inline-block h-5 w-5 rounded-full border border-black/10"
@@ -169,7 +169,7 @@ export function CategoryList({ categories }: { categories: Category[] }) {
                     </td>
                   </tr>
                   {editId === cat.id && (
-                    <tr key={`${cat.id}-edit`}>
+                    <tr>
                       <td colSpan={5} className="px-6 py-4">
                         <CategoryForm
                           action={updateCategoryAction}
@@ -179,7 +179,7 @@ export function CategoryList({ categories }: { categories: Category[] }) {
                       </td>
                     </tr>
                   )}
-                </>
+                </Fragment>
               ))}
             </tbody>
           </table>

@@ -1,10 +1,14 @@
 import { Resend } from "resend";
+import { env } from "@/lib/env";
 
 const sender = process.env.RESEND_FROM_EMAIL ?? "Cerebrovita <onboarding@resend.dev>";
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 
 async function deliverEmail(subject: string, html: string, to: string) {
   if (!resend) {
+    if (env.isStrictProduction) {
+      throw new Error("[Mail Error] Resend is not configured in production.");
+    }
     console.warn(`[Mail Disabled] ${subject} -> ${to}`);
     console.warn(html);
     return;
@@ -30,6 +34,28 @@ export async function sendVerificationEmail(params: { email: string; name: strin
       </div>
     `,
     params.email,
+  );
+}
+
+export async function sendContactEmail(params: {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+}) {
+  await deliverEmail(
+    `[İletişim] ${params.subject}`,
+    `
+      <div style="font-family:Arial,sans-serif;line-height:1.6;color:#1f2937">
+        <h2 style="margin-bottom:12px">Yeni iletişim formu mesajı</h2>
+        <p><strong>Ad Soyad:</strong> ${params.name}</p>
+        <p><strong>E-posta:</strong> ${params.email}</p>
+        <p><strong>Konu:</strong> ${params.subject}</p>
+        <hr style="border:none;border-top:1px solid #e5e7eb;margin:16px 0" />
+        <p style="white-space:pre-wrap">${params.message}</p>
+      </div>
+    `,
+    env.resendFromEmail ?? "info@cerebrovita.com",
   );
 }
 

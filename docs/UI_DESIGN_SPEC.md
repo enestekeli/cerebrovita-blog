@@ -21,6 +21,7 @@
 | Nisan 2026 | **Kayıt formu:** "Doktor Kodu (Opsiyonel)" → "Erişim Kodu" (zorunlu alan) |
 | Nisan 2026 | `/dogrulama-gonder` yeni sayfası (ResendVerificationForm) |
 | Nisan 2026 | Admin paneli başlangıcı: `/admin/kodlar` sayfası |
+| 20 Nisan 2026 | Doktor erişim kodları kullanıcı yönetimi altına taşındı: `/admin/kullanicilar/erisim-kodlari` |
 
 ---
 
@@ -304,7 +305,7 @@ const outfit = Outfit({
 - Hover: thumbnail üzerinde siyah/70 overlay + beyaz play ikonu
 - Tıklandığında: `VideoEmbed` modal açılır
 - Sadece `doctor` ve `admin` rolü görebilir
-- Kilitli icon (`🔒`) member rolünde görünür, tıklanınca "Bu içerik doktor üyelerine özeldir" mesajı
+- Giriş yapmamış kullanıcıya kilitli CTA görünür; erişim için giriş veya kayıt akışı gösterilir
 
 ---
 
@@ -349,7 +350,7 @@ Header'da oturum açık kullanıcı için gösterilir. Kategoriler dropdown ile 
           ↓ (tıklandığında)
 ┌─────────────────────────┐
 │  Ad Soyad               │
-│  MEMBER / DOCTOR / ADMIN│  ← Rol (uppercase)
+│  DOCTOR / ADMIN         │  ← Rol (uppercase)
 ├─────────────────────────┤
 │  Profil                 │  → /profil
 │  Admin                  │  → /admin  (sadece ADMIN'e görünür)
@@ -572,17 +573,6 @@ const [hero, heroSecond, ...secondary] = posts;  // 5 yazı, 2+3 bölünmesi
 └───────────────────────────────────────────────────────────────┘
 ```
 
-**Giriş yapmış — MEMBER rolü:**
-```
-┌───────────────────────────────────────────────────────────────┐
-│  🎥 Canlı Yayın Arşivi                                        │
-│  ───────────────────                                          │
-│  ⚠️ Bu içerikler doktor üyelerimize özeldir.                  │
-│  Erişim için bizimle iletişime geçin.                         │
-│  [İletişim →]                                                  │
-└───────────────────────────────────────────────────────────────┘
-```
-
 **Giriş yapmış — DOCTOR veya ADMIN rolü:**
 ```
 ┌───────────────────────────────────────────────────────────────┐
@@ -650,7 +640,7 @@ Rate limit: 3 istek / saat / (IP + e-posta)
 
 ### 5.5 Admin Panel Layout
 
-Mevcut aktif admin sayfası: `/admin/kodlar`
+Mevcut aktif admin sayfası: `/admin/kullanicilar/erisim-kodlari`
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -663,12 +653,12 @@ Mevcut aktif admin sayfası: `/admin/kodlar`
 │                                                                  │
 │  ┌─────────────────────────────────────────────────────────┐    │
 │  │ Yeni Doktor Kodu Oluştur                                │    │
-│  │  Adet [  1  ] [Oluştur]                                 │    │
+│  │  [Rastgele Kod Üret]                                    │    │
 │  │                                                         │    │
-│  │  ✅ 2 adet kod oluşturuldu. Bu kodları kaydedin...      │    │
+│  │  ✅ Kod oluşturuldu. Bu kodu kaydedin...                │    │
 │  │  ┌────────────────────┐                                 │    │
 │  │  │  3847291           │ ← plain kod, yalnızca 1 kez    │    │
-│  │  │  5012847           │   görüntülenir                  │    │
+│  │  │                    │   görüntülenir                  │    │
 │  │  └────────────────────┘                                 │    │
 │  └─────────────────────────────────────────────────────────┘    │
 │                                                                  │

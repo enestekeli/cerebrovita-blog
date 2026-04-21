@@ -28,7 +28,7 @@ export default async function EditPostPage({ params }: { params: { id: string } 
       <div className="mb-10">
         <h1 className="font-display text-3xl font-bold text-[var(--color-text)]">Yazıyı Düzenle</h1>
         <p className="mt-2 text-[var(--color-text-muted)]">
-          "{post.title}" yazısını güncelliyorsunuz.
+          &quot;{post.title}&quot; yazısını güncelliyorsunuz.
         </p>
       </div>
 

@@ -127,7 +127,7 @@ export function MobileMenu({ categories, sessionUser }: MobileMenuProps) {
               href="/kayit"
               onClick={() => setOpen(false)}
             >
-              Üye Ol
+              Kayıt Ol
             </Link>
           </div>
         )}

@@ -23,7 +23,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: ["var(--font-sans)", "Segoe UI", "Arial", "sans-serif"],
-        display: ["var(--font-sans)", "Segoe UI", "Arial", "sans-serif"],
+        display: ["var(--font-display)", "var(--font-sans)", "Segoe UI", "Arial", "sans-serif"],
       },
       keyframes: {
         "fade-in-up": {

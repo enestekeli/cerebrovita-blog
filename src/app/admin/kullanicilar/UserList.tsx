@@ -2,16 +2,16 @@
 
 import { useTransition } from "react";
 import { useFormState } from "react-dom";
-import { ShieldCheck, UserX, UserCheck } from "lucide-react";
+import { ShieldCheck, UserCheck, UserX } from "lucide-react";
 import { AdminStatusBadge } from "@/components/admin/AdminStatusBadge";
 import { idleActionState } from "@/lib/action-state";
-import { updateUserRoleAction, toggleUserApprovedAction } from "@/lib/admin-users-actions";
+import { toggleUserApprovedAction, updateUserRoleAction } from "@/lib/admin-users-actions";
 
 type User = {
   id: number;
   name: string;
   email: string;
-  role: "ADMIN" | "DOCTOR" | "MEMBER";
+  role: "ADMIN" | "DOCTOR";
   isApproved: boolean;
   emailVerifiedAt: Date | null;
   createdAt: Date;
@@ -22,29 +22,28 @@ function RoleForm({ user }: { user: User }) {
 
   return (
     <form action={formAction} className="flex items-center gap-2">
-      <input type="hidden" name="userId" value={user.id} />
+      <input name="userId" type="hidden" value={user.id} />
       <select
-        name="role"
-        defaultValue={user.role}
         className="rounded-lg border border-[var(--color-border)] bg-white px-2 py-1 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/20"
+        defaultValue={user.role}
+        name="role"
       >
         <option value="ADMIN">Admin</option>
         <option value="DOCTOR">Doktor</option>
-        <option value="MEMBER">Üye</option>
       </select>
       <button
-        type="submit"
         className="flex items-center gap-1 rounded-lg bg-[var(--color-primary)] px-2.5 py-1 text-xs font-semibold text-white transition hover:opacity-90"
         title="Rolü güncelle"
+        type="submit"
       >
         <ShieldCheck className="h-3 w-3" />
         Kaydet
       </button>
-      {state.message && (
+      {state.message ? (
         <span className={`text-xs ${state.status === "success" ? "text-emerald-600" : "text-red-600"}`}>
           {state.message}
         </span>
-      )}
+      ) : null}
     </form>
   );
 }
@@ -60,13 +59,13 @@ function ApproveToggle({ user }: { user: User }) {
 
   return (
     <button
-      onClick={handleToggle}
-      disabled={isPending}
       className={`flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium transition disabled:opacity-50 ${
         user.isApproved
           ? "bg-red-50 text-red-600 hover:bg-red-100"
           : "bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
       }`}
+      disabled={isPending}
+      onClick={handleToggle}
       title={user.isApproved ? "Hesabı devre dışı bırak" : "Hesabı aktifleştir"}
     >
       {user.isApproved ? (
@@ -103,12 +102,12 @@ export function UserList({ users }: { users: User[] }) {
             </thead>
             <tbody className="divide-y divide-[var(--color-border)]">
               {users.map((user) => (
-                <tr key={user.id} className="hover:bg-[var(--color-bg-soft)] transition-colors">
+                <tr key={user.id} className="transition-colors hover:bg-[var(--color-bg-soft)]">
                   <td className="px-6 py-4 font-medium text-[var(--color-primary)]">{user.name}</td>
                   <td className="px-6 py-4 text-[var(--color-text-muted)]">{user.email}</td>
                   <td className="px-6 py-4">
                     {user.emailVerifiedAt ? (
-                      <span className="text-xs text-emerald-600">✓ Doğrulandı</span>
+                      <span className="text-xs text-emerald-600">Doğrulandı</span>
                     ) : (
                       <span className="text-xs text-amber-600">Bekliyor</span>
                     )}

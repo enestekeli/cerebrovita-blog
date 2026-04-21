@@ -10,7 +10,9 @@
     "prisma:generate": "dotenv -e .env.local -- prisma generate",
     "prisma:migrate": "dotenv -e .env.local -- prisma migrate dev",
     "prisma:seed": "dotenv -e .env.local -- prisma db seed",
-    "prisma:validate": "dotenv -e .env.local -- prisma validate"
+    "prisma:validate": "dotenv -e .env.local -- prisma validate",
+    "users:clear": "dotenv -e .env.local -- tsx prisma/clear-users.ts",
+    "smoke:production": "node scripts/smoke-test-production.mjs"
   },
   "dependencies": {
     "@prisma/client": "^5.22.0",

@@ -8,6 +8,7 @@ export function CategoryStrip({
     name: string;
     slug: string;
     color: string;
+    description?: string | null;
   }[];
 }) {
   if (categories.length === 0) return null;
@@ -25,24 +26,30 @@ export function CategoryStrip({
 
   return (
     <section className="section-spacing">
-      <div className="mb-8 flex items-end justify-between gap-4">
+      <div className="mb-8 grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-end">
         <div>
-          <p className="eyebrow">Kategori Şeridi</p>
-          <h2 className="section-title">Konular arasında hızlı geçiş</h2>
+          <p className="eyebrow">Kategori Akışı</p>
+          <h2 className="section-title">Konular arasında bilinçli geçiş</h2>
         </div>
-        <Link
-          className="hidden text-sm font-medium text-[var(--color-accent-darker)] md:inline-flex"
-          href="/blog"
-        >
-          Tüm yazılar
-        </Link>
+        <div className="flex items-end justify-between gap-4">
+          <p className="hidden text-sm leading-8 text-[var(--color-text-muted)] md:block">
+            Her kategori, tekil bir etiket değil; birlikte okunması tasarlanan bir içerik kümesi.
+            Bu alan hızlı gezinme yerine bağlam kurmayı hedefliyor.
+          </p>
+          <Link
+            className="inline-flex text-sm font-medium text-[var(--color-accent-darker)]"
+            href="/blog"
+          >
+            Tüm yazılar
+          </Link>
+        </div>
       </div>
 
       <div className={gridClass}>
         {categories.map((category) => (
           <Link
             key={category.id}
-            className="group relative overflow-hidden rounded-2xl border border-white/60 bg-white/60 p-6 shadow-[0_2px_12px_rgba(0,0,0,0.03)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(0,0,0,0.08)]"
+            className="group relative overflow-hidden rounded-[1.75rem] border border-white/60 bg-white/75 p-6 shadow-[0_8px_28px_rgba(15,23,42,0.05)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(15,23,42,0.08)]"
             href={`/kategori/${category.slug}`}
           >
             <div
@@ -53,7 +60,7 @@ export function CategoryStrip({
               className="absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-20 blur-3xl transition-opacity duration-300 group-hover:opacity-40"
               style={{ backgroundColor: category.color }}
             />
-            
+
             <div
               className="relative mb-4 flex h-12 w-12 items-center justify-center rounded-xl text-lg font-bold transition-transform duration-300 group-hover:scale-110"
               style={{
@@ -65,8 +72,11 @@ export function CategoryStrip({
             </div>
             <h3 className="font-display text-lg font-bold leading-snug">{category.name}</h3>
             <p className="mt-2 text-sm leading-7 text-[var(--color-text-muted)]">
-              Kategori yazılarını ve editör seçimlerini inceleyin.
+              {category.description ?? "Bu konu başlığındaki yazıları ve editör seçimlerini inceleyin."}
             </p>
+            <span className="mt-5 inline-flex text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-accent-darker)]">
+              Kategoriye git
+            </span>
           </Link>
         ))}
       </div>

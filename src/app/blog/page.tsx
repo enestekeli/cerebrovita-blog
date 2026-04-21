@@ -3,16 +3,20 @@ import { PostCard } from "@/components/blog/PostCard";
 import { Pagination } from "@/components/blog/Pagination";
 import { Container } from "@/components/layout/Container";
 import { getCategories, getPublishedPosts } from "@/lib/content";
+import { absoluteUrl } from "@/lib/site";
 
 export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Bilgi Merkezi ve Uzman Yazıları",
   description: "Nöroloji, beslenme ve bağışıklık konularında güncel bilimsel makaleler, uzman görüşleri ve sağlıklı yaşam rehberleri.",
+  alternates: { canonical: "/blog" },
   openGraph: {
     title: "Cerebrovita Bilgi Merkezi",
     description: "Sağlık profesyonelleri için editoryal blog akışı.",
-  }
+    url: absoluteUrl("/blog"),
+    type: "website",
+  },
 };
 
 export default async function BlogPage({

@@ -47,7 +47,6 @@ export const mockCategories: MockCategory[] = [
   },
 ];
 
-const author = { name: "Cerebrovita Ekibi" };
 const category = mockCategories[0];
 const catBeslenme = mockCategories[1];
 const catVitamin = mockCategories[2];
@@ -81,9 +80,9 @@ export const mockPosts: PublicPost[] = [
     createdAt: new Date("2026-03-25T09:00:00.000Z"),
     updatedAt: new Date("2026-03-25T09:00:00.000Z"),
     categoryId: 1,
-    authorId: 1,
+
     category: mockCategories[0],
-    author,
+
   },
   {
     id: 101,
@@ -122,9 +121,9 @@ export const mockPosts: PublicPost[] = [
     createdAt: new Date("2025-09-30T09:00:00.000Z"),
     updatedAt: new Date("2025-09-30T09:00:00.000Z"),
     categoryId: category.id,
-    authorId: 1,
+
     category,
-    author,
+
   },
   {
     id: 102,
@@ -164,9 +163,9 @@ export const mockPosts: PublicPost[] = [
     createdAt: new Date("2025-09-29T09:00:00.000Z"),
     updatedAt: new Date("2025-09-29T09:00:00.000Z"),
     categoryId: category.id,
-    authorId: 1,
+
     category,
-    author,
+
   },
   {
     id: 103,
@@ -208,9 +207,9 @@ export const mockPosts: PublicPost[] = [
     createdAt: new Date("2025-09-29T08:00:00.000Z"),
     updatedAt: new Date("2025-09-29T08:00:00.000Z"),
     categoryId: category.id,
-    authorId: 1,
+
     category,
-    author,
+
   },
   {
     id: 104,
@@ -252,9 +251,9 @@ export const mockPosts: PublicPost[] = [
     createdAt: new Date("2025-09-22T09:00:00.000Z"),
     updatedAt: new Date("2025-09-22T09:00:00.000Z"),
     categoryId: category.id,
-    authorId: 1,
+
     category,
-    author,
+
   },
 
   // ── Beslenme & Diyet ──────────────────────────────────────────────────────
@@ -290,9 +289,9 @@ export const mockPosts: PublicPost[] = [
     createdAt: new Date("2025-10-08T09:00:00.000Z"),
     updatedAt: new Date("2025-10-08T09:00:00.000Z"),
     categoryId: catBeslenme.id,
-    authorId: 1,
+
     category: catBeslenme,
-    author,
+
   },
   {
     id: 106,
@@ -325,9 +324,9 @@ export const mockPosts: PublicPost[] = [
     createdAt: new Date("2025-10-12T09:00:00.000Z"),
     updatedAt: new Date("2025-10-12T09:00:00.000Z"),
     categoryId: catBeslenme.id,
-    authorId: 1,
+
     category: catBeslenme,
-    author,
+
   },
   {
     id: 107,
@@ -360,9 +359,9 @@ export const mockPosts: PublicPost[] = [
     createdAt: new Date("2025-10-18T09:00:00.000Z"),
     updatedAt: new Date("2025-10-18T09:00:00.000Z"),
     categoryId: catBeslenme.id,
-    authorId: 1,
+
     category: catBeslenme,
-    author,
+
   },
   {
     id: 108,
@@ -400,9 +399,9 @@ export const mockPosts: PublicPost[] = [
     createdAt: new Date("2025-10-22T09:00:00.000Z"),
     updatedAt: new Date("2025-10-22T09:00:00.000Z"),
     categoryId: catBeslenme.id,
-    authorId: 1,
+
     category: catBeslenme,
-    author,
+
   },
   {
     id: 109,
@@ -434,9 +433,9 @@ export const mockPosts: PublicPost[] = [
     createdAt: new Date("2025-10-28T09:00:00.000Z"),
     updatedAt: new Date("2025-10-28T09:00:00.000Z"),
     categoryId: catBeslenme.id,
-    authorId: 1,
+
     category: catBeslenme,
-    author,
+
   },
 
   // ── Vitamin & Mineral ─────────────────────────────────────────────────────
@@ -473,9 +472,9 @@ export const mockPosts: PublicPost[] = [
     createdAt: new Date("2025-11-03T09:00:00.000Z"),
     updatedAt: new Date("2025-11-03T09:00:00.000Z"),
     categoryId: catVitamin.id,
-    authorId: 1,
+
     category: catVitamin,
-    author,
+
   },
   {
     id: 111,
@@ -509,9 +508,9 @@ export const mockPosts: PublicPost[] = [
     createdAt: new Date("2025-11-10T09:00:00.000Z"),
     updatedAt: new Date("2025-11-10T09:00:00.000Z"),
     categoryId: catVitamin.id,
-    authorId: 1,
+
     category: catVitamin,
-    author,
+
   },
   {
     id: 112,
@@ -551,9 +550,9 @@ export const mockPosts: PublicPost[] = [
     createdAt: new Date("2025-11-17T09:00:00.000Z"),
     updatedAt: new Date("2025-11-17T09:00:00.000Z"),
     categoryId: catVitamin.id,
-    authorId: 1,
+
     category: catVitamin,
-    author,
+
   },
   {
     id: 113,
@@ -585,9 +584,9 @@ export const mockPosts: PublicPost[] = [
     createdAt: new Date("2025-11-24T09:00:00.000Z"),
     updatedAt: new Date("2025-11-24T09:00:00.000Z"),
     categoryId: catVitamin.id,
-    authorId: 1,
+
     category: catVitamin,
-    author,
+
   },
   {
     id: 114,
@@ -620,9 +619,9 @@ export const mockPosts: PublicPost[] = [
     createdAt: new Date("2025-12-01T09:00:00.000Z"),
     updatedAt: new Date("2025-12-01T09:00:00.000Z"),
     categoryId: catVitamin.id,
-    authorId: 1,
+
     category: catVitamin,
-    author,
+
   },
 ];
 

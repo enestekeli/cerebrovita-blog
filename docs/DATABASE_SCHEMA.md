@@ -2,9 +2,9 @@
 
 > **ORM:** Prisma  
 > **Dev & Production:** PostgreSQL (Neon.tech)  
-> **Son Güncelleme:** Nisan 2026 (Faz 2.1 — Rol sistemi, DOMPurify çözümü)  
+> **Son Güncelleme:** Nisan 2026 (Faz 3 hazırlığı — iki rol modeli)  
 > **Faz2 Eklentileri:** VerificationToken, PasswordResetToken, DoctorAccessCode modelleri  
-> **Faz2.1 Değişiklikleri:** Erişim kodu zorunlu, ADMIN/DOCTOR iki rol sistemi, admin paneli
+> **Faz2.1 Değişiklikleri:** Erişim kodu zorunlu, yalnızca `ADMIN/DOCTOR` rol sistemi, admin paneli
 
 ---
 
@@ -91,7 +91,7 @@ model User {
   email         String    @unique
   passwordHash  String    @map("password_hash")
   specialty     String?   // Uzmanlık alanı (opsiyonel)
-  role          Role      @default(MEMBER)
+  role          Role
   isApproved    Boolean   @default(true) @map("is_approved")
   createdAt     DateTime  @default(now()) @map("created_at")
   updatedAt     DateTime  @updatedAt @map("updated_at")
@@ -107,7 +107,6 @@ model User {
 enum Role {
   ADMIN
   DOCTOR
-  MEMBER
 }
 
 // ─────────────────────────────────────────────────────
@@ -223,7 +222,7 @@ model AuditLog {
 | `email_verified_at` | DATETIME | ❌ | NULL | **NULL = doğrulanmamış** (giriş engellenir) |
 | `password_hash` | VARCHAR(255) | ✅ | — | bcrypt hash |
 | `specialty` | VARCHAR(100) | ❌ | NULL | Uzmanlık alanı |
-| `role` | ENUM | ✅ | 'MEMBER' | ADMIN / DOCTOR / MEMBER |
+| `role` | ENUM | ✅ | — | ADMIN / DOCTOR |
 | `is_approved` | BOOLEAN | ✅ | true | Hesap aktif mi? |
 | `created_at` | DATETIME | ✅ | NOW() | Kayıt tarihi |
 | `updated_at` | DATETIME | ✅ | NOW() | Son güncelleme |
@@ -236,7 +235,10 @@ model AuditLog {
 **Rol Açıklamaları:**
 - `ADMIN` → Tam yetki, admin paneline erişir. Kayıtta `ADMIN_ACCESS_CODE` env değeri (varsayılan: `0101010`) girilince atanır.
 - `DOCTOR` → Blog + video arşivi erişimi. Kayıtta geçerli 7 haneli `DoctorAccessCode` ile atanır.
-- `MEMBER` → Eski kayıtlar için DB enum'da korunuyor. **Yeni kayıtlarda artık atanmaz.** Erişim kodu zorunlu olduğu için kodsuz kayıt mümkün değil.
+
+**Rol Modeli Notu:**
+- Aktif sistemde yalnızca `ADMIN` ve `DOCTOR` rolleri bulunur.
+- Kayıt için erişim kodu zorunludur; kodsuz genel üyelik yoktur.
 
 **Kayıt Kodu Mantığı:**
 
@@ -449,12 +451,12 @@ if (!id) {
 - `is_active: false` veya `expires_at` geçmişse kod geçersiz
 - Her kod tek kullanımlık (`used_by_id` UNIQUE)
 - Plain kod veritabanında saklanmaz — yalnızca SHA-256 karması (`code_hash`) tutulur
-- Plain kod yalnızca admin paneli üretim anında (`/admin/kodlar`) bir kez gösterilir
+- Plain kod yalnızca admin paneli üretim anında (`/admin/kullanicilar/erisim-kodlari`) bir kez gösterilir
 - Admin kodu (`ADMIN_ACCESS_CODE` env) `DoctorAccessCode` tablosuna kaydedilmez; yalnızca env değeriyle karşılaştırılır
 
 **Kod Üretme Akışı (admin paneli):**
 ```text
-Admin → /admin/kodlar → "Oluştur" butonu
+Admin → /admin/kullanicilar/erisim-kodlari → "Rastgele Kod Üret" butonu
   -> generateDoctorAccessCodeAction(count)
   -> Her kod için: Math.floor(1_000_000 + Math.random() * 9_000_000)
   -> hashDoctorAccessCode(plain) → codeHash

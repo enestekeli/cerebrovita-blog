@@ -5,6 +5,7 @@ import { Pagination } from "@/components/blog/Pagination";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import { Container } from "@/components/layout/Container";
 import { getPostsByCategory } from "@/lib/content";
+import { absoluteUrl } from "@/lib/site";
 
 export const revalidate = 60;
 
@@ -19,9 +20,19 @@ export async function generateMetadata({
     return { title: "Kategori Bulunamadı" };
   }
 
+  const description =
+    result.category.description || `${result.category.name} kategorisine ait blog içerikleri.`;
+
   return {
     title: result.category.name,
-    description: result.category.description || `${result.category.name} kategorisine ait blog içerikleri.`,
+    description,
+    alternates: { canonical: `/kategori/${params.slug}` },
+    openGraph: {
+      title: `${result.category.name} | Cerebrovita`,
+      description,
+      url: absoluteUrl(`/kategori/${params.slug}`),
+      type: "website",
+    },
   };
 }
 
@@ -54,7 +65,8 @@ export default async function CategoryPage({
         <p className="eyebrow">Kategori</p>
         <h1 className="section-title">{result.category.name}</h1>
         <p className="text-base leading-8 text-[var(--color-text-muted)]">
-          {result.category.description || `${result.category.name} kategorisindeki yayımlanmış yazılar burada listelenir.`}
+          {result.category.description ||
+            `${result.category.name} kategorisindeki yayımlanmış yazılar burada listelenir.`}
         </p>
       </div>
 
@@ -65,7 +77,11 @@ export default async function CategoryPage({
               <PostCard key={post.id} post={post} />
             ))}
           </div>
-          <Pagination basePath={`/kategori/${result.category.slug}`} currentPage={result.currentPage} totalPages={result.totalPages} />
+          <Pagination
+            basePath={`/kategori/${result.category.slug}`}
+            currentPage={result.currentPage}
+            totalPages={result.totalPages}
+          />
         </>
       ) : (
         <div className="rounded-2xl border border-dashed border-[var(--color-border)] bg-[var(--color-bg-soft)] p-10 text-center text-[var(--color-text-muted)]">

@@ -157,9 +157,22 @@ export async function deletePostAction(id: number) {
   const guard = await requireAdmin();
   if (!guard.ok) return { ok: false as const, message: guard.error };
 
+  const post = await prismaAdmin.post.findUnique({
+    where: { id },
+    select: { id: true, title: true, slug: true },
+  });
+  if (!post) return { ok: false as const, message: "Yazı bulunamadı." };
+
   await prismaAdmin.post.update({
     where: { id },
     data: { deletedAt: new Date() },
+  });
+
+  await createAuditLog({
+    action: "ARCHIVE_POST",
+    entity: "Post",
+    entityId: id,
+    meta: `Yazı arşive alındı: ${post.title}`,
   });
 
   revalidatePath("/admin/yazilar");
@@ -173,9 +186,22 @@ export async function restorePostAction(id: number) {
   const guard = await requireAdmin();
   if (!guard.ok) return { ok: false as const, message: guard.error };
 
+  const post = await prismaAdmin.post.findUnique({
+    where: { id },
+    select: { id: true, title: true, slug: true },
+  });
+  if (!post) return { ok: false as const, message: "Yazı bulunamadı." };
+
   await prismaAdmin.post.update({
     where: { id },
     data: { deletedAt: null },
+  });
+
+  await createAuditLog({
+    action: "RESTORE_POST",
+    entity: "Post",
+    entityId: id,
+    meta: `Yazı arşivden geri alındı: ${post.title}`,
   });
 
   revalidatePath("/admin/yazilar");
@@ -188,7 +214,20 @@ export async function permanentDeletePostAction(id: number) {
   const guard = await requireAdmin();
   if (!guard.ok) return { ok: false as const, message: guard.error };
 
+  const post = await prismaAdmin.post.findUnique({
+    where: { id },
+    select: { id: true, title: true },
+  });
+  if (!post) return { ok: false as const, message: "Yazı bulunamadı." };
+
   await prismaAdmin.post.delete({ where: { id } });
+
+  await createAuditLog({
+    action: "DELETE_POST",
+    entity: "Post",
+    entityId: id,
+    meta: `Yazı kalıcı silindi: ${post.title}`,
+  });
 
   revalidatePath("/admin/yazilar");
   revalidatePath("/blog");
@@ -203,9 +242,17 @@ export async function togglePostStatusAction(id: number, currentStatus: PostStat
   const nextStatus: PostStatus =
     currentStatus === PostStatus.PUBLISHED ? PostStatus.DRAFT : PostStatus.PUBLISHED;
 
-  await prismaAdmin.post.update({
+  const post = await prismaAdmin.post.update({
     where: { id },
     data: { status: nextStatus },
+    select: { id: true, title: true },
+  });
+
+  await createAuditLog({
+    action: nextStatus === PostStatus.PUBLISHED ? "PUBLISH_POST" : "UNPUBLISH_POST",
+    entity: "Post",
+    entityId: id,
+    meta: `Yazı durumu güncellendi: ${post.title} -> ${nextStatus}`,
   });
 
   revalidatePath("/admin/yazilar");

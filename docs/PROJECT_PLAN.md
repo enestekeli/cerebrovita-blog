@@ -2,7 +2,7 @@
 
 > Metodoloji: Sprint bazlı geliştirme  
 > Sprint süresi: 3-5 gün  
-> Son güncelleme: 20 Nisan 2026
+> Son güncelleme: 21 Nisan 2026 (rev 2)
 
 ## Proje Özeti
 
@@ -14,7 +14,7 @@
 | Stack | `Next.js 14`, `TypeScript`, `Tailwind`, `Prisma`, `NextAuth.js v4` |
 | Veritabanı | `PostgreSQL / Neon` |
 | Deploy | `Vercel` |
-| Mevcut aşama | FAZE 0 tamamlandı, FAZE 1 tamamlandı, FAZE 1.1 büyük ölçüde tamamlandı, FAZE 2 uygulandı |
+| Mevcut aşama | FAZE 0-4 tamamlandı, FAZE 5 kısmen tamamlandı |
 
 ## Sprint 0 - Ortam ve Altyapı
 
@@ -34,15 +34,10 @@ Hedef: Çalışan Next.js uygulama iskeleti, gerçek DB bağlantısı ve temel a
 | YouTube URL guard | Tamamlandı | Invalid ID reject davranışı var |
 | Image remotePatterns | Tamamlandı | `next.config.mjs` |
 | İlk migration | Tamamlandı | `0001_init` |
-| Neon bağlantısı | Tamamlandı | Gerçek Neon Free DB ile doğrulandı |
+| Auth migration | Tamamlandı | `20260420_faze2_auth` |
+| Neon bağlantısı | Tamamlandı | Gerçek DB ile çalışıyor |
 | Seed | Tamamlandı | Gerçek DB üzerinde çalıştı |
 | Lint/build doğrulaması | Tamamlandı | Güncel durumda geçiyor |
-
-Kapanış çıktısı:
-
-- 1 admin kullanıcı
-- 3 kategori
-- 15 yazı
 
 ## Sprint 1 - Public Frontend
 
@@ -62,7 +57,6 @@ Hedef: Kullanıcının gezebildiği ve içerik okuyabildiği public site.
 | `/kategori/[slug]` | Tamamlandı | Kategori listesi |
 | `/hakkimizda` | Tamamlandı | Statik sayfa |
 | `/iletisim` | Tamamlandı | Backend'siz form UI |
-| `/videolar` | Tamamlandı | Placeholder public sayfa |
 | Responsive kontrol | Kısmen | Temel yapı var, ikinci UI turu açık |
 
 ## Sprint 1.1 - İçerik ve Görsel Rafine
@@ -98,73 +92,92 @@ Hedef: Kullanıcıların kayıt olduğu, giriş yaptığı, hesap doğruladığ�
 | Şifremi unuttum | Tamamlandı | `/sifremi-unuttum` |
 | Şifre sıfırlama | Tamamlandı | `/sifre-sifirla` |
 | E-posta doğrulama | Tamamlandı | `/email-dogrula` |
+| Doğrulama maili yeniden gönderme | Tamamlandı | `/dogrulama-gonder` |
 | E-posta değişikliği | Tamamlandı | `pendingEmail` + yeniden doğrulama |
 | Doktor erişim kodu modeli | Tamamlandı | Hashlenmiş, tek kullanımlık |
-| Doktor koduyla kayıt | Tamamlandı | Geçerli kodla `DOCTOR` rolü |
-| Upstash rate-limit helper | Tamamlandı | Env yoksa local fallback ile |
-| Resend helper | Tamamlandı | Env girildiğinde gerçek mail gönderir |
-| Auth migration | Tamamlandı | `20260420_faze2_auth` |
+| Admin kayıt kodu desteği | Tamamlandı | `ADMIN_ACCESS_CODE` |
+| Upstash rate-limit helper | Tamamlandı | Env yoksa local fallback |
+| Resend helper | Tamamlandı | Env yoksa console fallback |
 
 Sprint 2 notları:
 
 - Doktor kodu plaintext tutulmuyor.
-- Seed tarafında opsiyonel `SEED_DOCTOR_ACCESS_CODE` desteği var.
-- Upstash ve Resend için gerçek production env henüz girilmedi.
+- Aktif rol modeli `ADMIN` ve `DOCTOR` ile sınırlı.
+- Yeni kayıt akışı erişim kodu zorunluluğuna alınmış durumda.
 
 ## Sprint 3 - Video Arşivi
-+
-+Hedef: Doktor ve admin rolündeki kullanıcıların arşivlenmiş yayınlara erişmesi.
-+
-+| Görev | Durum | Not |
-+| --- | --- | --- |
-+| `/videolar` gerçek liste | Tamamlandı | Rol bazlı, arama ve filtreleme var |
-+| Rol bazlı erişim | Tamamlandı | Guest / Member / Doctor ayrımı |
-+| Kilitli CTA | Tamamlandı | Üyelik ve doktorluk teşvik mesajları |
-+| Video card sistemi | Tamamlandı | Thumbnail, konuşmacı, tarih, kategori |
-+| YouTube embed modal | Tamamlandı | `youtube-nocookie.com` |
-+| Video arama | Tamamlandı | Başlık + konuşmacı + açıklama |
-+
-+Sprint 3 notları:
-+
-+- Video verileri `mockVideos` üzerinden besleniyor.
-+- Sadece `DOCTOR` ve `ADMIN` rolleri videoları izleyebilir.
-+
-+## Sprint 4 - Admin Paneli
-+
-+Hedef: Adminin yazı, kategori, kullanıcı, doktor kodu ve video yönetebilmesi.
-+
-| Görev | Durum | Not |
-| --- | --- | --- |
-| Admin layout | Bekliyor | Sidebar/topbar |
-| Dashboard | Bekliyor | İstatistik kartları |
-| Yazı CRUD | Bekliyor | Rich editor + mutation flow |
-| Kategori CRUD | Bekliyor | Renk ve slug yönetimi |
-| Video CRUD | Bekliyor | YouTube ID parse |
-| Kullanıcı yönetimi | Bekliyor | Rol değiştirme |
-| Doktor kodu üretimi | Bekliyor | Admin paneli üzerinden |
-| Soft delete arşivi | Bekliyor | `prismaAdmin` burada kullanılacak |
-| Audit log | Bekliyor | Admin aksiyonları |
 
-## Sprint 5 - Production
-
-Hedef: Canlı siteyi production ortamında çalıştırmak.
+Hedef: Doktor ve admin rolündeki kullanıcıların arşivlenmiş yayınlara erişmesi.
 
 | Görev | Durum | Not |
 | --- | --- | --- |
-| Vercel import | Bekliyor | Repo temizlenince |
-| Production env tanımları | Bekliyor | Neon, NextAuth, Upstash, Resend |
-| Production migrate | Bekliyor | `prisma migrate deploy` |
-| Production seed stratejisi | Bekliyor | Admin ve doktor kodu politikası netleşecek |
-| DNS/CNAME | Bekliyor | `blog.cerebrovita.com` |
-| Sitemap/robots | Bekliyor | SEO fazı |
-| Lighthouse | Bekliyor | Performans kontrolü |
+| `/videolar` gerçek liste | Tamamlandı | Rol bazlı, arama ve filtreleme var |
+| Rol bazlı erişim | Tamamlandı | Guest / Doctor / Admin ayrımı var |
+| Kilitli CTA | Tamamlandı | Guest için erişim çağrısı, yetkili kullanıcılar için arşiv görünümü |
+| Video card sistemi | Tamamlandı | Thumbnail, konuşmacı, tarih, kategori |
+| YouTube embed modal | Tamamlandı | `youtube-nocookie.com` kullanılıyor |
+| Video arama | Tamamlandı | Başlık + konuşmacı + açıklama |
+| Veri kaynağı | Kısmen | Şu an `mockVideos`, daha sonra gerçek admin akışıyla beslenecek |
+
+## Sprint 4 - Admin Paneli
+
+Hedef: Adminin yazı, kategori, kullanıcı, doktor kodu, video ve audit akışlarını yönetebilmesi.
+
+| Görev | Durum | Not |
+| --- | --- | --- |
+| Admin layout | Tamamlandı | Route guard + admin nav var |
+| Dashboard | Tamamlandı | Gerçek sayaçlar ve son aktiviteler bağlı |
+| Doktor kodu üretimi | Tamamlandı | `/admin/kodlar` |
+| Doktor kodu yönetim ekranı | Tamamlandı | `/admin/kullanicilar/erisim-kodlari`, eski `/admin/kodlar` redirect |
+| Yazı CRUD | Tamamlandı | Oluşturma, düzenleme, arşivleme, geri yükleme, kalıcı silme |
+| Kategori CRUD | Tamamlandı | Oluşturma, düzenleme, silme |
+| Video CRUD | Tamamlandı | Oluşturma, düzenleme, görünürlük, silme |
+| Kullanıcı yönetimi | Tamamlandı | Rol ve aktiflik yönetimi |
+| Audit log | Tamamlandı | Admin işlemleri loglanıyor ve listeleniyor |
+| Kullanıcı verisi temizleme scripti | Tamamlandı | `npm run users:clear` |
+| Soft delete arşivi | Tamamlandı | Yazılar için arşiv filtresi ve geri yükleme var |
+| Son UX/test turu | Tamamlandı | Lint/build ve admin akış kapanışları alındı |
+
+Sprint 4 notları:
+
+- Doktorlar yalnızca admin tarafından üretilen tek kullanımlık erişim koduyla kayıt olur.
+- Kod üretimi tek tuşla rastgele `7` haneli değer üretir ve plain kod yalnızca oluşturulduğu anda gösterilir.
+- Kullanıcı verisi temizlendikten sonra seed yeniden çalıştırılmış ve sistem tek admin hesapla normalize edilmiştir.
+- Dashboard üzerindeki son aktiviteler doğrudan audit log verisinden beslenir.
+
+## Sprint 5 - Production ve Son Kapanışlar
+
+Hedef: Canlı siteyi production ortamında tam kapatmak.
+
+| Görev | Durum | Not |
+| --- | --- | --- |
+| Production env yapısı | Tamamlandı | Strict env ve production rollout doğrulandı |
+| Strict production env validasyonu | Tamamlandı | Upstash/Resend/Admin code production'da zorunlu kılındı |
+| Health check endpoint | Tamamlandı | `/api/health` |
+| Otomatik smoke test scripti | Tamamlandı | `npm run smoke:production` |
+| Vercel deploy | Tamamlandı | Yeni production deploy başarılı |
+| Production migrate | Kısmen | Kullanıcı güncellemesine göre uygulanmış, ayrıca teyit edilmedi |
+| Production seed stratejisi | Açık | Son policy netleştirilmeli |
+| DNS/CNAME | Bekliyor | Vercel tarafında custom domain henüz tanımlı değil |
+| Sitemap/robots | Tamamlandı | Canlıda `robots.txt` ve `sitemap.xml` üretiliyor |
+| SEO structured data kapanışı | Tamamlandı | `Organization`, `WebSite`, `Article` schema aktif |
+| Lighthouse | Tamamlandı | Son ölçüm: Perf `94`, Acc `92`, BP `100`, SEO `100` |
+| Final smoke test | Tamamlandı | Public + health canlı doğrulandı; auth/admin manuel tur ayrıca yapılmalı |
+
+Sprint 5 notları:
+
+- Production deploy 21 Nisan 2026'da strict env ile başarıyla alındı.
+- Otomatik smoke test production URL üzerinde başarılı geçti.
+- Vercel log takibi tercih edildi; Sentry entegrasyonu yapılmadı.
+- SEO kapanış turunda `NEXTAUTH_URL` normalize edildi; sitemap ve robots URL kırılması düzeltildi.
+- Custom domain için Vercel projesinde domain kaydı hâlâ yapılmadı.
 
 ## Güncel Teknik Borçlar
 
-- Gerçek Upstash env henüz girilmedi.
-- Gerçek Resend env henüz girilmedi.
-- Admin paneli ve doktor kodu üretim ekranı henüz yok.
-- Video arşivi FAZE 3 öncesi placeholder durumda.
+- Doküman ve kod durumu birlikte güncellenmeli; ayrışma riski var.
+- Admin yüzeyleri var ama henüz tam kapanmış değil.
+- Video verisi hâlâ mock ağırlıklı akıyor.
+- Production iddiaları ayrıca canlı ortamda tekrar doğrulanmalı.
 - Görsel rafine için ikinci tur tasarım işi açık.
 
 ## Definition of Done

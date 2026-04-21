@@ -1,12 +1,20 @@
 import type { Metadata } from "next";
 import { BookOpen, Users, Microscope, Tag } from "lucide-react";
 import { Container } from "@/components/layout/Container";
+import { absoluteUrl } from "@/lib/site";
 
 export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Hakkımızda",
   description: "Cerebrovita marka hikayesi ve blogun editör yaklaşımı.",
+  alternates: { canonical: "/hakkimizda" },
+  openGraph: {
+    title: "Hakkımızda | Cerebrovita",
+    description: "Cerebrovita marka hikayesi ve blogun editör yaklaşımı.",
+    url: absoluteUrl("/hakkimizda"),
+    type: "website",
+  },
 };
 
 const stats = [

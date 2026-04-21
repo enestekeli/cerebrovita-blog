@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { CalendarDays, Clock, UserRound } from "lucide-react";
+import { CalendarDays, Clock } from "lucide-react";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import { Container } from "@/components/layout/Container";
 import { PostContent } from "@/components/blog/PostContent";
@@ -10,6 +10,7 @@ import { getPostBySlug, getRelatedPosts } from "@/lib/content";
 import { formatDate, excerptFromHtml, readingTime } from "@/lib/utils";
 import { ReadingProgressBar } from "@/components/blog/ReadingProgressBar";
 import { ParallaxHero } from "@/components/blog/ParallaxHero";
+import { absoluteUrl } from "@/lib/site";
 
 export const revalidate = 60;
 
@@ -34,7 +35,7 @@ export async function generateMetadata({
       type: "article",
       title: post.title,
       description,
-      url: `/blog/${post.slug}`,
+      url: absoluteUrl(`/blog/${post.slug}`),
       images: post.featuredImage ? [post.featuredImage] : [],
     },
   };
@@ -54,19 +55,28 @@ export default async function BlogDetailPage({
   const relatedPosts = await getRelatedPosts(post.id, post.categoryId);
   const description = post.excerpt || excerptFromHtml(post.content);
   const mins = readingTime(post.content);
-  const authorInitial = (post.author?.name ?? "C").slice(0, 1).toUpperCase();
 
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
+    mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
     headline: post.title,
     description,
     image: post.featuredImage ? [post.featuredImage] : [],
     datePublished: post.createdAt.toISOString(),
     dateModified: post.updatedAt.toISOString(),
     author: {
-      "@type": "Person",
-      name: post.author?.name ?? "Cerebrovita",
+      "@type": "Organization",
+      name: "Cerebrovita",
+      url: absoluteUrl("/"),
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Cerebrovita",
+      logo: {
+        "@type": "ImageObject",
+        url: absoluteUrl("/image_540.webp"),
+      },
     },
   };
 
@@ -125,17 +135,18 @@ export default async function BlogDetailPage({
           {/* Meta Bar */}
           <div className="flex flex-wrap items-center gap-5 border-y border-[var(--color-border)] py-5">
             <div className="flex items-center gap-3">
-              <div
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white"
-                style={{ backgroundColor: "var(--color-accent)" }}
-              >
-                {authorInitial}
+              <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full bg-[var(--color-accent-soft)]">
+                <Image
+                  alt="Cerebrovita"
+                  className="object-contain p-1"
+                  fill
+                  sizes="36px"
+                  src="/image_540.webp"
+                />
               </div>
               <div className="flex flex-col">
-                <span className="text-sm font-semibold text-[var(--color-primary)]">
-                  {post.author?.name ?? "Cerebrovita"}
-                </span>
-                <span className="text-xs text-[var(--color-text-muted)]">Yazar</span>
+                <span className="text-sm font-semibold text-[var(--color-primary)]">Cerebrovita</span>
+                <span className="text-xs text-[var(--color-text-muted)]">Editöryal Ekip</span>
               </div>
             </div>
 
