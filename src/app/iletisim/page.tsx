@@ -25,9 +25,6 @@ export default function ContactPage() {
         <div className="space-y-5">
           <p className="eyebrow">İletişim</p>
           <h1 className="section-title">Sorularınız ve iş birlikleri için doğrudan bize ulaşın.</h1>
-          <p className="text-base leading-8 text-[var(--color-text-muted)]">
-            Formu doldurmanız yeterli — en kısa sürede geri dönüş yapacağız.
-          </p>
 
           <div className="space-y-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-soft)] p-6">
             <p className="inline-flex items-center gap-3 text-sm text-[var(--color-text-muted)]">

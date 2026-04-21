@@ -39,7 +39,7 @@ export async function sendContactAction(
     return { success: false, fieldErrors };
   }
 
-  const headersList = headers();
+  const headersList = await headers();
   const ip =
     headersList.get("x-forwarded-for")?.split(",")[0]?.trim() ??
     headersList.get("x-real-ip") ??

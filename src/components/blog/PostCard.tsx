@@ -2,7 +2,7 @@ import { ArrowRight, CalendarDays } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { PublicPost } from "@/lib/content";
-import { excerptFromHtml, formatDate } from "@/lib/utils";
+import { excerptFromHtml, formatDate, isInternalImageProxy } from "@/lib/utils";
 
 function Placeholder({ title }: { title: string }) {
   return (
@@ -22,6 +22,7 @@ export function PostCard({
   featured?: boolean;
 }) {
   const excerpt = post.excerpt || excerptFromHtml(post.content);
+  const shouldBypassOptimizer = isInternalImageProxy(post.featuredImage);
 
   if (featured) {
     return (
@@ -38,6 +39,7 @@ export function PostCard({
               priority={priority}
               sizes="(max-width: 1024px) 100vw, 60vw"
               src={post.featuredImage}
+              unoptimized={shouldBypassOptimizer}
             />
           ) : (
             <Placeholder title={post.title} />
@@ -70,7 +72,7 @@ export function PostCard({
               <CalendarDays className="h-3.5 w-3.5" />
               {formatDate(post.createdAt)}
             </span>
-            <span className="inline-flex items-center gap-1.5 text-[#99f6e4]">
+            <span className="inline-flex items-center gap-1.5 text-white/80">
               Dosyayı oku
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
             </span>
@@ -94,6 +96,7 @@ export function PostCard({
             priority={priority}
             sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
             src={post.featuredImage}
+            unoptimized={shouldBypassOptimizer}
           />
         ) : (
           <Placeholder title={post.title} />

@@ -6,15 +6,17 @@ import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import { Container } from "@/components/layout/Container";
 import { getPostsByCategory } from "@/lib/content";
 import { absoluteUrl } from "@/lib/site";
+import { jsonLdScriptContent } from "@/lib/utils";
 
 export const revalidate = 60;
 
 export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const result = await getPostsByCategory(params.slug, 1, 9);
+  const { slug } = await params;
+  const result = await getPostsByCategory(slug, 1, 9);
 
   if (!result) {
     return { title: "Kategori Bulunamadı" };
@@ -26,11 +28,11 @@ export async function generateMetadata({
   return {
     title: result.category.name,
     description,
-    alternates: { canonical: `/kategori/${params.slug}` },
+    alternates: { canonical: `/kategori/${slug}` },
     openGraph: {
       title: `${result.category.name} | Cerebrovita`,
       description,
-      url: absoluteUrl(`/kategori/${params.slug}`),
+      url: absoluteUrl(`/kategori/${slug}`),
       type: "website",
     },
   };
@@ -40,19 +42,39 @@ export default async function CategoryPage({
   params,
   searchParams,
 }: {
-  params: { slug: string };
-  searchParams?: { page?: string };
+  params: Promise<{ slug: string }>;
+  searchParams?: Promise<{ page?: string }>;
 }) {
-  const page = Number(searchParams?.page ?? "1");
+  const [{ slug }, resolvedSearchParams] = await Promise.all([params, searchParams]);
+  const page = Number(resolvedSearchParams?.page ?? "1");
   const currentPage = Number.isNaN(page) || page < 1 ? 1 : page;
-  const result = await getPostsByCategory(params.slug, currentPage, 9);
+  const result = await getPostsByCategory(slug, currentPage, 9);
 
   if (!result) {
     notFound();
   }
 
+  const categorySchema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: `${result.category.name} | Cerebrovita`,
+    description: result.category.description || `${result.category.name} kategorisindeki yazılar.`,
+    url: absoluteUrl(`/kategori/${result.category.slug}`),
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: result.posts.map((post, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        url: absoluteUrl(`/blog/${post.slug}`),
+        name: post.title,
+      })),
+    },
+  };
+
   return (
-    <Container className="section-spacing">
+    <>
+      <script dangerouslySetInnerHTML={{ __html: jsonLdScriptContent(categorySchema) }} type="application/ld+json" />
+      <Container className="section-spacing">
       <Breadcrumb
         items={[
           { label: "Anasayfa", href: "/" },
@@ -89,5 +111,6 @@ export default async function CategoryPage({
         </div>
       )}
     </Container>
+    </>
   );
 }

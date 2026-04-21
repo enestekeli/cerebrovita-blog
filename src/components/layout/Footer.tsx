@@ -54,14 +54,11 @@ export async function Footer() {
         <div className="mb-14 grid gap-6 rounded-2xl border border-[var(--color-accent)]/20 bg-[var(--color-accent)]/10 p-8 md:flex md:items-center md:justify-between md:p-12">
           <div className="max-w-xl">
             <h3 className="mb-2 font-display text-2xl font-bold text-white">Haftalık Medikal Bültenimize Katılın</h3>
-            <p className="text-sm leading-relaxed text-white/70">
-              Sektördeki en son gelişmeleri, yayımlanan son araştırmaları ve doktorlara özel webinarları e-posta kutunuza gönderelim.
-            </p>
           </div>
           <NewsletterForm />
         </div>
 
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
         {/* Marka */}
         <div className="space-y-5">
           <Link href="/" aria-label="Cerebrovita Ana Sayfa" className="relative block h-7 w-[140px]">
@@ -73,9 +70,6 @@ export async function Footer() {
               src="/image_540.webp"
             />
           </Link>
-          <p className="text-sm leading-7 text-white/60">
-            Bilimsel bilgi akışını sade, hızlı ve markaya yakın bir editoryal deneyimle sunan blog altyapısı.
-          </p>
           {/* Sosyal medya */}
           <div className="flex items-center gap-3">
             {socialLinks.map((s) => (
@@ -135,18 +129,18 @@ export async function Footer() {
         {/* İletişim */}
         <div className="space-y-4">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">İletişim</p>
-          <div className="space-y-3 text-sm text-white/60">
-            <p className="inline-flex items-start gap-3">
+          <div className="space-y-4 text-sm text-white/60">
+            <p className="flex min-w-0 items-start gap-3 leading-7">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-accent)]" />
-              İstanbul merkezli editoryal altyapı
+              <span className="break-words min-w-0">İstanbul merkezli editoryal altyapı</span>
             </p>
-            <p className="inline-flex items-start gap-3">
+            <p className="flex min-w-0 items-start gap-3 leading-7">
               <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-accent)]" />
-              info@cerebrovita.com
+              <span className="break-all min-w-0">info@cerebrovita.com</span>
             </p>
-            <p className="inline-flex items-start gap-3">
+            <p className="flex min-w-0 items-start gap-3 leading-7">
               <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-accent)]" />
-              +90 212 000 00 00
+              <span className="min-w-0">+90 212 000 00 00</span>
             </p>
           </div>
         </div>

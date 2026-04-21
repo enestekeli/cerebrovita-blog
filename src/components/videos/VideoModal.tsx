@@ -59,7 +59,7 @@ export function VideoModal({ video, onClose }: VideoModalProps) {
               </span>
             )}
              <span className="text-xs text-[var(--color-text-muted)]">
-              📅 {video.broadcastDate ? new Date(video.broadcastDate).toLocaleDateString("tr-TR") : ""}
+              {video.broadcastDate ? new Date(video.broadcastDate).toLocaleDateString("tr-TR") : ""}
             </span>
           </div>
           

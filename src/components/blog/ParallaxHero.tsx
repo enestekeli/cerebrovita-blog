@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { isInternalImageProxy } from "@/lib/utils";
 
 export function ParallaxHero({ src, alt }: { src: string; alt: string }) {
   const [scrollY, setScrollY] = useState(0);
@@ -25,6 +26,7 @@ export function ParallaxHero({ src, alt }: { src: string; alt: string }) {
           priority
           sizes="100vw"
           src={src}
+          unoptimized={isInternalImageProxy(src)}
         />
       </div>
       <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a]/70 via-[#0f172a]/20 to-transparent" />

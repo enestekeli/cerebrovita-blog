@@ -7,6 +7,7 @@ const allowedImageDomains = [
   "res.cloudinary.com",
   "upload.wikimedia.org",
   "cdn.myikas.com",
+  "lh3.googleusercontent.com",
 ];
 
 export const imageUrlSchema = z
@@ -83,13 +84,41 @@ export const videoSchema = z.object({
   }),
 });
 
-// Admin post şemasında görsel URL domain kısıtlaması yok;
-// admin güvenilir kullanıcıdır, herhangi bir HTTPS URL'ye izin verilir.
+// Admin post şemasında görsel URL doğrulaması:
+// Upload API'den gelen Vercel Blob URL'leri veya boş string kabul edilir.
+function isAllowedUploadedImageUrl(value: string) {
+  if (!value) return true;
+
+  try {
+    const parsed = new URL(value, "http://localhost");
+
+    if (parsed.pathname === "/api/img") {
+      const proxiedUrl = parsed.searchParams.get("url");
+      if (!proxiedUrl) return false;
+
+      const blobUrl = new URL(proxiedUrl);
+      return (
+        blobUrl.protocol === "https:" &&
+        (blobUrl.hostname === "blob.vercel-storage.com" ||
+          blobUrl.hostname.endsWith(".blob.vercel-storage.com")) &&
+        blobUrl.pathname.startsWith("/posts/")
+      );
+    }
+
+    return (
+      parsed.protocol === "https:" &&
+      allowedImageDomains.some((domain) => parsed.hostname === domain || parsed.hostname.endsWith(`.${domain}`))
+    );
+  } catch {
+    return false;
+  }
+}
+
 const adminImageUrlSchema = z
   .string()
-  .url("Geçerli bir URL girin. (https://...)")
-  .refine((url) => url.startsWith("https://"), {
-    message: "Görsel URL'si HTTPS ile başlamalıdır.",
+  .trim()
+  .refine(isAllowedUploadedImageUrl, {
+    message: "Gorsel yalnizca izin verilen domainlerden veya upload proxy'sinden alinabilir.",
   })
   .optional()
   .or(z.literal(""));

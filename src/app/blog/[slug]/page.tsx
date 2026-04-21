@@ -7,7 +7,7 @@ import { Container } from "@/components/layout/Container";
 import { PostContent } from "@/components/blog/PostContent";
 import { RelatedPosts } from "@/components/blog/RelatedPosts";
 import { getPostBySlug, getRelatedPosts } from "@/lib/content";
-import { formatDate, excerptFromHtml, readingTime } from "@/lib/utils";
+import { formatDate, excerptFromHtml, jsonLdScriptContent, readingTime } from "@/lib/utils";
 import { ReadingProgressBar } from "@/components/blog/ReadingProgressBar";
 import { ParallaxHero } from "@/components/blog/ParallaxHero";
 import { absoluteUrl } from "@/lib/site";
@@ -17,11 +17,12 @@ export const revalidate = 60;
 export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const post = await getPostBySlug(params.slug);
+  const { slug } = await params;
+  const post = await getPostBySlug(slug);
 
-  if (!post) {
+  if (!post || post.status !== "PUBLISHED") {
     return { title: "Yazi Bulunamadi" };
   }
 
@@ -44,9 +45,10 @@ export async function generateMetadata({
 export default async function BlogDetailPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const post = await getPostBySlug(params.slug);
+  const { slug } = await params;
+  const post = await getPostBySlug(slug);
 
   if (!post || post.status !== "PUBLISHED") {
     notFound();
@@ -84,7 +86,7 @@ export default async function BlogDetailPage({
     <>
       <ReadingProgressBar />
       <script
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdScriptContent(articleSchema) }}
         type="application/ld+json"
       />
 

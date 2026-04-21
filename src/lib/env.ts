@@ -13,6 +13,7 @@ const upstashUrl = process.env.UPSTASH_REDIS_REST_URL;
 const upstashToken = process.env.UPSTASH_REDIS_REST_TOKEN;
 const resendApiKey = process.env.RESEND_API_KEY;
 const resendFromEmail = process.env.RESEND_FROM_EMAIL;
+const blobToken = process.env.BLOB_READ_WRITE_TOKEN;
 
 if (isStrictProduction && adminAccessCode === "0101010") {
   throw new Error(
@@ -44,6 +45,7 @@ export const env = {
   upstashToken,
   resendApiKey,
   resendFromEmail,
+  blobToken,
   adminAccessCode,
   isProduction,
   isStrictProduction,

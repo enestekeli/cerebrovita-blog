@@ -24,10 +24,6 @@ export default async function RegisterPage() {
         <div className="space-y-5">
           <p className="eyebrow">Üyelik</p>
           <h1 className="section-title max-w-xl">Cerebrovita topluluğuna katılın.</h1>
-          <p className="text-base leading-8 text-[var(--color-text-muted)]">
-            Kayıt için yönetici tarafından verilen 7 haneli erişim kodu zorunludur. Doktor kodları
-            tek kullanımlıktır; admin kodunu yalnızca yöneticiler kullanabilir.
-          </p>
           <div className="grid gap-3 rounded-[28px] bg-[var(--color-bg-soft)] p-5 text-sm leading-7 text-[var(--color-text-muted)]">
             <p>Erişim kodu olmadan kayıt yapılamaz.</p>
             <p>Kayıt sonrası otomatik giriş yapılmaz.</p>

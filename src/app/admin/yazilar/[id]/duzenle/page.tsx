@@ -3,8 +3,9 @@ import { Container } from "@/components/layout/Container";
 import { PostForm } from "@/components/admin/posts/PostForm";
 import { notFound } from "next/navigation";
 
-export default async function EditPostPage({ params }: { params: { id: string } }) {
-  const id = Number(params.id);
+export default async function EditPostPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id: rawId } = await params;
+  const id = Number(rawId);
   
   if (isNaN(id)) {
     notFound();

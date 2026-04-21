@@ -143,6 +143,14 @@ model DoctorAccessCode {
   @@map("doctor_access_codes")
 }
 
+model NewsletterSubscriber {
+  id          Int       @id @default(autoincrement())
+  email       String    @unique
+  subscribedAt DateTime @default(now()) @map("subscribed_at")
+
+  @@map("newsletter_subscribers")
+}
+
 enum Role {
   ADMIN
   DOCTOR

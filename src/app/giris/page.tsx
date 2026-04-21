@@ -24,10 +24,6 @@ export default async function SignInPage() {
         <div className="space-y-5">
           <p className="eyebrow">Giriş</p>
           <h1 className="section-title max-w-xl">Hesabınıza giriş yapın ve profil alanınıza geçin.</h1>
-          <p className="text-base leading-8 text-[var(--color-text-muted)]">
-            Giriş için e-posta doğrulamasını tamamlamış olmanız gerekir. Doktor hesabı yalnızca
-            admin tarafından verilen tek kullanımlık 7 haneli kodla açılabilir.
-          </p>
           <div className="grid gap-3 rounded-[28px] bg-[var(--color-bg-soft)] p-5 text-sm leading-7 text-[var(--color-text-muted)]">
             <p>Doğrulama e-postası gelmediyse spam klasörünüzü kontrol edin.</p>
             <p>

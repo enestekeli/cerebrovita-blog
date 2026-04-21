@@ -24,10 +24,6 @@ export default async function ResendVerificationPage() {
         <div className="mb-6 space-y-3">
           <p className="eyebrow">E-posta Doğrulama</p>
           <h1 className="section-title">Doğrulama bağlantısı yeniden gönderilsin mi?</h1>
-          <p className="text-base leading-8 text-[var(--color-text-muted)]">
-            Kayıt olurken gönderilen bağlantının süresi 24 saat sonra dolar. Aşağıya e-posta
-            adresinizi girerek yeni bir bağlantı talep edebilirsiniz.
-          </p>
         </div>
 
         <ResendVerificationForm />

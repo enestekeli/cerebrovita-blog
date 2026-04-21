@@ -19,9 +19,6 @@ export default async function AuditLogPage() {
     <Container className="py-10">
       <div className="mb-10">
         <h1 className="font-display text-3xl font-bold text-[var(--color-text)]">Sistem Günlükleri</h1>
-        <p className="mt-2 text-[var(--color-text-muted)]">
-          Platform üzerinde gerçekleştirilen tüm kritik işlemlerin dökümü.
-        </p>
       </div>
 
       <div className="overflow-hidden rounded-[32px] border border-[var(--color-border)] bg-white shadow-sm">

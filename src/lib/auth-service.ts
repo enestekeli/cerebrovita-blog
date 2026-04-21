@@ -29,9 +29,10 @@ function flattenErrors(error: { flatten: () => { fieldErrors: Record<string, str
   return error.flatten().fieldErrors;
 }
 
-function getRequestIp() {
-  const forwardedFor = headers().get("x-forwarded-for");
-  const realIp = headers().get("x-real-ip");
+async function getRequestIp() {
+  const headersList = await headers();
+  const forwardedFor = headersList.get("x-forwarded-for");
+  const realIp = headersList.get("x-real-ip");
   return forwardedFor?.split(",")[0]?.trim() ?? realIp ?? "127.0.0.1";
 }
 
@@ -113,7 +114,7 @@ export async function registerUser(formData: FormData) {
     };
   }
 
-  const ip = getRequestIp();
+  const ip = await getRequestIp();
   const email = parsed.data.email.trim().toLowerCase();
   const accessCode = parsed.data.doctorAccessCode.trim();
 
@@ -261,7 +262,7 @@ export async function requestPasswordReset(formData: FormData) {
     };
   }
 
-  const ip = getRequestIp();
+  const ip = await getRequestIp();
   const email = parsed.data.email.trim().toLowerCase();
 
   const limit = await enforceRateLimit({
@@ -547,7 +548,7 @@ export async function changePassword(formData: FormData) {
   }
 
   // Mevcut şifre brute force koruması: 10 deneme / 15 dakika / kullanıcı
-  const ip = getRequestIp();
+  const ip = await getRequestIp();
   const changePasswordLimit = await enforceRateLimit({
     key: `change-password:${ip}:${session.user.id}`,
     limit: 10,
@@ -628,7 +629,7 @@ export async function resendVerificationEmail(formData: FormData) {
     };
   }
 
-  const ip = getRequestIp();
+  const ip = await getRequestIp();
   const email = parsed.data.email.trim().toLowerCase();
 
   // Rate limit: 3 istek / saat / IP+e-posta

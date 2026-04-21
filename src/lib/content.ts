@@ -1,5 +1,4 @@
 import { prisma } from "@/lib/prisma";
-import { mockCategories, mockPosts } from "@/lib/mock-content";
 
 const postInclude = {
   category: true,
@@ -65,29 +64,7 @@ export const heroSlides: HeroSlide[] = [
   },
 ];
 
-function paginatePosts(posts: PublicPost[], page: number, take: number) {
-  const start = (page - 1) * take;
-  const sliced = posts.slice(start, start + take);
 
-  return {
-    posts: sliced,
-    total: posts.length,
-    totalPages: Math.max(1, Math.ceil(posts.length / take)),
-    currentPage: page,
-  };
-}
-
-function getMockPublishedPosts() {
-  return [...mockPosts].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
-}
-
-// Curated cross-category selection for the featured / editor picks section.
-// [0] = left hero, [1] = left secondary, [2-4] = right column cards
-function getMockFeaturedPosts(): PublicPost[] {
-  const featuredIds = [105, 111, 110, 100, 113]; // Akdeniz Diyeti, Magnezyum, D Vitamini, Kıril Yağı, Çinko
-  const byId = Object.fromEntries(mockPosts.map((p) => [p.id, p]));
-  return featuredIds.map((id) => byId[id]).filter(Boolean) as PublicPost[];
-}
 
 export async function getCategories() {
   try {
@@ -95,9 +72,9 @@ export async function getCategories() {
       orderBy: { name: "asc" },
     });
 
-    return categories.length > 0 ? categories : mockCategories;
+    return categories;
   } catch {
-    return mockCategories;
+    return [];
   }
 }
 
@@ -131,7 +108,7 @@ export async function getPublishedPosts({
       currentPage: page,
     };
   } catch {
-    return paginatePosts(getMockPublishedPosts(), page, take);
+    return { posts: [], total: 0, totalPages: 1, currentPage: page };
   }
 }
 
@@ -144,9 +121,9 @@ export async function getFeaturedPosts() {
       take: 5,
     });
 
-    return posts.length > 0 ? posts : getMockFeaturedPosts();
+    return posts;
   } catch {
-    return getMockFeaturedPosts();
+    return [];
   }
 }
 
@@ -159,9 +136,9 @@ export async function getLatestPosts(take = 3) {
       take,
     });
 
-    return posts.length > 0 ? posts : getMockPublishedPosts().slice(0, take);
+    return posts;
   } catch {
-    return getMockPublishedPosts().slice(0, take);
+    return [];
   }
 }
 
@@ -172,9 +149,9 @@ export async function getPostBySlug(slug: string) {
       include: postInclude,
     });
 
-    return post ?? mockPosts.find((item) => item.slug === slug) ?? null;
+    return post ?? null;
   } catch {
-    return mockPosts.find((item) => item.slug === slug) ?? null;
+    return null;
   }
 }
 
@@ -195,11 +172,9 @@ export async function getRelatedPosts(postId: number, categoryId?: number | null
       take: 3,
     });
 
-    return posts.length > 0
-      ? posts
-      : getMockPublishedPosts().filter((post) => post.categoryId === categoryId && post.id !== postId).slice(0, 3);
+    return posts;
   } catch {
-    return getMockPublishedPosts().filter((post) => post.categoryId === categoryId && post.id !== postId).slice(0, 3);
+    return [];
   }
 }
 
@@ -240,23 +215,8 @@ export async function getPostsByCategory(slug: string, page = 1, take = 9) {
       };
     }
   } catch {
-    // Fall through to mock data below.
-  }
-
-  const category = mockCategories.find((item) => item.slug === slug);
-
-  if (!category) {
     return null;
   }
 
-  const filtered = getMockPublishedPosts().filter((post) => post.category?.slug === slug);
-  const paginated = paginatePosts(filtered, page, take);
-
-  return {
-    category,
-    posts: paginated.posts,
-    total: paginated.total,
-    totalPages: paginated.totalPages,
-    currentPage: paginated.currentPage,
-  };
+  return null;
 }

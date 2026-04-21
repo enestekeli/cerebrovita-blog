@@ -24,8 +24,9 @@ export const metadata: Metadata = {
 export default async function VideosPage({
   searchParams,
 }: {
-  searchParams: { search?: string; category?: string };
+  searchParams: Promise<{ search?: string; category?: string }>;
 }) {
+  const resolvedSearchParams = await searchParams;
   const session = await getServerSession(authOptions);
   const user = session?.user;
 
@@ -36,7 +37,6 @@ export default async function VideosPage({
       <Container className="section-spacing">
         <div className="mx-auto max-w-4xl rounded-[32px] border border-[var(--color-border)] bg-[var(--color-bg-soft)] p-8 text-center shadow-xl shadow-black/5 md:p-16">
           <div className="mx-auto mb-8 flex h-20 w-20 items-center justify-center rounded-full bg-[var(--color-accent-soft)] text-[var(--color-accent-dark)]">
-            <span className="text-3xl">🔒</span>
           </div>
           <p className="eyebrow">Doktorlara Özel</p>
           <h1 className="section-title">Canlı yayın arşivi yalnızca üye hekimlere açıktır.</h1>
@@ -75,8 +75,8 @@ export default async function VideosPage({
     );
   }
 
-  const search = searchParams?.search;
-  const category = searchParams?.category;
+  const search = resolvedSearchParams?.search;
+  const category = resolvedSearchParams?.category;
   const videos = await getVideos({ search, category });
   const categories = await getVideoCategories();
 
@@ -85,10 +85,6 @@ export default async function VideosPage({
       <div className="mb-12">
         <p className="eyebrow">Doktorlara Özel</p>
         <h1 className="section-title">Canlı Yayın Arşivi</h1>
-        <p className="mt-4 max-w-2xl text-[var(--color-text-muted)]">
-          Geçmiş tüm canlı yayın kayıtlarına, vaka analizlerine ve uzman panellerine buradan
-          ulaşabilirsiniz.
-        </p>
       </div>
 
       <VideoListClient

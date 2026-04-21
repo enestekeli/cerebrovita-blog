@@ -26,9 +26,6 @@ export async function DoctorAccessCodeManager() {
         <p className="eyebrow">Admin Paneli</p>
         <h1 className="section-title">Doktor Erişim Kodları</h1>
         <p className="mt-2 text-sm text-[var(--color-text-muted)]">
-          Doktor hesapları yalnızca admin tarafından üretilen tek kullanımlık 7 haneli kodlarla açılır.
-        </p>
-        <p className="mt-2 text-sm text-[var(--color-text-muted)]">
           Aktif: <span className="font-semibold text-emerald-600">{activeCount}</span> &nbsp;|&nbsp;
           Kullanılmış: <span className="font-semibold text-slate-500">{usedCount}</span> &nbsp;|&nbsp;
           Toplam: <span className="font-semibold">{codes.length}</span>

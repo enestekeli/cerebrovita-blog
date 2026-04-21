@@ -9,13 +9,14 @@ export const metadata: Metadata = {
 };
 
 type VerifyEmailPageProps = {
-  searchParams?: {
+  searchParams?: Promise<{
     token?: string;
-  };
+  }>;
 };
 
 export default async function VerifyEmailPage({ searchParams }: VerifyEmailPageProps) {
-  const result = await verifyEmailToken(searchParams?.token ?? "");
+  const resolvedSearchParams = await searchParams;
+  const result = await verifyEmailToken(resolvedSearchParams?.token ?? "");
 
   return (
     <Container className="section-spacing">

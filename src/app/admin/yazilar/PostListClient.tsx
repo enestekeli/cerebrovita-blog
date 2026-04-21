@@ -18,8 +18,8 @@ type Post = {
   title: string;
   slug: string;
   status: PostStatus;
-  deletedAt: Date | null;
-  createdAt: Date;
+  deletedAt: Date | string | null;
+  createdAt: Date | string;
   category: { name: string } | null;
   author: { name: string } | null;
 };
@@ -96,7 +96,7 @@ export function PostListClient({ posts }: { posts: Post[] }) {
                       />
                     </td>
                     <td className="px-6 py-4 text-[var(--color-text-muted)]">
-                      {post.createdAt.toLocaleDateString("tr-TR", {
+                      {new Date(post.createdAt).toLocaleDateString("tr-TR", {
                         day: "2-digit",
                         month: "short",
                         year: "numeric",

@@ -8,12 +8,6 @@ import { useCallback, useEffect, useState } from "react";
 import type { HeroSlide } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-const heroMetrics = [
-  "Editör seçimi dosyalar",
-  "Kanıta dayalı rehberler",
-  "Doktorlara özel video arşivi",
-];
-
 export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -54,16 +48,11 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                 />
 
                 <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,10,20,0.92)_0%,rgba(5,10,20,0.74)_42%,rgba(5,10,20,0.18)_100%)]" />
-                <div className="absolute inset-x-0 top-0 h-40 bg-[radial-gradient(circle_at_top,rgba(13,148,136,0.32),transparent_58%)]" />
-
                 <div className="relative z-10 flex min-h-[520px] items-end p-7 text-white md:p-10 lg:min-h-[620px] lg:p-14">
-                  <div className="grid w-full gap-8 lg:grid-cols-[minmax(0,1fr)_290px] lg:items-end">
+                  <div className="w-full">
                     <div className="max-w-3xl space-y-5">
-                      <span className="inline-flex rounded-full border border-[var(--color-accent)]/60 bg-[var(--color-accent)]/20 px-4 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-[#99f6e4]">
-                        Cerebrovita Dosya Akışı
-                      </span>
 
-                      <h1 className="font-display max-w-2xl text-4xl font-bold leading-tight text-balance md:text-5xl lg:text-6xl">
+                      <h1 className="font-display max-w-2xl text-4xl font-bold leading-tight md:text-5xl lg:text-6xl">
                         {slide.title}
                       </h1>
 
@@ -84,25 +73,6 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                         >
                           Tüm yazılar
                         </Link>
-                      </div>
-                    </div>
-
-                    <div className="hidden rounded-[1.75rem] border border-white/12 bg-white/8 p-5 backdrop-blur-md lg:block">
-                      <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/55">
-                        İçerik odağı
-                      </p>
-                      <div className="mt-5 space-y-4">
-                        {heroMetrics.map((metric, index) => (
-                          <div
-                            key={metric}
-                            className="rounded-2xl border border-white/10 bg-black/10 px-4 py-3"
-                          >
-                            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#99f6e4]">
-                              0{index + 1}
-                            </p>
-                            <p className="mt-2 text-sm leading-7 text-white/80">{metric}</p>
-                          </div>
-                        ))}
                       </div>
                     </div>
                   </div>

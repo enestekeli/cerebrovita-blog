@@ -8,13 +8,14 @@ export const metadata: Metadata = {
 };
 
 type ResetPasswordPageProps = {
-  searchParams?: {
+  searchParams?: Promise<{
     token?: string;
-  };
+  }>;
 };
 
-export default function ResetPasswordPage({ searchParams }: ResetPasswordPageProps) {
-  const token = searchParams?.token;
+export default async function ResetPasswordPage({ searchParams }: ResetPasswordPageProps) {
+  const resolvedSearchParams = await searchParams;
+  const token = resolvedSearchParams?.token;
 
   return (
     <Container className="section-spacing">
@@ -22,9 +23,6 @@ export default function ResetPasswordPage({ searchParams }: ResetPasswordPagePro
         <div className="mb-6 space-y-3">
           <p className="eyebrow">Yeni Şifre</p>
           <h1 className="section-title">Şifrenizi güncelleyin.</h1>
-          <p className="text-base leading-8 text-[var(--color-text-muted)]">
-            Sıfırlama bağlantınız geçerliyse aşağıdan yeni şifrenizi belirleyebilirsiniz.
-          </p>
         </div>
 
         {token ? (

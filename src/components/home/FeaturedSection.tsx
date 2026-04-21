@@ -25,10 +25,6 @@ export function FeaturedSection({ posts }: { posts: PublicPost[] }) {
           <p className="eyebrow">Öne Çıkanlar</p>
           <h2 className="section-title">Haftanın editöryal akışı</h2>
         </div>
-        <p className="text-sm leading-8 text-[var(--color-text-muted)]">
-          Gündemi tek başlıkla değil, birbirini tamamlayan dosyalarla okuyan bir akış. Sol tarafta
-          ana dosya, yanında ise aynı hafta içinde bağlam kuran tamamlayıcı yazılar yer alıyor.
-        </p>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(340px,0.8fr)]">

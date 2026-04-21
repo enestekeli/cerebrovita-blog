@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import type { PublicPost } from "@/lib/content";
-import { excerptFromHtml, formatDate } from "@/lib/utils";
+import { excerptFromHtml, formatDate, isInternalImageProxy } from "@/lib/utils";
 
 export function LatestPosts({ posts }: { posts: PublicPost[] }) {
   const [activeId, setActiveId] = useState<number>(posts[0]?.id ?? -1);
@@ -31,11 +31,7 @@ export function LatestPosts({ posts }: { posts: PublicPost[] }) {
           <p className="eyebrow">Son Yazılar</p>
           <h2 className="section-title">Yayındaki son içerikler</h2>
         </div>
-        <div className="flex items-end justify-between gap-4">
-          <p className="hidden text-sm leading-8 text-[var(--color-text-muted)] md:block">
-            Güncel dosyaları hızla taramak için hazırlanan yatay okuma alanı. Masaüstünde genişleyen
-            kart, mobilde ise daha hızlı tüketilen bir akış kullanılıyor.
-          </p>
+        <div className="flex items-end justify-end gap-4">
           <Link
             className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-accent-darker)] transition-all hover:gap-2.5"
             href="/blog"
@@ -50,6 +46,7 @@ export function LatestPosts({ posts }: { posts: PublicPost[] }) {
         {posts.map((post) => {
           const isActive = activeId === post.id;
           const excerpt = post.excerpt || excerptFromHtml(post.content);
+          const shouldBypassOptimizer = isInternalImageProxy(post.featuredImage);
 
           return (
             <div
@@ -66,6 +63,7 @@ export function LatestPosts({ posts }: { posts: PublicPost[] }) {
                     fill
                     sizes="(max-width: 1280px) 50vw, 33vw"
                     src={post.featuredImage}
+                    unoptimized={shouldBypassOptimizer}
                   />
                 ) : (
                   <div
@@ -134,6 +132,7 @@ export function LatestPosts({ posts }: { posts: PublicPost[] }) {
       <div className="grid gap-4 md:hidden">
         {posts.map((post) => {
           const excerpt = post.excerpt || excerptFromHtml(post.content);
+          const shouldBypassOptimizer = isInternalImageProxy(post.featuredImage);
 
           return (
             <Link
@@ -149,6 +148,7 @@ export function LatestPosts({ posts }: { posts: PublicPost[] }) {
                     fill
                     sizes="96px"
                     src={post.featuredImage}
+                    unoptimized={shouldBypassOptimizer}
                   />
                 </div>
               ) : null}

@@ -32,10 +32,6 @@ export function CategoryStrip({
           <h2 className="section-title">Konular arasında bilinçli geçiş</h2>
         </div>
         <div className="flex items-end justify-between gap-4">
-          <p className="hidden text-sm leading-8 text-[var(--color-text-muted)] md:block">
-            Her kategori, tekil bir etiket değil; birlikte okunması tasarlanan bir içerik kümesi.
-            Bu alan hızlı gezinme yerine bağlam kurmayı hedefliyor.
-          </p>
           <Link
             className="inline-flex text-sm font-medium text-[var(--color-accent-darker)]"
             href="/blog"

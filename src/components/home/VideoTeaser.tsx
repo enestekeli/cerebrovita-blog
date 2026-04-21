@@ -36,11 +36,6 @@ export function VideoTeaser() {
             <h2 className="font-display max-w-2xl text-3xl font-bold leading-tight text-balance md:text-4xl">
               Doktorlar için ayrı tasarlanmış arşiv, blog akışının devamı gibi çalışır.
             </h2>
-            <p className="max-w-2xl text-base leading-8 text-white/75">
-              Public içerik tarafında başlayan okuma akışı, doktorlara açık yayın kayıtlarıyla daha
-              derin bir profesyonel katmana taşınıyor. Yani burası ayrı bir ürün değil, aynı içerik
-              sisteminin kontrollü ikinci yüzeyi.
-            </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 className="group inline-flex items-center gap-2 rounded-full bg-[var(--color-accent)] px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[var(--color-accent-dark)] hover:shadow-[0_8px_20px_rgba(13,148,136,0.4)]"
@@ -70,7 +65,7 @@ export function VideoTeaser() {
               >
                 <div className="flex items-start gap-3">
                   <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-accent)]/20">
-                    <Icon className="h-5 w-5 text-[#99f6e4]" />
+                    <Icon className="h-5 w-5 text-white/80" />
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-white">{title}</p>

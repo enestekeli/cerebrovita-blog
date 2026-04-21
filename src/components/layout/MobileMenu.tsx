@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { signOut } from "next-auth/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
 type MobileMenuProps = {
@@ -30,6 +30,16 @@ const primaryLinks = [
 export function MobileMenu({ categories, sessionUser }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
 
+  useEffect(() => {
+    if (!open) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [open]);
+
   return (
     <>
       <button
@@ -44,18 +54,28 @@ export function MobileMenu({ categories, sessionUser }: MobileMenuProps) {
 
       <div
         className={cn(
-          "pointer-events-none fixed inset-0 z-50 bg-black/40 opacity-0 transition md:hidden",
-          open && "pointer-events-auto opacity-100",
-        )}
-        onClick={() => setOpen(false)}
-      />
-
-      <aside
-        className={cn(
-          "fixed right-0 top-0 z-50 h-full w-full max-w-sm translate-x-full overflow-y-auto bg-white px-6 py-6 shadow-2xl transition-transform md:hidden",
-          open && "translate-x-0",
+          "pointer-events-none fixed inset-0 z-50 overflow-hidden md:hidden",
+          open && "pointer-events-auto",
         )}
       >
+        <button
+          aria-label="Mobil menüyü kapat"
+          className={cn(
+            "absolute inset-0 h-full w-full bg-black/40 opacity-0 transition-opacity",
+            open && "opacity-100",
+          )}
+          onClick={() => setOpen(false)}
+          tabIndex={open ? 0 : -1}
+          type="button"
+        />
+
+        <aside
+          aria-hidden={!open}
+          className={cn(
+            "absolute right-0 top-0 h-full w-full max-w-sm translate-x-full overflow-y-auto bg-white px-6 py-6 shadow-2xl transition-[transform,visibility] duration-300 invisible",
+            open && "translate-x-0 visible",
+          )}
+        >
         <div className="mb-8 flex items-center justify-between">
           <Link
             aria-label="Cerebrovita ana sayfa"
@@ -166,7 +186,8 @@ export function MobileMenu({ categories, sessionUser }: MobileMenuProps) {
             )}
           </div>
         </div>
-      </aside>
+        </aside>
+      </div>
     </>
   );
 }

@@ -61,9 +61,6 @@ export default async function AdminDashboardPage() {
     <Container className="py-10">
       <div className="mb-10">
         <h1 className="font-display text-3xl font-bold text-[var(--color-text)]">Kontrol Paneli</h1>
-        <p className="mt-2 text-sm text-[var(--color-text-muted)]">
-          Cerebrovita Blog platformunun genel durumuna hızlı bir bakış.
-        </p>
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -132,9 +129,6 @@ export default async function AdminDashboardPage() {
         <div className="flex flex-col justify-between rounded-[32px] border border-[var(--color-border)] bg-white p-8">
           <div>
             <h2 className="mb-2 font-display text-xl font-bold">Hızlı İşlemler</h2>
-            <p className="mb-8 text-sm text-[var(--color-text-muted)]">
-              En sık kullanılan yönetim araçları.
-            </p>
           </div>
 
           <div className="space-y-3">

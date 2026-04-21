@@ -1,11 +1,11 @@
 "use client";
 
-import { useTransition } from "react";
+import { useState, useTransition } from "react";
 import { useFormState } from "react-dom";
-import { ShieldCheck, UserCheck, UserX } from "lucide-react";
+import { ShieldCheck, Trash2, UserCheck, UserX } from "lucide-react";
 import { AdminStatusBadge } from "@/components/admin/AdminStatusBadge";
 import { idleActionState } from "@/lib/action-state";
-import { toggleUserApprovedAction, updateUserRoleAction } from "@/lib/admin-users-actions";
+import { deleteUserAction, toggleUserApprovedAction, updateUserRoleAction } from "@/lib/admin-users-actions";
 
 type User = {
   id: number;
@@ -14,7 +14,7 @@ type User = {
   role: "ADMIN" | "DOCTOR";
   isApproved: boolean;
   emailVerifiedAt: Date | null;
-  createdAt: Date;
+  createdAt: Date | string;
 };
 
 function RoleForm({ user }: { user: User }) {
@@ -45,6 +45,35 @@ function RoleForm({ user }: { user: User }) {
         </span>
       ) : null}
     </form>
+  );
+}
+
+function DeleteUserButton({ user }: { user: User }) {
+  const [isPending, startTransition] = useTransition();
+  const [error, setError] = useState("");
+
+  function handleDelete() {
+    if (!confirm(`"${user.name}" adlı kullanıcıyı silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.`)) return;
+    setError("");
+    startTransition(async () => {
+      const result = await deleteUserAction(user.id);
+      if (!result.ok) setError(result.message);
+    });
+  }
+
+  return (
+    <div className="flex flex-col gap-1">
+      <button
+        className="flex items-center gap-1 rounded-lg bg-red-50 px-2.5 py-1 text-xs font-medium text-red-600 transition hover:bg-red-100 disabled:opacity-50"
+        disabled={isPending}
+        onClick={handleDelete}
+        title="Kullanıcıyı sil"
+      >
+        <Trash2 className="h-3 w-3" />
+        Sil
+      </button>
+      {error && <span className="text-xs text-red-600">{error}</span>}
+    </div>
   );
 }
 
@@ -119,7 +148,7 @@ export function UserList({ users }: { users: User[] }) {
                     <AdminStatusBadge status={user.role} />
                   </td>
                   <td className="px-6 py-4 text-[var(--color-text-muted)]">
-                    {user.createdAt.toLocaleDateString("tr-TR", {
+                    {new Date(user.createdAt).toLocaleDateString("tr-TR", {
                       day: "2-digit",
                       month: "short",
                       year: "numeric",
@@ -129,6 +158,7 @@ export function UserList({ users }: { users: User[] }) {
                     <div className="flex flex-wrap items-center gap-2">
                       <RoleForm user={user} />
                       <ApproveToggle user={user} />
+                      <DeleteUserButton user={user} />
                     </div>
                   </td>
                 </tr>

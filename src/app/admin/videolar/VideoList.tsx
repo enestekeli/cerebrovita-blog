@@ -24,7 +24,7 @@ type Video = {
   category: string | null;
   isActive: boolean;
   views: number;
-  broadcastDate: Date | null;
+  broadcastDate: Date | string | null;
 };
 
 function VideoForm({
@@ -86,7 +86,7 @@ function VideoForm({
         type="date"
         defaultValue={
           initialData?.broadcastDate
-            ? initialData.broadcastDate.toISOString().split("T")[0]
+            ? new Date(initialData.broadcastDate).toISOString().split("T")[0]
             : ""
         }
         error={state.fieldErrors?.broadcastDate?.[0]}
@@ -204,7 +204,7 @@ export function VideoList({ videos }: { videos: Video[] }) {
                       {video.speaker ?? "—"}
                     </td>
                     <td className="px-6 py-4 text-[var(--color-text-muted)]">
-                      👁️ {video.views ?? 0}
+                      {video.views ?? 0}
                     </td>
                     <td className="px-6 py-4">
                       <AdminStatusBadge status={video.isActive ? "active" : "inactive"} />

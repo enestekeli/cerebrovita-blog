@@ -125,6 +125,41 @@ export async function updateCategoryAction(
   return { status: "success", message: "Kategori güncellendi." };
 }
 
+// PostForm içinden hızlıca kategori oluşturmak için — oluşturulan kategoriyi geri döndürür.
+export async function quickCreateCategoryAction(name: string, color: string): Promise<
+  | { ok: true; category: { id: number; name: string; color: string } }
+  | { ok: false; error: string }
+> {
+  const guard = await requireAdmin();
+  if (!guard.ok) return { ok: false, error: guard.error };
+
+  const parsed = categorySchema.safeParse({ name, color, description: "" });
+  if (!parsed.success) {
+    const msgs = parsed.error.flatten().fieldErrors;
+    return { ok: false, error: Object.values(msgs).flat()[0] ?? "Geçersiz alan." };
+  }
+
+  const slug = await uniqueCategorySlug(toSlug(parsed.data.name));
+
+  const category = await prismaAdmin.category.create({
+    data: { name: parsed.data.name, slug, color: parsed.data.color },
+    select: { id: true, name: true, color: true },
+  });
+
+  await createAuditLog({
+    action: "CREATE_CATEGORY",
+    entity: "Category",
+    entityId: category.id,
+    meta: `Kategori oluşturuldu: ${category.name}`,
+  });
+
+  revalidatePath("/admin/kategoriler");
+  revalidatePath("/admin/yazilar");
+  revalidatePath("/blog");
+
+  return { ok: true, category };
+}
+
 export async function deleteCategoryAction(id: number) {
   const guard = await requireAdmin();
   if (!guard.ok) return { ok: false as const, message: guard.error };

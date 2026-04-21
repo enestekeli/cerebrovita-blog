@@ -51,6 +51,31 @@ export async function updateUserRoleAction(
   return { status: "success", message: "Kullanıcı rolü güncellendi." };
 }
 
+export async function deleteUserAction(id: number) {
+  const guard = await requireAdmin();
+  if (!guard.ok) return { ok: false as const, message: guard.error };
+
+  if (id === guard.userId) {
+    return { ok: false as const, message: "Kendi hesabınızı silemezsiniz." };
+  }
+
+  const user = await prismaAdmin.user.findUnique({
+    where: { id },
+    select: { id: true, name: true, role: true },
+  });
+  if (!user) return { ok: false as const, message: "Kullanıcı bulunamadı." };
+
+  // AuditLog'da onDelete tanımlanmadığı için önce logları sil
+  await prismaAdmin.$transaction([
+    prismaAdmin.auditLog.deleteMany({ where: { userId: id } }),
+    prismaAdmin.user.delete({ where: { id } }),
+  ]);
+
+  revalidatePath("/admin/kullanicilar");
+
+  return { ok: true as const };
+}
+
 export async function toggleUserApprovedAction(id: number, currentlyApproved: boolean) {
   const guard = await requireAdmin();
   if (!guard.ok) return { ok: false as const, message: guard.error };

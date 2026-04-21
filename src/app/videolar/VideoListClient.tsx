@@ -43,8 +43,7 @@ export function VideoListClient({ initialVideos, categories, userRole }: VideoLi
         </div>
       ) : (
         <div className="rounded-3xl border border-dashed border-[var(--color-border)] bg-[var(--color-bg-soft)] py-20 text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gray-100 text-2xl mb-4">
-            🔍
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gray-100 mb-4">
           </div>
           <h3 className="text-xl font-semibold text-[var(--color-text)]">Sonuç Bulunamadı</h3>
           <p className="mt-2 text-[var(--color-text-muted)]">

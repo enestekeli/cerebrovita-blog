@@ -10,9 +10,9 @@ export const revalidate = 0;
 export default async function AdminPostsPage({
   searchParams,
 }: {
-  searchParams: { status?: string };
+  searchParams: Promise<{ status?: string }>;
 }) {
-  const statusFilter = searchParams.status;
+  const { status: statusFilter } = await searchParams;
   const [posts, counts] = await Promise.all([
     prismaAdmin.post.findMany({
       where: {

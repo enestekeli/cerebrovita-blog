@@ -49,15 +49,6 @@ export default function AboutPage() {
           <h1 className="section-title">
             Cerebrovita blogu bilimsel içeriği daha okunur hale getirmek için tasarlandı.
           </h1>
-          <p className="text-base leading-8 text-[var(--color-text-muted)]">
-            Bu alan, markanın bilgi aktarımı ile editorial sunum arasında net bir köprü kurar.
-            Kanıta dayalı sağlık bilgisini herkes için erişilebilir kılmak temel misyonumuzdur.
-          </p>
-          <p className="text-base leading-8 text-[var(--color-text-muted)]">
-            Cerebrovita Blog; beslenme, vitamin, nöroloji ve genel sağlık başlıklarında içerikleri
-            kategori odaklı bir yapıda sunar. Faz 2 ve sonrasında üyelik, profil ve rol bazlı
-            deneyim bu platform üzerinden genişletilecektir.
-          </p>
         </div>
 
         {/* Değerler */}

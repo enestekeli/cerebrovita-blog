@@ -4,6 +4,7 @@ import "@/lib/env";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { absoluteUrl, getSiteUrl, siteConfig } from "@/lib/site";
+import { jsonLdScriptContent } from "@/lib/utils";
 import "./globals.css";
 
 const sans = Plus_Jakarta_Sans({
@@ -80,11 +81,11 @@ export default function RootLayout({
     <html className={`${sans.variable} ${display.variable}`} lang="tr">
       <body className="min-h-screen font-sans antialiased bg-[var(--color-bg)]">
         <script
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+          dangerouslySetInnerHTML={{ __html: jsonLdScriptContent(organizationSchema) }}
           type="application/ld+json"
         />
         <script
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+          dangerouslySetInnerHTML={{ __html: jsonLdScriptContent(websiteSchema) }}
           type="application/ld+json"
         />
         <div className="flex min-h-screen flex-col">

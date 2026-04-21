@@ -2,7 +2,6 @@
 
 import slugify from "slugify";
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
 import { PostStatus } from "@prisma/client";
 import { requireAdmin } from "@/lib/admin-guard";
 import { prismaAdmin } from "@/lib/prisma";
@@ -88,7 +87,7 @@ export async function createPostAction(
   revalidatePath("/blog");
   revalidatePath("/");
 
-  redirect("/admin/yazilar");
+  return { status: "success" as const, redirectTo: "/admin/yazilar" };
 }
 
 export async function updatePostAction(
@@ -150,7 +149,7 @@ export async function updatePostAction(
   revalidatePath("/blog");
   revalidatePath("/");
 
-  redirect("/admin/yazilar");
+  return { status: "success" as const, redirectTo: "/admin/yazilar" };
 }
 
 export async function deletePostAction(id: number) {

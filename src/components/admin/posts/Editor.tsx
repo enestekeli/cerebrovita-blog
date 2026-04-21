@@ -51,6 +51,7 @@ export function Editor({ content, onChange }: EditorProps) {
   const editor = useEditor({
     extensions: [StarterKit],
     content,
+    immediatelyRender: false,
     onUpdate: ({ editor }) => {
       onChange(editor.getHTML());
     },

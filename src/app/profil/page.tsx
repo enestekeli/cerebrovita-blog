@@ -43,10 +43,6 @@ export default async function ProfilePage() {
         <div className="space-y-4">
           <p className="eyebrow">Hesap Merkezi</p>
           <h1 className="section-title max-w-xl">Profil, güvenlik ve üyelik durumunuz tek yerde.</h1>
-          <p className="text-base leading-8 text-[var(--color-text-muted)]">
-            E-posta değişiklikleri doğrulama bağlantısı ile tamamlanır. Doktor erişimi yalnızca
-            admin tarafından verilen tek kullanımlık kod ile verilir.
-          </p>
         </div>
         <div className="grid gap-3 rounded-[28px] border border-[var(--color-border)] bg-white p-5 text-sm">
           <div className="flex items-center justify-between rounded-2xl bg-[var(--color-bg-soft)] px-4 py-3">
