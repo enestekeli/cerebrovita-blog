@@ -32,7 +32,7 @@ export function CategoryStrip({
           >
             <Link
               href={`/kategori/${category.slug}`}
-              className="group relative flex items-center gap-5 overflow-hidden border-b border-[var(--color-border)] px-7 py-6 last:border-0 md:gap-10 md:px-12 md:py-8"
+              className="group relative flex items-center gap-5 overflow-hidden border-b border-[var(--color-border)] px-7 py-4 last:border-0 md:gap-10 md:px-12 md:py-5"
             >
               {/* Sliding color flood (left → right) */}
               <span
@@ -46,7 +46,7 @@ export function CategoryStrip({
               </span>
 
               {/* Category name */}
-              <span className="relative z-10 flex-1 font-display text-3xl font-black leading-none tracking-tight text-[var(--color-primary)] transition-colors duration-300 group-hover:text-white md:text-5xl lg:text-6xl">
+              <span className="relative z-10 flex-1 font-display text-xl font-black leading-none tracking-tight text-[var(--color-primary)] transition-colors duration-300 group-hover:text-white md:text-3xl lg:text-4xl">
                 {category.name}
               </span>
 
