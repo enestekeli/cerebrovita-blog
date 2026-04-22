@@ -1,6 +1,7 @@
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import { authOptions } from "@/lib/auth";
+import { requireAdmin } from "@/lib/admin-guard";
 import { AdminNav } from "@/components/admin/AdminNav";
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -11,6 +12,11 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   }
 
   if (session.user.role !== "ADMIN") {
+    redirect("/profil");
+  }
+
+  const guard = await requireAdmin();
+  if (!guard.ok) {
     redirect("/profil");
   }
 

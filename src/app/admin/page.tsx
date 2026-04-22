@@ -126,10 +126,8 @@ export default async function AdminDashboardPage() {
           )}
         </div>
 
-        <div className="flex flex-col justify-between rounded-[32px] border border-[var(--color-border)] bg-white p-8">
-          <div>
-            <h2 className="mb-2 font-display text-xl font-bold">Hızlı İşlemler</h2>
-          </div>
+        <div className="flex flex-col rounded-[32px] border border-[var(--color-border)] bg-white p-8">
+          <h2 className="mb-4 font-display text-xl font-bold">Hızlı İşlemler</h2>
 
           <div className="space-y-3">
             <Link

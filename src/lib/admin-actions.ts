@@ -1,14 +1,13 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
+import { requireAdmin } from "@/lib/admin-guard";
 import { hashDoctorAccessCode } from "@/lib/auth-tokens";
 import { prismaAdmin } from "@/lib/prisma";
 import { createAuditLog } from "@/lib/audit";
 
 function generateDoctorCode(): string {
-  // 7 haneli rastgele sayı (1000000–9999999)
+  // 7 haneli rastgele sayı (1000000-9999999)
   return String(Math.floor(1_000_000 + Math.random() * 9_000_000));
 }
 
@@ -16,10 +15,10 @@ export async function generateDoctorAccessCodeAction(
   _prevState: unknown,
   formData: FormData,
 ): Promise<{ ok: boolean; message: string; code?: string }> {
-  const session = await getServerSession(authOptions);
+  const guard = await requireAdmin();
 
-  if (!session?.user || session.user.role !== "ADMIN") {
-    return { ok: false, message: "Yetkisiz işlem." };
+  if (!guard.ok) {
+    return { ok: false, message: guard.error };
   }
 
   const count = Math.min(Number(formData.get("count") ?? 1), 20);
@@ -33,7 +32,6 @@ export async function generateDoctorAccessCodeAction(
     let plain: string;
     let attempts = 0;
 
-    // Çakışma ihtimaline karşı döngü (son derece nadir)
     while (true) {
       plain = generateDoctorCode();
       const codeHash = hashDoctorAccessCode(plain);
@@ -43,7 +41,7 @@ export async function generateDoctorAccessCodeAction(
           data: {
             codeHash,
             isActive: true,
-            createdById: Number(session.user.id),
+            createdById: guard.userId,
           },
         });
         await createAuditLog({
@@ -63,15 +61,15 @@ export async function generateDoctorAccessCodeAction(
 
   return {
     ok: true,
-    message: `${codes.length} adet kod oluşturuldu. Bu kodları kaydedin — bir daha görüntülenemez.`,
+    message: `${codes.length} adet kod oluşturuldu. Bu kodları kaydedin; bir daha görüntülenemez.`,
     code: codes.join("\n"),
   };
 }
 
 export async function deactivateDoctorAccessCodeAction(id: number): Promise<void> {
-  const session = await getServerSession(authOptions);
+  const guard = await requireAdmin();
 
-  if (!session?.user || session.user.role !== "ADMIN") {
+  if (!guard.ok) {
     return;
   }
 
@@ -90,6 +88,4 @@ export async function deactivateDoctorAccessCodeAction(id: number): Promise<void
   revalidatePath("/admin/kullanicilar/erisim-kodlari");
   revalidatePath("/admin/kodlar");
   revalidatePath("/admin");
-
-  return;
 }

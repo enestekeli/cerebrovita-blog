@@ -6,23 +6,19 @@ import { HeroSlider } from "@/components/home/HeroSlider";
 import { LatestPosts } from "@/components/home/LatestPosts";
 import { VideoTeaser } from "@/components/home/VideoTeaser";
 import { Container } from "@/components/layout/Container";
-import { getCategories, getFeaturedPosts, getLatestPosts, heroSlides } from "@/lib/content";
+import { getCategories, getFeaturedPosts, getHeroSlides, getHomepageStats, getLatestPosts } from "@/lib/content";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 import { jsonLdScriptContent } from "@/lib/utils";
 
 export const revalidate = 60;
 
-const signals = [
-  { value: "15+", label: "Editoryal makale" },
-  { value: "3", label: "Ana odak alanı" },
-  { value: "Haftalık", label: "Yayın ritmi" },
-];
-
 export default async function Home() {
-  const [featuredPosts, latestPosts, categories] = await Promise.all([
+  const [featuredPosts, latestPosts, categories, heroSlides, signals] = await Promise.all([
     getFeaturedPosts(),
     getLatestPosts(6),
     getCategories(),
+    getHeroSlides(),
+    getHomepageStats(),
   ]);
 
   const leadStory = featuredPosts[0] ?? latestPosts[0] ?? null;
@@ -84,7 +80,7 @@ export default async function Home() {
                   className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent-darker)] transition hover:gap-3"
                   href={leadStory ? `/blog/${leadStory.slug}` : "/blog"}
                 >
-                  {leadStory ? "Kapak dosyasını aç" : "Blog akışını incele"}
+                  {leadStory ? "Kapak yazısını oku" : "Blog akışını incele"}
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>

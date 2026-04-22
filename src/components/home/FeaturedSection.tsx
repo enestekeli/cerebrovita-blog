@@ -8,7 +8,7 @@ export function FeaturedSection({ posts }: { posts: PublicPost[] }) {
         <div className="editorial-panel p-10 text-center">
           <p className="eyebrow">Editör Seçimi</p>
           <p className="mx-auto max-w-2xl text-sm leading-8 text-[var(--color-text-muted)] md:text-base">
-            Editör seçimi alanı, yayın akışı oturduğunda haftanın kapak dosyası ve çapraz okuma
+            Editör seçimi alanı, yayın akışı oturduğunda haftanın kapak yazısı ve öne çıkan içerikler
             önerileriyle dolacak.
           </p>
         </div>
@@ -47,7 +47,7 @@ export function FeaturedSection({ posts }: { posts: PublicPost[] }) {
               className="rounded-[1.75rem] border border-[var(--color-border)] bg-white p-4 shadow-[0_8px_32px_rgba(15,23,42,0.05)] md:p-5"
             >
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[var(--color-text-muted)]">
-                Dosya notu 0{index + 1}
+                Öne çıkan 0{index + 1}
               </p>
               <PostCard post={post} />
             </div>

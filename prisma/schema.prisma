@@ -143,6 +143,31 @@ model DoctorAccessCode {
   @@map("doctor_access_codes")
 }
 
+model HeroSlide {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  href        String
+  image       String
+  order       Int      @default(0)
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@index([isActive, order])
+  @@map("hero_slides")
+}
+
+model HomepageStat {
+  id        Int      @id @default(autoincrement())
+  value     String
+  label     String
+  order     Int      @default(0)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([order])
+  @@map("homepage_stats")
+}
+
 model NewsletterSubscriber {
   id          Int       @id @default(autoincrement())
   email       String    @unique

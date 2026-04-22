@@ -19,7 +19,7 @@ export async function POST(request: Request) {
   const file = formData.get("file") as File | null;
 
   if (!file) {
-    return NextResponse.json({ error: "Dosya bulunamadı." }, { status: 400 });
+    return NextResponse.json({ error: "Görsel bulunamadı." }, { status: 400 });
   }
 
   const allowedTypes = Object.keys(extensionByType);
@@ -32,7 +32,7 @@ export async function POST(request: Request) {
 
   const maxSize = 5 * 1024 * 1024; // 5 MB
   if (file.size > maxSize) {
-    return NextResponse.json({ error: "Dosya boyutu 5 MB'ı aşamaz." }, { status: 400 });
+    return NextResponse.json({ error: "Görsel boyutu 5 MB'ı aşamaz." }, { status: 400 });
   }
 
   const ext = extensionByType[file.type] ?? "jpg";

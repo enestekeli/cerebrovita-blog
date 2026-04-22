@@ -65,7 +65,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                           className="rounded-full bg-[var(--color-accent)] px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-1 hover:bg-[var(--color-accent-dark)] hover:shadow-[0_10px_30px_rgba(13,148,136,0.45)]"
                           href={slide.href}
                         >
-                          Dosyayı aç
+                          Yazıyı oku
                         </Link>
                         <Link
                           className="rounded-full border border-white/25 px-5 py-3 text-sm font-medium transition hover:bg-white/10"

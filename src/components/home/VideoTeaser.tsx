@@ -5,7 +5,7 @@ const features = [
   {
     icon: Stethoscope,
     title: "Hekim odaklı oturumlar",
-    text: "Uzman konuşmacılar tarafından hazırlanan canlı yayın kayıtları ve tematik dosyalar.",
+    text: "Uzman konuşmacılar tarafından hazırlanan canlı yayın kayıtları ve tematik içerikler.",
   },
   {
     icon: Users,

@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FileText, Video, Tag, Users, KeyRound, LayoutDashboard, ShieldCheck } from "lucide-react";
+import { FileText, Video, Tag, Users, KeyRound, LayoutDashboard, ShieldCheck, Home } from "lucide-react";
 
 const links = [
+  { href: "/admin/anasayfa", label: "Anasayfa", icon: Home },
   { href: "/admin/kullanicilar/erisim-kodlari", label: "Erişim Kodları", icon: KeyRound },
   { href: "/admin/yazilar", label: "Yazılar", icon: FileText },
   { href: "/admin/videolar", label: "Videolar", icon: Video },
@@ -32,7 +33,7 @@ export function AdminNav() {
         </Link>
         <span className="mr-2 h-4 w-px shrink-0 bg-[var(--color-border)]" />
         {links.map(({ href, label, icon: Icon }) => {
-          const isActive = pathname === href || pathname.startsWith(href + "/");
+          const isActive = pathname === href || (href !== "/admin/kullanicilar" && pathname.startsWith(href + "/"));
           return (
             <Link
               key={href}

@@ -30,39 +30,42 @@ export type PublicPost = {
 };
 
 export type HeroSlide = {
-  id: string;
+  id: number;
   title: string;
   description: string;
   href: string;
   image: string;
+  isActive: boolean;
+  order: number;
 };
 
-export const heroSlides: HeroSlide[] = [
-  {
-    id: "brain-health",
-    title: "Beyin sağlığını destekleyen bilimsel içerikler tek merkezde.",
-    description: "Bilişsel destek, odak ve hafıza üzerine uzman hekim ve akademisyenlerin derlediği kanıta dayalı içerik akışı.",
-    href: "/kategori/bilissel-destek",
-    image:
-      "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1600&q=80",
-  },
-  {
-    id: "nutrition",
-    title: "Beslenme bilimini günlük hayata taşıyan editoryal içerikler.",
-    description: "Akdeniz diyetinden aralıklı oruca, protein kalitesinden bağırsak sağlığına uzanan kapsamlı beslenme rehberleri.",
-    href: "/kategori/beslenme-diyet",
-    image:
-      "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=1600&q=80",
-  },
-  {
-    id: "vitamins",
-    title: "Vitamin ve minerallerin vücut üzerindeki rolünü keşfedin.",
-    description: "D vitamini, magnezyum, B12 ve çinko gibi temel mikro besinlerin eksiklik belirtileri ve takviye rehberleri.",
-    href: "/kategori/vitamin-mineral",
-    image:
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80",
-  },
-];
+export type HomepageStat = {
+  id: number;
+  value: string;
+  label: string;
+  order: number;
+};
+
+export async function getHeroSlides(): Promise<HeroSlide[]> {
+  try {
+    return await prisma.heroSlide.findMany({
+      where: { isActive: true },
+      orderBy: [{ order: "asc" }, { createdAt: "asc" }],
+    });
+  } catch {
+    return [];
+  }
+}
+
+export async function getHomepageStats(): Promise<HomepageStat[]> {
+  try {
+    return await prisma.homepageStat.findMany({
+      orderBy: [{ order: "asc" }, { createdAt: "asc" }],
+    });
+  } catch {
+    return [];
+  }
+}
 
 
 
