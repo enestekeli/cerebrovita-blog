@@ -1,6 +1,7 @@
 "use client";
 
 import useEmblaCarousel from "embla-carousel-react";
+import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -48,44 +49,66 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                   sizes="100vw"
                   src={slide.image}
                 />
-
-                {/* Gradient overlay */}
                 <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,10,20,0.93)_0%,rgba(5,10,20,0.72)_40%,rgba(5,10,20,0.15)_100%)]" />
-
-                {/* Decorative slide number watermark */}
                 <div
-                  className="absolute right-8 top-1/2 -translate-y-1/2 font-display text-[160px] font-black leading-none text-white/[0.05] select-none lg:text-[200px]"
                   aria-hidden
+                  className="pointer-events-none absolute right-8 top-1/2 -translate-y-1/2 font-display text-[160px] font-black leading-none text-white/[0.05] select-none lg:text-[200px]"
                 >
                   {String(slideIndex + 1).padStart(2, "0")}
                 </div>
 
-                {/* Content */}
+                {/* Animated text content — re-mounts on each slide change */}
                 <div className="relative z-10 flex min-h-[520px] items-end p-7 text-white md:p-10 lg:min-h-[640px] lg:p-14">
-                  <div className="max-w-3xl space-y-5">
-                    <h1 className="font-display max-w-2xl text-4xl font-black leading-[1.1] tracking-tight md:text-5xl lg:text-6xl">
-                      {slide.title}
-                    </h1>
-
-                    <p className="max-w-xl text-base leading-8 text-white/72 md:text-lg">
-                      {slide.description}
-                    </p>
-
-                    <div className="flex flex-wrap gap-3 pt-1">
-                      <Link
-                        className="rounded-full bg-[var(--color-accent)] px-6 py-3 text-sm font-bold text-white shadow-[0_0_24px_rgba(13,148,136,0.4)] transition hover:-translate-y-0.5 hover:bg-[var(--color-accent-dark)] hover:shadow-[0_10px_30px_rgba(13,148,136,0.5)]"
-                        href={slide.href}
+                  <AnimatePresence mode="wait">
+                    {selectedIndex === slideIndex && (
+                      <motion.div
+                        key={slide.id}
+                        initial={{ opacity: 0, y: 32 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -16 }}
+                        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                        className="max-w-3xl space-y-5"
                       >
-                        Yazıyı oku
-                      </Link>
-                      <Link
-                        className="rounded-full border border-white/25 px-6 py-3 text-sm font-medium transition hover:border-white/50 hover:bg-white/10"
-                        href="/blog"
-                      >
-                        Tüm yazılar
-                      </Link>
-                    </div>
-                  </div>
+                        <motion.h1
+                          initial={{ opacity: 0, y: 20 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.5, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+                          className="font-display max-w-2xl text-4xl font-black leading-[1.1] tracking-tight md:text-5xl lg:text-6xl"
+                        >
+                          {slide.title}
+                        </motion.h1>
+
+                        <motion.p
+                          initial={{ opacity: 0, y: 16 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.5, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+                          className="max-w-xl text-base leading-8 text-white/72 md:text-lg"
+                        >
+                          {slide.description}
+                        </motion.p>
+
+                        <motion.div
+                          initial={{ opacity: 0, y: 12 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.5, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                          className="flex flex-wrap gap-3 pt-1"
+                        >
+                          <Link
+                            className="rounded-full bg-[var(--color-accent)] px-6 py-3 text-sm font-bold text-white shadow-[0_0_24px_rgba(13,148,136,0.4)] transition hover:-translate-y-0.5 hover:bg-[var(--color-accent-dark)] hover:shadow-[0_10px_30px_rgba(13,148,136,0.5)]"
+                            href={slide.href}
+                          >
+                            Yazıyı oku
+                          </Link>
+                          <Link
+                            className="rounded-full border border-white/25 px-6 py-3 text-sm font-medium transition hover:border-white/50 hover:bg-white/10"
+                            href="/blog"
+                          >
+                            Tüm yazılar
+                          </Link>
+                        </motion.div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               </div>
             </div>
@@ -93,9 +116,8 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
         </div>
       </div>
 
-      {/* Navigation bar */}
+      {/* Navigation */}
       <div className="mt-5 flex items-center justify-between px-1">
-        {/* Dot indicators */}
         <div className="flex items-center gap-2">
           {slides.map((slide, index) => (
             <button
@@ -111,13 +133,11 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
               type="button"
             />
           ))}
-          {/* Slide counter */}
           <span className="ml-3 font-display text-xs font-bold tabular-nums text-[var(--color-text-muted)]">
             {String(selectedIndex + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
           </span>
         </div>
 
-        {/* Arrow controls */}
         <div className="flex gap-2">
           <button
             aria-label="Önceki slide"
