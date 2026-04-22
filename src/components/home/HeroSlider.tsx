@@ -28,16 +28,18 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
     };
   }, [emblaApi, onSelect]);
 
+  if (slides.length === 0) return null;
+
   return (
     <section className="section-spacing pt-8">
       <div
-        className="overflow-hidden rounded-[2rem] border border-[var(--color-border)] bg-[var(--color-primary)] shadow-[0_20px_70px_rgba(15,23,42,0.14)]"
+        className="overflow-hidden rounded-[2rem] border border-[var(--color-border)] shadow-[0_24px_80px_rgba(15,23,42,0.18)]"
         ref={emblaRef}
       >
         <div className="flex">
-          {slides.map((slide) => (
+          {slides.map((slide, slideIndex) => (
             <div key={slide.id} className="relative min-w-0 flex-[0_0_100%]">
-              <div className="relative min-h-[520px] overflow-hidden lg:min-h-[620px]">
+              <div className="relative min-h-[520px] overflow-hidden bg-[var(--color-primary)] lg:min-h-[640px]">
                 <Image
                   alt={slide.title}
                   className="animate-ken-burns object-cover"
@@ -47,33 +49,41 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                   src={slide.image}
                 />
 
-                <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,10,20,0.92)_0%,rgba(5,10,20,0.74)_42%,rgba(5,10,20,0.18)_100%)]" />
-                <div className="relative z-10 flex min-h-[520px] items-end p-7 text-white md:p-10 lg:min-h-[620px] lg:p-14">
-                  <div className="w-full">
-                    <div className="max-w-3xl space-y-5">
+                {/* Gradient overlay */}
+                <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,10,20,0.93)_0%,rgba(5,10,20,0.72)_40%,rgba(5,10,20,0.15)_100%)]" />
 
-                      <h1 className="font-display max-w-2xl text-4xl font-bold leading-tight md:text-5xl lg:text-6xl">
-                        {slide.title}
-                      </h1>
+                {/* Decorative slide number watermark */}
+                <div
+                  className="absolute right-8 top-1/2 -translate-y-1/2 font-display text-[160px] font-black leading-none text-white/[0.05] select-none lg:text-[200px]"
+                  aria-hidden
+                >
+                  {String(slideIndex + 1).padStart(2, "0")}
+                </div>
 
-                      <p className="max-w-2xl text-base leading-8 text-white/78 md:text-lg">
-                        {slide.description}
-                      </p>
+                {/* Content */}
+                <div className="relative z-10 flex min-h-[520px] items-end p-7 text-white md:p-10 lg:min-h-[640px] lg:p-14">
+                  <div className="max-w-3xl space-y-5">
+                    <h1 className="font-display max-w-2xl text-4xl font-black leading-[1.1] tracking-tight md:text-5xl lg:text-6xl">
+                      {slide.title}
+                    </h1>
 
-                      <div className="flex flex-wrap gap-3 pt-2">
-                        <Link
-                          className="rounded-full bg-[var(--color-accent)] px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-1 hover:bg-[var(--color-accent-dark)] hover:shadow-[0_10px_30px_rgba(13,148,136,0.45)]"
-                          href={slide.href}
-                        >
-                          Yazıyı oku
-                        </Link>
-                        <Link
-                          className="rounded-full border border-white/25 px-5 py-3 text-sm font-medium transition hover:bg-white/10"
-                          href="/blog"
-                        >
-                          Tüm yazılar
-                        </Link>
-                      </div>
+                    <p className="max-w-xl text-base leading-8 text-white/72 md:text-lg">
+                      {slide.description}
+                    </p>
+
+                    <div className="flex flex-wrap gap-3 pt-1">
+                      <Link
+                        className="rounded-full bg-[var(--color-accent)] px-6 py-3 text-sm font-bold text-white shadow-[0_0_24px_rgba(13,148,136,0.4)] transition hover:-translate-y-0.5 hover:bg-[var(--color-accent-dark)] hover:shadow-[0_10px_30px_rgba(13,148,136,0.5)]"
+                        href={slide.href}
+                      >
+                        Yazıyı oku
+                      </Link>
+                      <Link
+                        className="rounded-full border border-white/25 px-6 py-3 text-sm font-medium transition hover:border-white/50 hover:bg-white/10"
+                        href="/blog"
+                      >
+                        Tüm yazılar
+                      </Link>
                     </div>
                   </div>
                 </div>
@@ -83,26 +93,35 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
         </div>
       </div>
 
-      <div className="mt-5 flex items-center justify-between">
-        <div className="flex gap-2">
+      {/* Navigation bar */}
+      <div className="mt-5 flex items-center justify-between px-1">
+        {/* Dot indicators */}
+        <div className="flex items-center gap-2">
           {slides.map((slide, index) => (
             <button
               key={slide.id}
               aria-label={`Slide ${index + 1}`}
               className={cn(
-                "h-2.5 rounded-full transition-all duration-300",
-                selectedIndex === index ? "w-10 bg-[var(--color-accent)]" : "w-2.5 bg-[var(--color-border)]",
+                "h-2 rounded-full transition-all duration-300",
+                selectedIndex === index
+                  ? "w-8 bg-[var(--color-accent)]"
+                  : "w-2 bg-[var(--color-border)] hover:bg-[var(--color-text-muted)]",
               )}
               onClick={() => emblaApi?.scrollTo(index)}
               type="button"
             />
           ))}
+          {/* Slide counter */}
+          <span className="ml-3 font-display text-xs font-bold tabular-nums text-[var(--color-text-muted)]">
+            {String(selectedIndex + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
+          </span>
         </div>
 
+        {/* Arrow controls */}
         <div className="flex gap-2">
           <button
             aria-label="Önceki slide"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-border)] bg-white shadow-sm transition hover:border-[var(--color-accent)] hover:shadow-md"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-border)] bg-white shadow-sm transition hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] hover:shadow-md"
             onClick={() => emblaApi?.scrollPrev()}
             type="button"
           >
@@ -110,7 +129,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
           </button>
           <button
             aria-label="Sonraki slide"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-accent)] text-white shadow-sm transition hover:bg-[var(--color-accent-dark)] hover:shadow-md"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--color-accent)] text-white shadow-[0_4px_16px_rgba(13,148,136,0.35)] transition hover:bg-[var(--color-accent-dark)] hover:shadow-[0_6px_20px_rgba(13,148,136,0.5)]"
             onClick={() => emblaApi?.scrollNext()}
             type="button"
           >

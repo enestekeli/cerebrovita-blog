@@ -1,4 +1,3 @@
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { CategoryStrip } from "@/components/home/CategoryStrip";
 import { FeaturedSection } from "@/components/home/FeaturedSection";
@@ -20,8 +19,6 @@ export default async function Home() {
     getHeroSlides(),
     getHomepageStats(),
   ]);
-
-  const leadStory = featuredPosts[0] ?? latestPosts[0] ?? null;
 
   const websiteSchema = {
     "@context": "https://schema.org",
@@ -56,54 +53,24 @@ export default async function Home() {
     <Container>
       <script dangerouslySetInnerHTML={{ __html: jsonLdScriptContent(websiteSchema) }} type="application/ld+json" />
       <script dangerouslySetInnerHTML={{ __html: jsonLdScriptContent(organizationSchema) }} type="application/ld+json" />
+
       <HeroSlider slides={heroSlides} />
 
-      <section className="section-spacing pt-10 md:pt-14">
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(320px,0.75fr)]">
-          <div className="editorial-panel p-7 md:p-9">
-            <p className="eyebrow">Editoryal Çerçeve</p>
-            <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_240px] lg:items-end">
-              <div className="space-y-4">
-                <h2 className="section-title max-w-2xl text-balance">
-                  Bilimsel içeriği yalnızca yayınlamıyor, okunabilir bir karar desteğine dönüştürüyoruz.
-                </h2>
-              </div>
-
-              <div className="rounded-[1.75rem] border border-[var(--color-border)] bg-white/75 p-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--color-text-muted)]">
-                  Bu hafta öne çıkan
-                </p>
-                <h3 className="mt-3 font-display text-xl font-semibold leading-snug text-[var(--color-primary)]">
-                  {leadStory?.title ?? "Yeni yazılar yayına girdikçe burada öne çıkarılacak."}
-                </h3>
-                <Link
-                  className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent-darker)] transition hover:gap-3"
-                  href={leadStory ? `/blog/${leadStory.slug}` : "/blog"}
-                >
-                  {leadStory ? "Kapak yazısını oku" : "Blog akışını incele"}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
+      {/* Stats band — only render when data exists */}
+      {signals.length > 0 && (
+        <div className="my-1 flex divide-x divide-[var(--color-border)] overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white shadow-[0_4px_20px_rgba(15,23,42,0.06)]">
+          {signals.map((signal) => (
+            <div key={signal.label} className="flex-1 px-4 py-5 text-center sm:px-6">
+              <p className="font-display text-2xl font-black text-[var(--color-primary)] sm:text-3xl md:text-4xl">
+                {signal.value}
+              </p>
+              <p className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--color-text-muted)] sm:text-xs">
+                {signal.label}
+              </p>
             </div>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
-            {signals.map((signal) => (
-              <div
-                key={signal.label}
-                className="rounded-[1.75rem] border border-[var(--color-border)] bg-white p-6 shadow-[0_8px_30px_rgba(15,23,42,0.05)]"
-              >
-                <p className="font-display text-3xl font-bold text-[var(--color-primary)]">
-                  {signal.value}
-                </p>
-                <p className="mt-2 text-sm leading-7 text-[var(--color-text-muted)]">
-                  {signal.label}
-                </p>
-              </div>
-            ))}
-          </div>
+          ))}
         </div>
-      </section>
+      )}
 
       <FeaturedSection posts={featuredPosts} />
       <LatestPosts posts={latestPosts} />

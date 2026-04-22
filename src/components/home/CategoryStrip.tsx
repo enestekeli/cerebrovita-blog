@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 export function CategoryStrip({
@@ -13,66 +14,56 @@ export function CategoryStrip({
 }) {
   if (categories.length === 0) return null;
 
-  const gridClass =
-    categories.length === 1
-      ? "grid gap-4 max-w-xs"
-      : categories.length === 2
-        ? "grid gap-4 sm:grid-cols-2"
-        : categories.length === 3
-          ? "grid gap-4 sm:grid-cols-3"
-          : categories.length === 4
-            ? "grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
-            : "grid gap-4 sm:grid-cols-2 xl:grid-cols-5";
-
   return (
     <section className="section-spacing">
-      <div className="mb-8 grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-end">
-        <div>
-          <p className="eyebrow">Kategori Akışı</p>
-          <h2 className="section-title">Konular arasında bilinçli geçiş</h2>
-        </div>
-        <div className="flex items-end justify-between gap-4">
-          <Link
-            className="inline-flex text-sm font-medium text-[var(--color-accent-darker)]"
-            href="/blog"
-          >
-            Tüm yazılar
-          </Link>
-        </div>
+      {/* Section header */}
+      <div className="mb-7 flex items-center gap-3 border-b border-[var(--color-border)] pb-4">
+        <span className="h-5 w-1 rounded-full bg-[var(--color-accent)]" />
+        <h2 className="font-display text-xl font-bold tracking-tight text-[var(--color-primary)]">
+          Konular
+        </h2>
       </div>
 
-      <div className={gridClass}>
-        {categories.map((category) => (
+      {/* Full-width colored bands */}
+      <div className="overflow-hidden rounded-2xl shadow-[0_8px_32px_rgba(15,23,42,0.10)]">
+        {categories.map((category, index) => (
           <Link
             key={category.id}
-            className="group relative overflow-hidden rounded-[1.75rem] border border-white/60 bg-white/75 p-6 shadow-[0_8px_28px_rgba(15,23,42,0.05)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(15,23,42,0.08)]"
+            className="group flex items-center justify-between px-7 py-5 transition-all duration-300 hover:pl-9 sm:px-10 sm:py-6 sm:hover:pl-12"
             href={`/kategori/${category.slug}`}
+            style={{
+              backgroundColor: category.color,
+              borderBottom:
+                index < categories.length - 1
+                  ? "1px solid rgba(255,255,255,0.15)"
+                  : undefined,
+            }}
           >
-            <div
-              className="absolute inset-x-0 top-0 h-1 w-full opacity-50 transition-opacity duration-300 group-hover:opacity-100"
-              style={{ backgroundColor: category.color }}
-            />
-            <div
-              className="absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-20 blur-3xl transition-opacity duration-300 group-hover:opacity-40"
-              style={{ backgroundColor: category.color }}
-            />
-
-            <div
-              className="relative mb-4 flex h-12 w-12 items-center justify-center rounded-xl text-lg font-bold transition-transform duration-300 group-hover:scale-110"
-              style={{
-                backgroundColor: `${category.color}25`,
-                color: category.color,
-              }}
-            >
-              {category.name.slice(0, 1).toUpperCase()}
+            <div className="flex items-center gap-5 sm:gap-7">
+              {/* Editorial number */}
+              <span
+                className="font-display hidden text-5xl font-black leading-none text-white/15 sm:block"
+                aria-hidden
+              >
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h3 className="font-display text-lg font-black text-white sm:text-xl">
+                  {category.name}
+                </h3>
+                {category.description && (
+                  <p className="mt-0.5 line-clamp-1 text-sm text-white/70">
+                    {category.description}
+                  </p>
+                )}
+              </div>
             </div>
-            <h3 className="font-display text-lg font-bold leading-snug">{category.name}</h3>
-            <p className="mt-2 text-sm leading-7 text-[var(--color-text-muted)]">
-              {category.description ?? "Bu konu başlığındaki yazıları ve editör seçimlerini inceleyin."}
-            </p>
-            <span className="mt-5 inline-flex text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-accent-darker)]">
-              Kategoriye git
-            </span>
+
+            {/* CTA pill */}
+            <div className="flex shrink-0 items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-sm font-semibold text-white backdrop-blur-sm transition-colors duration-300 group-hover:bg-white/25">
+              <span className="hidden sm:inline">Keşfet</span>
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </div>
           </Link>
         ))}
       </div>
