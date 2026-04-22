@@ -1,8 +1,6 @@
-import Link from "next/link";
 import { CategoryStrip } from "@/components/home/CategoryStrip";
-import { FeaturedSection } from "@/components/home/FeaturedSection";
+import { EditorialGrid } from "@/components/home/EditorialGrid";
 import { HeroSlider } from "@/components/home/HeroSlider";
-import { LatestPosts } from "@/components/home/LatestPosts";
 import { VideoTeaser } from "@/components/home/VideoTeaser";
 import { Container } from "@/components/layout/Container";
 import { getCategories, getFeaturedPosts, getHeroSlides, getLatestPosts } from "@/lib/content";
@@ -14,7 +12,7 @@ export const revalidate = 60;
 export default async function Home() {
   const [featuredPosts, latestPosts, categories, heroSlides] = await Promise.all([
     getFeaturedPosts(),
-    getLatestPosts(6),
+    getLatestPosts(7),
     getCategories(),
     getHeroSlides(),
   ]);
@@ -55,11 +53,11 @@ export default async function Home() {
 
       <HeroSlider slides={heroSlides} />
 
+      <EditorialGrid featured={featuredPosts} latest={latestPosts} />
 
-<FeaturedSection posts={featuredPosts} />
-      <LatestPosts posts={latestPosts} />
-      <CategoryStrip categories={categories} />
       <VideoTeaser />
+
+      <CategoryStrip categories={categories} />
     </Container>
   );
 }
