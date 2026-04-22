@@ -5,19 +5,18 @@ import { HeroSlider } from "@/components/home/HeroSlider";
 import { LatestPosts } from "@/components/home/LatestPosts";
 import { VideoTeaser } from "@/components/home/VideoTeaser";
 import { Container } from "@/components/layout/Container";
-import { getCategories, getFeaturedPosts, getHeroSlides, getHomepageStats, getLatestPosts } from "@/lib/content";
+import { getCategories, getFeaturedPosts, getHeroSlides, getLatestPosts } from "@/lib/content";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 import { jsonLdScriptContent } from "@/lib/utils";
 
 export const revalidate = 60;
 
 export default async function Home() {
-  const [featuredPosts, latestPosts, categories, heroSlides, signals] = await Promise.all([
+  const [featuredPosts, latestPosts, categories, heroSlides] = await Promise.all([
     getFeaturedPosts(),
     getLatestPosts(6),
     getCategories(),
     getHeroSlides(),
-    getHomepageStats(),
   ]);
 
   const websiteSchema = {
@@ -56,23 +55,8 @@ export default async function Home() {
 
       <HeroSlider slides={heroSlides} />
 
-      {/* Stats band — only render when data exists */}
-      {signals.length > 0 && (
-        <div className="my-1 flex divide-x divide-[var(--color-border)] overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white shadow-[0_4px_20px_rgba(15,23,42,0.06)]">
-          {signals.map((signal) => (
-            <div key={signal.label} className="flex-1 px-4 py-5 text-center sm:px-6">
-              <p className="font-display text-2xl font-black text-[var(--color-primary)] sm:text-3xl md:text-4xl">
-                {signal.value}
-              </p>
-              <p className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--color-text-muted)] sm:text-xs">
-                {signal.label}
-              </p>
-            </div>
-          ))}
-        </div>
-      )}
 
-      <FeaturedSection posts={featuredPosts} />
+<FeaturedSection posts={featuredPosts} />
       <LatestPosts posts={latestPosts} />
       <CategoryStrip categories={categories} />
       <VideoTeaser />
