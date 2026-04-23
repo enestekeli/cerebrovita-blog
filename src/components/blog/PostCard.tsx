@@ -1,6 +1,6 @@
 import { ArrowRight, CalendarDays } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "next-view-transitions";
 import type { PublicPost } from "@/lib/content";
 import { excerptFromHtml, formatDate, isInternalImageProxy } from "@/lib/utils";
 
@@ -30,7 +30,10 @@ export function PostCard({
         className="group relative flex h-[420px] overflow-hidden rounded-[1.75rem] shadow-[0_18px_52px_rgba(15,23,42,0.14)] transition duration-500 hover:shadow-[0_22px_64px_rgba(15,23,42,0.18)]"
         href={`/blog/${post.slug}`}
       >
-        <div className="absolute inset-0 bg-[var(--color-bg-soft)]">
+        <div
+          className="absolute inset-0 bg-[var(--color-bg-soft)]"
+          style={{ viewTransitionName: `post-img-${post.id}` } as React.CSSProperties}
+        >
           {post.featuredImage ? (
             <Image
               alt={post.title}
@@ -62,7 +65,10 @@ export function PostCard({
             </span>
           ) : null}
 
-          <h3 className="font-display line-clamp-3 text-2xl font-bold leading-snug text-white md:text-3xl">
+          <h3
+            className="font-display line-clamp-3 text-2xl font-bold leading-snug text-white md:text-3xl"
+            style={{ viewTransitionName: `post-title-${post.id}` } as React.CSSProperties}
+          >
             {post.title}
           </h3>
           <p className="line-clamp-2 max-w-2xl text-sm leading-7 text-white/75">{excerpt}</p>

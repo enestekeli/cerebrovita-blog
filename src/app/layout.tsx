@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Outfit } from "next/font/google";
+import { ViewTransitions } from "next-view-transitions";
 import "@/lib/env";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -78,22 +79,24 @@ export default function RootLayout({
   };
 
   return (
-    <html className={`${sans.variable} ${display.variable}`} lang="tr">
-      <body className="min-h-screen font-sans antialiased bg-[var(--color-bg)]">
-        <script
-          dangerouslySetInnerHTML={{ __html: jsonLdScriptContent(organizationSchema) }}
-          type="application/ld+json"
-        />
-        <script
-          dangerouslySetInnerHTML={{ __html: jsonLdScriptContent(websiteSchema) }}
-          type="application/ld+json"
-        />
-        <div className="flex min-h-screen flex-col">
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </div>
-      </body>
-    </html>
+    <ViewTransitions>
+      <html className={`${sans.variable} ${display.variable}`} lang="tr">
+        <body className="min-h-screen font-sans antialiased bg-[var(--color-bg)]">
+          <script
+            dangerouslySetInnerHTML={{ __html: jsonLdScriptContent(organizationSchema) }}
+            type="application/ld+json"
+          />
+          <script
+            dangerouslySetInnerHTML={{ __html: jsonLdScriptContent(websiteSchema) }}
+            type="application/ld+json"
+          />
+          <div className="flex min-h-screen flex-col">
+            <Header />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </div>
+        </body>
+      </html>
+    </ViewTransitions>
   );
 }

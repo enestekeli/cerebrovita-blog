@@ -4,7 +4,15 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { isInternalImageProxy } from "@/lib/utils";
 
-export function ParallaxHero({ src, alt }: { src: string; alt: string }) {
+export function ParallaxHero({
+  src,
+  alt,
+  postId,
+}: {
+  src: string;
+  alt: string;
+  postId: number;
+}) {
   const [scrollY, setScrollY] = useState(0);
 
   useEffect(() => {
@@ -14,8 +22,16 @@ export function ParallaxHero({ src, alt }: { src: string; alt: string }) {
   }, []);
 
   return (
-    <div className="relative w-full overflow-hidden bg-[var(--color-primary)]" style={{ aspectRatio: "21/7" }}>
-      <div 
+    <div
+      className="relative w-full overflow-hidden bg-[var(--color-primary)]"
+      style={
+        {
+          aspectRatio: "21/7",
+          viewTransitionName: `post-img-${postId}`,
+        } as React.CSSProperties
+      }
+    >
+      <div
         className="absolute inset-0 h-[120%] w-full"
         style={{ transform: `translateY(${scrollY * 0.4}px)` }}
       >

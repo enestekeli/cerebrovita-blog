@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, CalendarDays } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "next-view-transitions";
 import type { PublicPost } from "@/lib/content";
 import { excerptFromHtml, formatDate, isInternalImageProxy } from "@/lib/utils";
 
@@ -42,7 +42,10 @@ export function EditorialGrid({
             className="group relative flex min-h-[460px] overflow-hidden rounded-2xl shadow-[0_20px_60px_rgba(15,23,42,0.18)] transition duration-500 hover:shadow-[0_28px_80px_rgba(15,23,42,0.24)] lg:min-h-[540px]"
             href={`/blog/${hero.slug}`}
           >
-            <div className="absolute inset-0 bg-[var(--color-primary)]">
+            <div
+              className="absolute inset-0 bg-[var(--color-primary)]"
+              style={{ viewTransitionName: `post-img-${hero.id}` } as React.CSSProperties}
+            >
               {hero.featuredImage ? (
                 <Image
                   alt={hero.title}
@@ -78,7 +81,10 @@ export function EditorialGrid({
                   {hero.category.name}
                 </span>
               )}
-              <h2 className="font-display mb-3 max-w-2xl text-2xl font-black leading-tight text-white md:text-[2rem]">
+              <h2
+                className="font-display mb-3 max-w-2xl text-2xl font-black leading-tight text-white md:text-[2rem]"
+                style={{ viewTransitionName: `post-title-${hero.id}` } as React.CSSProperties}
+              >
                 {hero.title}
               </h2>
               <p className="mb-6 max-w-xl line-clamp-2 text-sm leading-7 text-white/70">
@@ -116,7 +122,10 @@ export function EditorialGrid({
                     className="group relative flex flex-1 overflow-hidden rounded-2xl shadow-[0_4px_24px_rgba(15,23,42,0.10)] transition duration-300 hover:shadow-[0_12px_40px_rgba(15,23,42,0.16)]"
                     href={`/blog/${post.slug}`}
                   >
-                    <div className="absolute inset-0 bg-[var(--color-primary)]">
+                    <div
+                      className="absolute inset-0 bg-[var(--color-primary)]"
+                      style={{ viewTransitionName: `post-img-${post.id}` } as React.CSSProperties}
+                    >
                       {post.featuredImage ? (
                         <Image
                           alt={post.title}

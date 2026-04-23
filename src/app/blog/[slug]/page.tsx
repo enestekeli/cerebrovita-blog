@@ -92,7 +92,7 @@ export default async function BlogDetailPage({
 
       {/* Hero Görsel */}
       {post.featuredImage && (
-        <ParallaxHero alt={post.title} src={post.featuredImage} />
+        <ParallaxHero alt={post.title} postId={post.id} src={post.featuredImage} />
       )}
 
       <Container className={post.featuredImage ? "pt-8 pb-14 md:pb-20" : "section-spacing"}>
@@ -127,7 +127,10 @@ export default async function BlogDetailPage({
           )}
 
           {/* Başlık */}
-          <h1 className="font-display text-4xl font-bold leading-tight tracking-tight md:text-5xl lg:text-[3.25rem]">
+          <h1
+            className="font-display text-4xl font-bold leading-tight tracking-tight md:text-5xl lg:text-[3.25rem]"
+            style={{ viewTransitionName: `post-title-${post.id}` } as React.CSSProperties}
+          >
             {post.title}
           </h1>
 
