@@ -21,6 +21,80 @@ type Category = {
   _count: { posts: number };
 };
 
+const PALETTE = [
+  // Teal / Cyan
+  "#0D9488", "#0891B2", "#06B6D4", "#22D3EE",
+  // Blue
+  "#3B82F6", "#2563EB", "#1D4ED8", "#6366F1",
+  // Purple
+  "#8B5CF6", "#A855F7", "#D946EF", "#EC4899",
+  // Red / Orange
+  "#EF4444", "#F97316", "#F59E0B", "#EAB308",
+  // Green
+  "#22C55E", "#16A34A", "#84CC16", "#10B981",
+  // Dark / Neutral
+  "#0F172A", "#334155", "#64748B", "#475569",
+];
+
+function ColorPicker({
+  value,
+  onChange,
+}: {
+  value: string;
+  onChange: (color: string) => void;
+}) {
+  return (
+    <div className="space-y-2">
+      <label className="block text-xs font-semibold uppercase tracking-wide text-[var(--color-text-muted)]">
+        Renk
+      </label>
+
+      {/* Swatches */}
+      <div className="grid grid-cols-8 gap-1.5">
+        {PALETTE.map((color) => (
+          <button
+            key={color}
+            type="button"
+            title={color}
+            onClick={() => onChange(color)}
+            className="relative h-8 w-8 rounded-lg border-2 transition-transform hover:scale-110 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:ring-offset-1"
+            style={{
+              backgroundColor: color,
+              borderColor: value === color ? "white" : "transparent",
+              boxShadow: value === color ? `0 0 0 2px ${color}` : "0 1px 3px rgba(0,0,0,0.2)",
+            }}
+          >
+            {value === color && (
+              <Check
+                className="absolute inset-0 m-auto h-4 w-4"
+                style={{ color: isLight(color) ? "#000" : "#fff" }}
+              />
+            )}
+          </button>
+        ))}
+      </div>
+
+      {/* Preview + hex */}
+      <div className="flex items-center gap-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-soft)] px-3 py-2">
+        <span
+          className="h-6 w-6 shrink-0 rounded-md border border-black/10"
+          style={{ backgroundColor: value }}
+        />
+        <span className="font-mono text-sm font-medium text-[var(--color-primary)]">{value}</span>
+        <span className="ml-auto text-xs text-[var(--color-text-muted)]">seçili renk</span>
+      </div>
+    </div>
+  );
+}
+
+/** Crude lightness check for checkmark color */
+function isLight(hex: string) {
+  const r = parseInt(hex.slice(1, 3), 16);
+  const g = parseInt(hex.slice(3, 5), 16);
+  const b = parseInt(hex.slice(5, 7), 16);
+  return (r * 299 + g * 587 + b * 114) / 1000 > 128;
+}
+
 function CategoryForm({
   initialData,
   action,
@@ -31,10 +105,12 @@ function CategoryForm({
   onCancel?: () => void;
 }) {
   const [state, formAction] = useFormState(action, idleActionState);
+  const [color, setColor] = useState(initialData?.color ?? "#0D9488");
 
   return (
     <form action={formAction} className="grid gap-4 rounded-2xl border border-[var(--color-border)] bg-white p-5">
       {initialData && <input type="hidden" name="id" value={initialData.id} />}
+      <input type="hidden" name="color" value={color} />
 
       <div className="grid gap-4 sm:grid-cols-2">
         <AdminField
@@ -45,23 +121,18 @@ function CategoryForm({
           required
         />
         <AdminField
-          label="Renk (HEX)"
-          name="color"
-          defaultValue={initialData?.color ?? "#8FCAF1"}
-          placeholder="#8FCAF1"
-          error={state.fieldErrors?.color?.[0]}
-          required
+          label="Açıklama"
+          name="description"
+          defaultValue={initialData?.description ?? ""}
+          error={state.fieldErrors?.description?.[0]}
         />
       </div>
 
-      <AdminField
-        as="textarea"
-        label="Açıklama"
-        name="description"
-        defaultValue={initialData?.description ?? ""}
-        rows={2}
-        error={state.fieldErrors?.description?.[0]}
-      />
+      <ColorPicker value={color} onChange={setColor} />
+
+      {state.fieldErrors?.color?.[0] && (
+        <p className="text-xs text-red-600">{state.fieldErrors.color[0]}</p>
+      )}
 
       {state.message && (
         <p className={`rounded-xl px-4 py-2.5 text-sm ${state.status === "success" ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700"}`}>
@@ -139,7 +210,7 @@ export function CategoryList({ categories }: { categories: Category[] }) {
             <tbody className="divide-y divide-[var(--color-border)]">
               {categories.map((cat) => (
                 <Fragment key={cat.id}>
-                  <tr className="hover:bg-[var(--color-bg-soft)] transition-colors">
+                  <tr className="transition-colors hover:bg-[var(--color-bg-soft)]">
                     <td className="px-6 py-4">
                       <span
                         className="inline-block h-5 w-5 rounded-full border border-black/10"
