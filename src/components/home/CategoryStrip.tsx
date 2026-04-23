@@ -19,10 +19,13 @@ export function CategoryStrip({
 }) {
   if (categories.length === 0) return null;
 
+  const visible = categories.slice(0, 5);
+  const hasMore = categories.length > 5;
+
   return (
     <section className="section-spacing">
       <div className="overflow-hidden rounded-2xl border border-[var(--color-border)]">
-        {categories.map((category, index) => (
+        {visible.map((category, index) => (
           <motion.div
             key={category.id}
             initial={{ opacity: 0, x: -40 }}
@@ -65,6 +68,18 @@ export function CategoryStrip({
           </motion.div>
         ))}
       </div>
+
+      {hasMore && (
+        <div className="mt-4 text-center">
+          <Link
+            href="/blog"
+            className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-white px-6 py-2.5 text-sm font-semibold text-[var(--color-primary)] shadow-sm transition hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+          >
+            Tüm konular
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      )}
     </section>
   );
 }
