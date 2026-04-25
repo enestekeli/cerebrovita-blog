@@ -1,13 +1,13 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ArrowRight, CalendarDays } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { Link } from "next-view-transitions";
+import { useState } from "react";
 import type { PublicPost } from "@/lib/content";
-import { excerptFromHtml, formatDate, isInternalImageProxy } from "@/lib/utils";
-
-const ease = [0.22, 1, 0.36, 1] as const;
+import { formatDate, isInternalImageProxy } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 export function EditorialGrid({
   featured,
@@ -16,212 +16,156 @@ export function EditorialGrid({
   featured: PublicPost[];
   latest: PublicPost[];
 }) {
-  const hero = featured[0] ?? latest[0] ?? null;
-  if (!hero) return null;
+  // Combine unique posts
+  const allPostsMap = new Map<number, PublicPost>();
+  [...featured, ...latest].forEach(p => allPostsMap.set(p.id, p));
+  const posts = Array.from(allPostsMap.values()).slice(0, 6);
 
-  const secondary = featured.slice(1, 3);
-  const shownIds = new Set([hero.id, ...secondary.map((p) => p.id)]);
-  const columns = latest.filter((p) => !shownIds.has(p.id)).slice(0, 4);
+  const [activePostId, setActivePostId] = useState<number>(posts[0]?.id || 0);
 
-  const heroExcerpt = hero.excerpt || excerptFromHtml(hero.content);
-  const shouldBypassHero = isInternalImageProxy(hero.featuredImage);
+  if (posts.length === 0) return null;
+
+  const activePost = posts.find(p => p.id === activePostId) || posts[0];
 
   return (
     <section className="section-spacing">
-      {/* ── Image layer ─────────────────────────────────────────── */}
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(260px,0.5fr)]">
-
-        {/* Hero */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.97 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.6, ease }}
-        >
-          <Link
-            className="group relative flex min-h-[440px] overflow-hidden rounded-2xl shadow-[0_8px_30px_rgba(15,23,42,0.12)] transition-all duration-500 hover:shadow-[0_16px_40px_rgba(15,23,42,0.18)] lg:min-h-[500px]"
-            href={`/blog/${hero.slug}`}
-          >
-            <div
-              className="absolute inset-0 bg-[var(--color-primary)]"
-              style={{ viewTransitionName: `post-img-${hero.id}` } as React.CSSProperties}
-            >
-              {hero.featuredImage ? (
-                <Image
-                  alt={hero.title}
-                  className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 65vw"
-                  src={hero.featuredImage}
-                  unoptimized={shouldBypassHero}
-                />
-              ) : (
-                <div
-                  className="absolute inset-0 transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
-                  style={{
-                    background: `linear-gradient(135deg, ${hero.category?.color ?? "#0D9488"}33, ${hero.category?.color ?? "#0D9488"}77)`,
-                  }}
-                />
-              )}
-            </div>
-            
-            <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(5,10,20,0.95)_0%,rgba(5,10,20,0.35)_50%,transparent_100%)]" />
-            
-            <div className="relative z-10 mt-auto flex w-full flex-col justify-end p-8 md:p-10">
-              {hero.category && (
-                <span
-                  className="mb-4 inline-flex w-fit rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.15em] text-white backdrop-blur-sm"
-                  style={{ backgroundColor: `${hero.category.color}D9` }}
-                >
-                  {hero.category.name}
-                </span>
-              )}
-              <h2
-                className="font-display mb-3 max-w-3xl text-2xl font-black leading-tight tracking-tight text-white md:text-3xl lg:text-4xl"
-                style={{ viewTransitionName: `post-title-${hero.id}` } as React.CSSProperties}
-              >
-                {hero.title}
-              </h2>
-              <p className="mb-6 max-w-2xl line-clamp-2 text-sm leading-relaxed text-white/80 md:text-base">
-                {heroExcerpt}
-              </p>
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <span className="inline-flex items-center gap-2 text-xs font-medium text-white/70">
-                  <CalendarDays className="h-4 w-4" />
-                  {formatDate(hero.createdAt)}
-                </span>
-                <span className="inline-flex items-center gap-2 rounded-full bg-white/20 px-5 py-2.5 text-xs font-semibold text-white backdrop-blur-md transition-all duration-300 group-hover:bg-[var(--color-accent)] group-hover:shadow-[0_4px_16px_rgba(13,148,136,0.3)]">
-                  Yazıyı Oku
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </span>
-              </div>
-            </div>
-          </Link>
-        </motion.div>
-
-        {/* Secondary image cards */}
-        {secondary.length > 0 && (
-          <div className="flex flex-col gap-4">
-            {secondary.map((post, i) => {
-              const shouldBypass = isInternalImageProxy(post.featuredImage);
-              return (
-                <motion.div
-                  key={post.id}
-                  className="flex flex-1"
-                  initial={{ opacity: 0, x: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ duration: 0.5, delay: 0.1 + i * 0.1, ease }}
-                >
-                  <Link
-                    className="group relative flex flex-1 overflow-hidden rounded-2xl shadow-[0_4px_20px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(15,23,42,0.12)]"
-                    href={`/blog/${post.slug}`}
-                  >
-                    <div
-                      className="absolute inset-0 bg-[var(--color-primary)]"
-                      style={{ viewTransitionName: `post-img-${post.id}` } as React.CSSProperties}
-                    >
-                      {post.featuredImage ? (
-                        <Image
-                          alt={post.title}
-                          className="object-cover opacity-90 transition-transform duration-700 ease-out group-hover:scale-105 group-hover:opacity-100"
-                          fill
-                          sizes="(max-width: 1024px) 50vw, 25vw"
-                          src={post.featuredImage}
-                          unoptimized={shouldBypass}
-                        />
-                      ) : (
-                        <div
-                          className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-105"
-                          style={{
-                            background: `linear-gradient(135deg, ${post.category?.color ?? "#0D9488"}55, ${post.category?.color ?? "#0D9488"}99)`,
-                          }}
-                        />
-                      )}
-                    </div>
-                    <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(5,10,20,0.95)_0%,rgba(5,10,20,0.3)_60%,transparent_100%)]" />
-                    
-                    <div className="relative z-10 mt-auto flex w-full flex-col p-6">
-                      {post.category && (
-                        <span
-                          className="mb-2 inline-block text-[10px] font-bold uppercase tracking-[0.15em]"
-                          style={{ color: post.category.color }}
-                        >
-                          {post.category.name}
-                        </span>
-                      )}
-                      <h3 className="font-display line-clamp-2 text-base font-bold leading-snug tracking-tight text-white md:text-lg">
-                        {post.title}
-                      </h3>
-                      <span className="mt-3 flex items-center gap-1.5 text-xs font-medium text-white/60">
-                        <CalendarDays className="h-3.5 w-3.5" />
-                        {formatDate(post.createdAt)}
-                      </span>
-                    </div>
-                  </Link>
-                </motion.div>
-              );
-            })}
-          </div>
-        )}
+      <div className="mb-8 md:mb-12">
+        <h2 className="font-display text-3xl font-black tracking-tight text-[var(--color-primary)] md:text-5xl">
+          Öne Çıkanlar
+        </h2>
       </div>
 
-      {/* ── Newspaper text layer — sleek editorial cards ───────────────────── */}
-      {columns.length > 0 && (
-        <div
-          className={`mt-6 grid gap-6 ${
-            columns.length >= 4
-              ? "sm:grid-cols-2 lg:grid-cols-4"
-              : columns.length === 3
-                ? "sm:grid-cols-3"
-                : "sm:grid-cols-2"
-          }`}
-        >
-          {columns.map((post, i) => {
-            const excerpt = post.excerpt || excerptFromHtml(post.content);
+      <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16 xl:grid-cols-[1.2fr_1fr]">
+        
+        {/* Left Side: Sticky Image Reveal (Hidden on Mobile, Visible on lg) */}
+        <div className="hidden lg:block">
+          <div className="sticky top-32 h-[600px] w-full overflow-hidden rounded-[2rem] bg-slate-100 shadow-[0_20px_60px_rgba(15,23,42,0.1)]">
+            <AnimatePresence mode="popLayout">
+              <motion.div
+                key={activePost.id}
+                initial={{ opacity: 0, scale: 1.05 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute inset-0"
+              >
+                {activePost.featuredImage ? (
+                  <Image
+                    alt={activePost.title}
+                    className="object-cover"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    src={activePost.featuredImage}
+                    unoptimized={isInternalImageProxy(activePost.featuredImage)}
+                  />
+                ) : (
+                  <div
+                    className="h-full w-full"
+                    style={{
+                      background: `linear-gradient(135deg, ${activePost.category?.color ?? "#0D9488"}33, ${activePost.category?.color ?? "#0D9488"}77)`,
+                    }}
+                  />
+                )}
+                {/* Soft gradient overlay to make image feel premium */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0" />
+                <div className="absolute bottom-8 left-8 right-8">
+                   <Link
+                    href={`/blog/${activePost.slug}`}
+                    className="group inline-flex items-center gap-2 rounded-full bg-white/20 px-6 py-3 text-sm font-bold text-white backdrop-blur-md transition-all duration-300 hover:bg-[var(--color-accent)] hover:shadow-[0_8px_20px_rgba(13,148,136,0.3)]"
+                  >
+                    Makaleye Git
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </Link>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
+
+        {/* Right Side: Interactive List */}
+        <div className="flex flex-col border-t border-[var(--color-border)] lg:border-t-0">
+          {posts.map((post, index) => {
+            const isActive = activePostId === post.id;
+            const delay = index * 0.1;
+
             return (
               <motion.div
                 key={post.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.5, delay: i * 0.1, ease }}
+                transition={{ duration: 0.5, delay }}
+                onMouseEnter={() => setActivePostId(post.id)}
+                className="group relative border-b border-[var(--color-border)]"
               >
-                <Link
-                  className="group flex h-full flex-col rounded-2xl border border-[var(--color-border)] bg-white p-6 shadow-[0_2px_12px_rgba(15,23,42,0.03)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-[0_12px_32px_rgba(15,23,42,0.08)]"
-                  href={`/blog/${post.slug}`}
-                >
-                  {post.category && (
-                    <span
-                      className="inline-flex w-fit rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.15em]"
-                      style={{
-                        color: post.category.color,
-                        backgroundColor: `${post.category.color}15`,
-                      }}
+                <Link href={`/blog/${post.slug}`} className="block py-6 lg:py-8">
+                  
+                  {/* Mobile Image (Hidden on Desktop) */}
+                  <div className="mb-6 block h-[240px] w-full overflow-hidden rounded-2xl bg-slate-100 lg:hidden">
+                    {post.featuredImage ? (
+                      <Image
+                        alt={post.title}
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        width={600}
+                        height={400}
+                        src={post.featuredImage}
+                        unoptimized={isInternalImageProxy(post.featuredImage)}
+                      />
+                    ) : (
+                      <div
+                        className="h-full w-full"
+                        style={{
+                          background: `linear-gradient(135deg, ${post.category?.color ?? "#0D9488"}33, ${post.category?.color ?? "#0D9488"}77)`,
+                        }}
+                      />
+                    )}
+                  </div>
+
+                  <div className="flex flex-col items-start gap-4 lg:flex-row lg:items-center">
+                    {/* Category Label */}
+                    <div className="w-full shrink-0 lg:w-32">
+                      <span
+                        className="inline-flex text-[11px] font-bold uppercase tracking-[0.2em] transition-colors"
+                        style={{ color: isActive ? post.category?.color || 'var(--color-accent)' : 'var(--color-text-muted)' }}
+                      >
+                        {post.category?.name || "Genel"}
+                      </span>
+                    </div>
+
+                    {/* Title */}
+                    <h3
+                      className={cn(
+                        "font-display flex-1 text-xl font-bold leading-snug tracking-tight transition-all duration-300 md:text-2xl lg:text-3xl",
+                        isActive ? "text-[var(--color-primary)] lg:translate-x-2" : "text-[var(--color-text-muted)] group-hover:text-[var(--color-primary)]"
+                      )}
                     >
-                      {post.category.name}
-                    </span>
-                  )}
-                  <h3 className="font-display mt-4 line-clamp-3 flex-1 text-base font-bold leading-snug tracking-tight text-[var(--color-primary)] transition-colors group-hover:text-[var(--color-accent)] md:text-[1.1rem]">
-                    {post.title}
-                  </h3>
-                  <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-[var(--color-text-muted)]">
-                    {excerpt}
-                  </p>
-                  <div className="mt-5 flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--color-text-muted)] transition-colors group-hover:text-[var(--color-primary)]">
-                      <CalendarDays className="h-3.5 w-3.5" />
-                      {formatDate(post.createdAt)}
-                    </span>
-                    <ArrowRight className="h-4 w-4 text-[var(--color-accent)] opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:opacity-100" />
+                      {post.title}
+                    </h3>
+
+                    {/* Date / Arrow */}
+                    <div className="mt-2 flex w-full items-center justify-between lg:mt-0 lg:w-auto lg:shrink-0 lg:flex-col lg:items-end lg:justify-center">
+                      <span className="text-xs font-semibold text-[var(--color-text-muted)] lg:mb-2">
+                        {formatDate(post.createdAt)}
+                      </span>
+                      <div
+                        className={cn(
+                          "flex h-8 w-8 items-center justify-center rounded-full transition-all duration-300",
+                          isActive
+                            ? "bg-[var(--color-accent)] text-white shadow-md lg:-translate-x-2"
+                            : "bg-transparent text-transparent group-hover:bg-[var(--color-border)] group-hover:text-[var(--color-primary)]"
+                        )}
+                      >
+                        <ArrowRight className={cn("h-4 w-4", isActive && "translate-x-0.5")} />
+                      </div>
+                    </div>
                   </div>
                 </Link>
               </motion.div>
             );
           })}
         </div>
-      )}
+
+      </div>
     </section>
   );
 }
