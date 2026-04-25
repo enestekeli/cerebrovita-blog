@@ -82,8 +82,8 @@ export function EditorialGrid({
           </div>
         </div>
 
-        {/* Right Side: Interactive List with Internal Scroll */}
-        <div className="flex flex-col border-t border-[var(--color-border)] lg:border-t-0 lg:h-[600px] lg:overflow-y-auto lg:pr-4 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-200 hover:[&::-webkit-scrollbar-thumb]:bg-slate-300">
+        {/* Right Side: Interactive List with Internal Scroll (Hidden Scrollbar) */}
+        <div className="flex flex-col border-t border-[var(--color-border)] lg:border-t-0 lg:h-[600px] lg:overflow-y-auto lg:pr-4 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
           {posts.map((post, index) => {
             const isActive = activePostId === post.id;
             const delay = index * 0.1;
