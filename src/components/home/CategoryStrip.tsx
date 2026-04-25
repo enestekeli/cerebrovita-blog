@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
 export function CategoryStrip({
@@ -17,50 +17,61 @@ export function CategoryStrip({
 }) {
   if (categories.length === 0) return null;
 
-  return (
-    <section className="section-spacing py-12 md:py-16">
-      <div className="mb-6 flex items-center justify-between">
-        <h2 className="font-display text-xl font-bold tracking-tight text-slate-900 md:text-2xl">
-          İlginizi Çekebilecek Konular
-        </h2>
-      </div>
-      
-      <div className="flex flex-wrap items-center gap-3 md:gap-4">
-        {categories.map((category, index) => (
-          <motion.div
-            key={category.id}
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, margin: "-20px" }}
-            transition={{ duration: 0.3, delay: index * 0.05 }}
-          >
-            <Link
-              href={`/kategori/${category.slug}`}
-              className="group flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-[15px] font-medium text-slate-600 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 hover:shadow"
-            >
-              <span 
-                className="h-2 w-2 rounded-full" 
-                style={{ backgroundColor: category.color || "var(--color-primary)" }}
-              />
-              {category.name}
-            </Link>
-          </motion.div>
-        ))}
+  const visible = categories.slice(0, 5);
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.3, delay: categories.length * 0.05 }}
-        >
-          <Link
-            href="/blog"
-            className="group flex items-center gap-2 rounded-full border border-transparent bg-slate-100 px-5 py-2.5 text-[15px] font-medium text-slate-700 transition-all duration-300 hover:-translate-y-0.5 hover:bg-slate-200 hover:shadow"
-          >
-            Tümünü Gör
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-          </Link>
-        </motion.div>
+  return (
+    <section className="py-24 bg-white">
+      <div className="section-spacing">
+        {/* Top Header */}
+        <div className="mb-12 flex items-end justify-between border-b border-slate-200 pb-6 md:mb-16">
+          <h2 className="font-display text-sm font-bold tracking-[0.25em] uppercase text-slate-400">
+            İçindekiler / Odak Alanları
+          </h2>
+          {categories.length > 5 && (
+            <Link 
+              href="/blog" 
+              className="text-xs font-bold uppercase tracking-widest text-slate-400 transition-colors hover:text-slate-900"
+            >
+              Tümünü İncele
+            </Link>
+          )}
+        </div>
+
+        {/* Catalog List */}
+        <div className="flex flex-col">
+          {visible.map((category, index) => (
+            <motion.div
+              key={category.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.5, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Link
+                href={`/kategori/${category.slug}`}
+                className="group flex flex-col justify-between border-b border-slate-200 py-10 transition-all duration-500 hover:bg-slate-50/50 md:flex-row md:items-center md:py-12 lg:py-14"
+              >
+                {/* Left Side: Category Title */}
+                <div className="mb-4 w-full shrink-0 pr-8 md:mb-0 md:w-1/3 lg:w-2/5">
+                  <h3 className="font-display text-3xl font-black tracking-tight text-slate-900 transition-colors duration-500 group-hover:text-[var(--color-accent)] md:text-4xl lg:text-5xl">
+                    {category.name}
+                  </h3>
+                </div>
+                
+                {/* Right Side: Description and Icon */}
+                <div className="flex w-full items-center justify-between pr-4 md:w-2/3 lg:w-3/5">
+                  <p className="max-w-xl text-base font-medium leading-relaxed text-slate-500 transition-colors duration-500 group-hover:text-slate-800 md:text-lg">
+                    {category.description || `${category.name} alanındaki en güncel araştırmaları, yenilikçi yaklaşımları ve uzman analizlerini keşfedin.`}
+                  </p>
+                  
+                  <div className="ml-6 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-slate-50 text-slate-300 transition-all duration-500 group-hover:bg-slate-900 group-hover:text-white md:ml-10">
+                    <ArrowUpRight className="h-5 w-5 transition-transform duration-500 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={2} />
+                  </div>
+                </div>
+              </Link>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );

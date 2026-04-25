@@ -37,9 +37,9 @@ export function EditorialGrid({
 
       <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16 xl:grid-cols-[1.2fr_1fr]">
         
-        {/* Left Side: Image Reveal (Hidden on Mobile, Visible on lg) */}
-        <div className="hidden lg:block">
-          <div className="relative h-[600px] w-full overflow-hidden rounded-[2rem] bg-slate-100 shadow-[0_20px_60px_rgba(15,23,42,0.1)]">
+        {/* Left Side: Sticky Image Reveal (Hidden on Mobile, Visible on lg) */}
+        <div className="hidden lg:block lg:sticky lg:top-32 h-[600px]">
+          <div className="relative h-full w-full overflow-hidden rounded-[2rem] bg-slate-100 shadow-[0_20px_60px_rgba(15,23,42,0.1)]">
             <AnimatePresence mode="popLayout">
               <motion.div
                 key={activePost.id}
@@ -82,8 +82,8 @@ export function EditorialGrid({
           </div>
         </div>
 
-        {/* Right Side: Interactive List */}
-        <div className="flex flex-col border-t border-[var(--color-border)] lg:border-t-0">
+        {/* Right Side: Interactive List with Internal Scroll */}
+        <div className="flex flex-col border-t border-[var(--color-border)] lg:border-t-0 lg:h-[600px] lg:overflow-y-auto lg:pr-4 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-200 hover:[&::-webkit-scrollbar-thumb]:bg-slate-300">
           {posts.map((post, index) => {
             const isActive = activePostId === post.id;
             const delay = index * 0.1;
