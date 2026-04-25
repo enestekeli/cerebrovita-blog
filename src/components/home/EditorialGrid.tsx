@@ -37,9 +37,9 @@ export function EditorialGrid({
 
       <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16 xl:grid-cols-[1.2fr_1fr]">
         
-        {/* Left Side: Sticky Image Reveal (Hidden on Mobile, Visible on lg) */}
+        {/* Left Side: Image Reveal (Hidden on Mobile, Visible on lg) */}
         <div className="hidden lg:block">
-          <div className="sticky top-32 h-[600px] w-full overflow-hidden rounded-[2rem] bg-slate-100 shadow-[0_20px_60px_rgba(15,23,42,0.1)]">
+          <div className="relative h-[600px] w-full overflow-hidden rounded-[2rem] bg-slate-100 shadow-[0_20px_60px_rgba(15,23,42,0.1)]">
             <AnimatePresence mode="popLayout">
               <motion.div
                 key={activePost.id}
