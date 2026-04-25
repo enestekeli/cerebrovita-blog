@@ -22,7 +22,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
     if (!emblaApi) return;
     onSelect();
     emblaApi.on("select", onSelect);
-    const timer = window.setInterval(() => emblaApi.scrollNext(), 5000);
+    const timer = window.setInterval(() => emblaApi.scrollNext(), 6000);
     return () => {
       emblaApi.off("select", onSelect);
       window.clearInterval(timer);
@@ -32,15 +32,15 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
   if (slides.length === 0) return null;
 
   return (
-    <section className="section-spacing pt-8">
+    <section className="relative pt-4 pb-12 md:pt-8 md:pb-20">
       <div
-        className="overflow-hidden rounded-[2rem] border border-[var(--color-border)] shadow-[0_24px_80px_rgba(15,23,42,0.18)]"
+        className="overflow-hidden rounded-[2.5rem] bg-[var(--color-primary)] shadow-[0_40px_100px_rgba(15,23,42,0.25)] ring-1 ring-white/10 lg:rounded-[3.5rem]"
         ref={emblaRef}
       >
         <div className="flex">
           {slides.map((slide, slideIndex) => (
             <div key={slide.id} className="relative min-w-0 flex-[0_0_100%]">
-              <div className="relative min-h-[520px] overflow-hidden bg-[var(--color-primary)] lg:min-h-[640px]">
+              <div className="relative min-h-[580px] overflow-hidden lg:min-h-[760px] 2xl:min-h-[820px]">
                 <Image
                   alt={slide.title}
                   className="animate-ken-burns object-cover"
@@ -49,61 +49,65 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                   sizes="100vw"
                   src={slide.image}
                 />
-                <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,10,20,0.93)_0%,rgba(5,10,20,0.72)_40%,rgba(5,10,20,0.15)_100%)]" />
+                {/* Deeper, more refined gradient for text readability */}
+                <div className="absolute inset-0 bg-gradient-to-r from-[rgba(5,10,20,0.95)] via-[rgba(5,10,20,0.6)] to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[rgba(5,10,20,0.8)] via-transparent to-transparent" />
+
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute right-8 top-1/2 -translate-y-1/2 font-display text-[160px] font-black leading-none text-white/[0.05] select-none lg:text-[200px]"
+                  className="pointer-events-none absolute right-8 top-1/2 -translate-y-1/2 font-display text-[180px] font-black leading-none text-white/[0.04] select-none lg:text-[280px]"
                 >
                   {String(slideIndex + 1).padStart(2, "0")}
                 </div>
 
-                {/* Animated text content — re-mounts on each slide change */}
-                <div className="relative z-10 flex min-h-[520px] items-end p-7 text-white md:p-10 lg:min-h-[640px] lg:p-14">
+                {/* Animated text content */}
+                <div className="relative z-10 flex h-full min-h-[580px] flex-col justify-end p-8 text-white md:p-12 lg:min-h-[760px] lg:p-20 2xl:min-h-[820px]">
                   <AnimatePresence mode="wait">
                     {selectedIndex === slideIndex && (
                       <motion.div
                         key={slide.id}
-                        initial={{ opacity: 0, y: 32 }}
+                        initial={{ opacity: 0, y: 40 }}
                         animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -16 }}
-                        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                        className="max-w-3xl space-y-5"
+                        exit={{ opacity: 0, y: -20 }}
+                        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                        className="max-w-4xl space-y-6"
                       >
                         <motion.h1
                           initial={{ opacity: 0, y: 20 }}
                           animate={{ opacity: 1, y: 0 }}
-                          transition={{ duration: 0.5, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-                          className="font-display max-w-2xl text-4xl font-black leading-[1.1] tracking-tight md:text-5xl lg:text-6xl"
+                          transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                          className="font-display text-4xl font-black leading-[1.05] tracking-tight text-white md:text-6xl lg:text-[5.5rem]"
                         >
                           {slide.title}
                         </motion.h1>
 
                         <motion.p
-                          initial={{ opacity: 0, y: 16 }}
+                          initial={{ opacity: 0, y: 20 }}
                           animate={{ opacity: 1, y: 0 }}
-                          transition={{ duration: 0.5, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-                          className="max-w-xl text-base leading-8 text-white/72 md:text-lg"
+                          transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                          className="max-w-2xl text-base leading-relaxed text-white/80 md:text-xl lg:text-2xl"
                         >
                           {slide.description}
                         </motion.p>
 
                         <motion.div
-                          initial={{ opacity: 0, y: 12 }}
+                          initial={{ opacity: 0, y: 20 }}
                           animate={{ opacity: 1, y: 0 }}
-                          transition={{ duration: 0.5, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                          className="flex flex-wrap gap-3 pt-1"
+                          transition={{ duration: 0.7, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                          className="flex flex-wrap items-center gap-4 pt-4"
                         >
                           <Link
-                            className="rounded-full bg-[var(--color-accent)] px-6 py-3 text-sm font-bold text-white shadow-[0_0_24px_rgba(13,148,136,0.4)] transition hover:-translate-y-0.5 hover:bg-[var(--color-accent-dark)] hover:shadow-[0_10px_30px_rgba(13,148,136,0.5)]"
+                            className="group flex items-center justify-center gap-2 rounded-full bg-[var(--color-accent)] px-8 py-4 text-base font-bold text-white shadow-[0_0_40px_rgba(13,148,136,0.4)] transition-all duration-300 hover:-translate-y-1 hover:bg-[var(--color-accent-dark)] hover:shadow-[0_15px_40px_rgba(13,148,136,0.6)]"
                             href={slide.href}
                           >
-                            Yazıyı oku
+                            Hemen Oku
+                            <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
                           </Link>
                           <Link
-                            className="rounded-full border border-white/25 px-6 py-3 text-sm font-medium transition hover:border-white/50 hover:bg-white/10"
+                            className="rounded-full border border-white/20 bg-white/5 px-8 py-4 text-base font-medium backdrop-blur-sm transition-all hover:border-white/40 hover:bg-white/10"
                             href="/blog"
                           >
-                            Tüm yazılar
+                            Tüm İçerikler
                           </Link>
                         </motion.div>
                       </motion.div>
@@ -116,47 +120,45 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
         </div>
       </div>
 
-      {/* Navigation */}
-      <div className="mt-5 flex items-center justify-between px-1">
-        <div className="flex items-center gap-2">
+      {/* Modern Navigation */}
+      <div className="mt-8 flex items-center justify-between px-4 lg:px-8">
+        <div className="flex items-center gap-3">
           {slides.map((slide, index) => (
             <button
               key={slide.id}
               aria-label={`Slide ${index + 1}`}
               className={cn(
-                "h-2 rounded-full transition-all duration-300",
+                "h-1.5 rounded-full transition-all duration-500 ease-out",
                 selectedIndex === index
-                  ? "w-8 bg-[var(--color-accent)]"
-                  : "w-2 bg-[var(--color-border)] hover:bg-[var(--color-text-muted)]",
+                  ? "w-12 bg-[var(--color-accent)] shadow-[0_0_12px_rgba(13,148,136,0.6)]"
+                  : "w-3 bg-[var(--color-border)] hover:bg-[var(--color-text-muted)]",
               )}
               onClick={() => emblaApi?.scrollTo(index)}
               type="button"
             />
           ))}
-          <span className="ml-3 font-display text-xs font-bold tabular-nums text-[var(--color-text-muted)]">
-            {String(selectedIndex + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
-          </span>
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex items-center gap-3">
           <button
             aria-label="Önceki slide"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-border)] bg-white shadow-sm transition hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] hover:shadow-md"
+            className="group inline-flex h-12 w-12 items-center justify-center rounded-full border border-[var(--color-border)] bg-white/50 text-[var(--color-primary)] backdrop-blur-sm transition-all hover:border-[var(--color-accent)] hover:bg-[var(--color-accent)] hover:text-white hover:shadow-[0_8px_20px_rgba(13,148,136,0.3)]"
             onClick={() => emblaApi?.scrollPrev()}
             type="button"
           >
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeft className="h-5 w-5 transition-transform group-hover:-translate-x-0.5" />
           </button>
           <button
             aria-label="Sonraki slide"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--color-accent)] text-white shadow-[0_4px_16px_rgba(13,148,136,0.35)] transition hover:bg-[var(--color-accent-dark)] hover:shadow-[0_6px_20px_rgba(13,148,136,0.5)]"
+            className="group inline-flex h-12 w-12 items-center justify-center rounded-full border border-[var(--color-border)] bg-white/50 text-[var(--color-primary)] backdrop-blur-sm transition-all hover:border-[var(--color-accent)] hover:bg-[var(--color-accent)] hover:text-white hover:shadow-[0_8px_20px_rgba(13,148,136,0.3)]"
             onClick={() => emblaApi?.scrollNext()}
             type="button"
           >
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" />
           </button>
         </div>
       </div>
     </section>
   );
 }
+

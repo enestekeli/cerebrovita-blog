@@ -51,6 +51,7 @@ export async function Header() {
               id: category.id,
               name: category.name,
               slug: category.slug,
+              color: category.color,
             }))}
           />
 
@@ -106,6 +107,7 @@ export async function Header() {
             id: category.id,
             name: category.name,
             slug: category.slug,
+            color: category.color,
           }))}
           sessionUser={sessionUser}
         />

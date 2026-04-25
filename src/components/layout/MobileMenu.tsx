@@ -13,6 +13,7 @@ type MobileMenuProps = {
     id: number;
     name: string;
     slug: string;
+    color: string;
   }[];
   sessionUser: {
     name: string;
@@ -174,10 +175,14 @@ export function MobileMenu({ categories, sessionUser }: MobileMenuProps) {
               categories.map((category) => (
                 <Link
                   key={category.id}
-                  className="rounded-full border border-[var(--color-border)] px-3 py-2 text-xs font-medium transition hover:border-[var(--color-accent)] hover:bg-[var(--color-bg-soft)]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] px-3 py-2 text-xs font-medium transition hover:border-[var(--color-accent)] hover:bg-[var(--color-bg-soft)]"
                   href={`/kategori/${category.slug}`}
                   onClick={() => setOpen(false)}
                 >
+                  <span
+                    className="h-2 w-2 shrink-0 rounded-full"
+                    style={{ backgroundColor: category.color }}
+                  />
                   {category.name}
                 </Link>
               ))
