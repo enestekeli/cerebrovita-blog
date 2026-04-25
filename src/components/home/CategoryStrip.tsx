@@ -1,8 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Box } from "lucide-react";
+import { ArrowRight, BookOpen } from "lucide-react";
 import Link from "next/link";
+import { useState } from "react";
+import { cn } from "@/lib/utils";
 
 export function CategoryStrip({
   categories,
@@ -15,88 +17,135 @@ export function CategoryStrip({
     description?: string | null;
   }[];
 }) {
-  if (categories.length === 0) return null;
+  const visible = categories.slice(0, 5);
+  const [hoveredIndex, setHoveredIndex] = useState<number>(0);
 
-  const visible = categories.slice(0, 6);
+  if (visible.length === 0) return null;
 
   return (
-    <section className="relative left-1/2 right-1/2 w-screen -mx-[50vw] overflow-hidden bg-[#030712] py-20 lg:py-32">
-      {/* Subtle Background Grid Pattern */}
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
+    <section className="py-16 md:py-24 bg-white">
+      <div className="section-spacing mb-8 flex items-end justify-between md:mb-12">
+        <div>
+          <h2 className="font-display text-3xl font-black tracking-tight text-[var(--color-primary)] md:text-4xl">
+            Odak Alanları
+          </h2>
+          <p className="mt-3 text-sm text-[var(--color-text-muted)] md:text-base">
+            İlgilendiğiniz tıbbi disiplini seçerek derinlemesine içerikleri keşfedin.
+          </p>
+        </div>
+        <Link
+          href="/blog"
+          className="group hidden items-center gap-2 rounded-full border border-[var(--color-border)] bg-white px-5 py-2.5 text-sm font-semibold text-[var(--color-primary)] shadow-sm transition-all duration-300 hover:border-slate-400 hover:shadow-md md:inline-flex"
+        >
+          Tüm Kategoriler
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+        </Link>
+      </div>
 
-      {/* Floating Ambient Lights */}
-      <div className="pointer-events-none absolute -left-40 top-0 h-96 w-96 rounded-full bg-teal-500/10 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-purple-500/10 blur-[120px]" />
+      <div className="section-spacing">
+        {/* Accordion Container */}
+        <div className="flex h-[600px] w-full flex-col gap-3 lg:h-[480px] lg:flex-row lg:gap-4">
+          {visible.map((category, index) => {
+            const isActive = hoveredIndex === index;
 
-      <div className="mx-auto w-full max-w-6xl px-4 md:px-8">
-        <div className="mb-12 flex flex-col items-start justify-between gap-6 md:mb-20 md:flex-row md:items-end">
-          <div className="relative z-10">
-            <h2 className="font-display text-3xl font-black tracking-tight text-white md:text-5xl">
-              Odak Alanları
-            </h2>
-            <p className="mt-4 max-w-xl text-base text-white/60">
-              Platformumuzda öne çıkan ana tıp disiplinleri. İlgilendiğiniz alanı seçerek en güncel içeriklere anında ulaşın.
-            </p>
-          </div>
-          <Link
-            href="/blog"
-            className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-white/5 px-6 py-3 text-sm font-semibold text-white shadow-sm ring-1 ring-white/10 transition-all duration-300 hover:bg-white/10 hover:ring-white/30"
-          >
-            Tümünü Gör
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </Link>
+            return (
+              <motion.div
+                key={category.id}
+                onMouseEnter={() => setHoveredIndex(index)}
+                onClick={() => setHoveredIndex(index)}
+                animate={{
+                  flex: isActive ? 4 : 1,
+                }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                className={cn(
+                  "group relative flex cursor-pointer overflow-hidden rounded-[2rem] border transition-colors duration-500",
+                  isActive 
+                    ? "border-slate-800 bg-slate-900 shadow-xl" 
+                    : "border-slate-200 bg-slate-50 hover:bg-slate-100"
+                )}
+              >
+                {/* Background Pattern for Active State */}
+                {isActive && (
+                  <div className="pointer-events-none absolute inset-0 opacity-10 mix-blend-overlay">
+                    <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-[size:2rem_2rem]" />
+                  </div>
+                )}
+
+                <Link 
+                  href={`/kategori/${category.slug}`} 
+                  className="relative z-10 flex h-full w-full flex-col justify-between p-6 md:p-8"
+                >
+                  {/* Top Icon */}
+                  <div className="flex items-center justify-between">
+                    <div
+                      className={cn(
+                        "flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition-colors duration-500",
+                        isActive ? "bg-white/10 text-white" : "bg-white text-slate-400 shadow-sm"
+                      )}
+                    >
+                      <BookOpen className="h-5 w-5" />
+                    </div>
+
+                    {isActive && (
+                      <motion.div
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: 0.2 }}
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-slate-900 shadow-lg transition-transform duration-300 hover:scale-110"
+                      >
+                        <ArrowRight className="h-4 w-4 -rotate-45" />
+                      </motion.div>
+                    )}
+                  </div>
+
+                  {/* Bottom Text Content */}
+                  <div className="mt-auto flex flex-col justify-end">
+                    {/* Collapsed State Text (Vertical on LG) */}
+                    <div
+                      className={cn(
+                        "absolute bottom-8 left-8 origin-bottom-left whitespace-nowrap transition-all duration-500",
+                        isActive ? "pointer-events-none opacity-0" : "opacity-100 lg:-rotate-90 lg:translate-y-8 lg:translate-x-4"
+                      )}
+                    >
+                      <span className="font-display text-xl font-bold tracking-tight text-slate-600 lg:text-2xl">
+                        {category.name}
+                      </span>
+                    </div>
+
+                    {/* Expanded State Text */}
+                    <div
+                      className={cn(
+                        "flex w-[200px] flex-col transition-all duration-500 md:w-[300px] lg:w-[400px]",
+                        isActive ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-8 opacity-0"
+                      )}
+                    >
+                      <span className="text-xs font-bold uppercase tracking-[0.2em] text-slate-400 mb-2">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="font-display text-3xl font-black tracking-tight text-white md:text-4xl lg:text-5xl">
+                        {category.name}
+                      </h3>
+                      {category.description && (
+                        <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-slate-300 md:text-base">
+                          {category.description}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                </Link>
+              </motion.div>
+            );
+          })}
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          {visible.map((category, index) => (
-            <motion.div
-              key={category.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.5, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <Link
-                href={`/kategori/${category.slug}`}
-                className="group relative flex h-[220px] flex-col justify-between overflow-hidden rounded-3xl bg-white/[0.02] p-8 ring-1 ring-white/10 transition-all duration-500 hover:-translate-y-2 hover:bg-white/[0.04] hover:ring-white/20 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)]"
-              >
-                {/* Neon Glow Background */}
-                <div
-                  className="absolute -right-20 -top-20 h-48 w-48 rounded-full opacity-0 mix-blend-screen blur-[50px] transition-all duration-700 ease-out group-hover:scale-150 group-hover:opacity-40"
-                  style={{ backgroundColor: category.color }}
-                />
-                
-                {/* Bottom Line Accent */}
-                <div 
-                  className="absolute bottom-0 left-0 h-1 w-0 transition-all duration-500 group-hover:w-full"
-                  style={{ backgroundColor: category.color }}
-                />
-
-                <div className="relative z-10 flex items-start justify-between">
-                  <div
-                    className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/5 ring-1 ring-white/10 transition-transform duration-500 group-hover:scale-110 group-hover:bg-white/10"
-                    style={{ color: category.color }}
-                  >
-                    <Box className="h-5 w-5" />
-                  </div>
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-white/40 ring-1 ring-white/10 transition-all duration-300 group-hover:bg-white group-hover:text-black group-hover:ring-white">
-                    <ArrowRight className="h-4 w-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0" />
-                  </div>
-                </div>
-
-                <div className="relative z-10 mt-auto">
-                  <h3 className="font-display text-2xl font-black tracking-tight text-white transition-colors duration-300">
-                    {category.name}
-                  </h3>
-                  {category.description && (
-                    <p className="mt-2 line-clamp-1 text-sm font-medium text-white/50 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                      {category.description}
-                    </p>
-                  )}
-                </div>
-              </Link>
-            </motion.div>
-          ))}
+        <div className="mt-8 text-center md:hidden">
+          <Link
+            href="/blog"
+            className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-800 shadow-sm transition-all hover:bg-slate-50"
+          >
+            Tüm Kategorileri Gör
+            <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </div>
     </section>
