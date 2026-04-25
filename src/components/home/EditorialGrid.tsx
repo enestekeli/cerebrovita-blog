@@ -27,19 +27,19 @@ export function EditorialGrid({
   const shouldBypassHero = isInternalImageProxy(hero.featuredImage);
 
   return (
-    <section className="relative py-12 md:py-24">
+    <section className="section-spacing">
       {/* ── Image layer ─────────────────────────────────────────── */}
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.65fr)_minmax(280px,0.35fr)]">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(260px,0.5fr)]">
 
         {/* Hero */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
+          initial={{ opacity: 0, scale: 0.97 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.8, ease }}
+          transition={{ duration: 0.6, ease }}
         >
           <Link
-            className="group relative flex min-h-[500px] overflow-hidden rounded-[2.5rem] shadow-[0_30px_80px_rgba(15,23,42,0.15)] transition-all duration-700 hover:shadow-[0_40px_100px_rgba(15,23,42,0.2)] lg:min-h-[640px]"
+            className="group relative flex min-h-[440px] overflow-hidden rounded-2xl shadow-[0_8px_30px_rgba(15,23,42,0.12)] transition-all duration-500 hover:shadow-[0_16px_40px_rgba(15,23,42,0.18)] lg:min-h-[500px]"
             href={`/blog/${hero.slug}`}
           >
             <div
@@ -49,7 +49,7 @@ export function EditorialGrid({
               {hero.featuredImage ? (
                 <Image
                   alt={hero.title}
-                  className="object-cover transition-transform duration-[1.5s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                  className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 65vw"
@@ -58,41 +58,41 @@ export function EditorialGrid({
                 />
               ) : (
                 <div
-                  className="absolute inset-0 transition-transform duration-[1.5s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                  className="absolute inset-0 transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                   style={{
                     background: `linear-gradient(135deg, ${hero.category?.color ?? "#0D9488"}33, ${hero.category?.color ?? "#0D9488"}77)`,
                   }}
                 />
               )}
             </div>
-            {/* Softer, more blended gradient */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[rgba(5,10,20,0.9)] via-[rgba(5,10,20,0.4)] to-transparent" />
             
-            <div className="relative z-10 mt-auto flex w-full flex-col justify-end p-8 md:p-12 lg:p-16">
+            <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(5,10,20,0.95)_0%,rgba(5,10,20,0.35)_50%,transparent_100%)]" />
+            
+            <div className="relative z-10 mt-auto flex w-full flex-col justify-end p-8 md:p-10">
               {hero.category && (
                 <span
-                  className="mb-6 inline-flex w-fit rounded-full px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-white backdrop-blur-md"
-                  style={{ backgroundColor: `${hero.category.color}99` }}
+                  className="mb-4 inline-flex w-fit rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.15em] text-white backdrop-blur-sm"
+                  style={{ backgroundColor: `${hero.category.color}D9` }}
                 >
                   {hero.category.name}
                 </span>
               )}
               <h2
-                className="font-display mb-4 max-w-3xl text-3xl font-black leading-tight tracking-tight text-white md:text-4xl lg:text-[2.75rem]"
+                className="font-display mb-3 max-w-3xl text-2xl font-black leading-tight tracking-tight text-white md:text-3xl lg:text-4xl"
                 style={{ viewTransitionName: `post-title-${hero.id}` } as React.CSSProperties}
               >
                 {hero.title}
               </h2>
-              <p className="mb-8 max-w-2xl line-clamp-2 text-base leading-relaxed text-white/75 md:text-lg">
+              <p className="mb-6 max-w-2xl line-clamp-2 text-sm leading-relaxed text-white/80 md:text-base">
                 {heroExcerpt}
               </p>
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <span className="inline-flex items-center gap-2 text-sm font-medium text-white/60">
+                <span className="inline-flex items-center gap-2 text-xs font-medium text-white/70">
                   <CalendarDays className="h-4 w-4" />
                   {formatDate(hero.createdAt)}
                 </span>
-                <span className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-[var(--color-primary)] transition-all duration-300 group-hover:bg-[var(--color-accent)] group-hover:text-white group-hover:shadow-[0_8px_20px_rgba(13,148,136,0.4)]">
-                  Yazıyı oku
+                <span className="inline-flex items-center gap-2 rounded-full bg-white/20 px-5 py-2.5 text-xs font-semibold text-white backdrop-blur-md transition-all duration-300 group-hover:bg-[var(--color-accent)] group-hover:shadow-[0_4px_16px_rgba(13,148,136,0.3)]">
+                  Yazıyı Oku
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </span>
               </div>
@@ -100,22 +100,22 @@ export function EditorialGrid({
           </Link>
         </motion.div>
 
-        {/* Secondary image cards — stagger from right */}
+        {/* Secondary image cards */}
         {secondary.length > 0 && (
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-4">
             {secondary.map((post, i) => {
               const shouldBypass = isInternalImageProxy(post.featuredImage);
               return (
                 <motion.div
                   key={post.id}
                   className="flex flex-1"
-                  initial={{ opacity: 0, x: 40 }}
+                  initial={{ opacity: 0, x: 20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, margin: "-60px" }}
-                  transition={{ duration: 0.7, delay: 0.15 + i * 0.15, ease }}
+                  transition={{ duration: 0.5, delay: 0.1 + i * 0.1, ease }}
                 >
                   <Link
-                    className="group relative flex flex-1 overflow-hidden rounded-[2rem] shadow-[0_12px_40px_rgba(15,23,42,0.08)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(15,23,42,0.15)]"
+                    className="group relative flex flex-1 overflow-hidden rounded-2xl shadow-[0_4px_20px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(15,23,42,0.12)]"
                     href={`/blog/${post.slug}`}
                   >
                     <div
@@ -125,7 +125,7 @@ export function EditorialGrid({
                       {post.featuredImage ? (
                         <Image
                           alt={post.title}
-                          className="object-cover opacity-90 transition-transform duration-[1s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 group-hover:opacity-100"
+                          className="object-cover opacity-90 transition-transform duration-700 ease-out group-hover:scale-105 group-hover:opacity-100"
                           fill
                           sizes="(max-width: 1024px) 50vw, 25vw"
                           src={post.featuredImage}
@@ -133,28 +133,28 @@ export function EditorialGrid({
                         />
                       ) : (
                         <div
-                          className="absolute inset-0 transition-transform duration-[1s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                          className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-105"
                           style={{
                             background: `linear-gradient(135deg, ${post.category?.color ?? "#0D9488"}55, ${post.category?.color ?? "#0D9488"}99)`,
                           }}
                         />
                       )}
                     </div>
-                    <div className="absolute inset-0 bg-gradient-to-t from-[rgba(5,10,20,0.95)] via-[rgba(5,10,20,0.3)] to-transparent" />
+                    <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(5,10,20,0.95)_0%,rgba(5,10,20,0.3)_60%,transparent_100%)]" />
                     
-                    <div className="relative z-10 mt-auto flex w-full flex-col p-6 md:p-8">
+                    <div className="relative z-10 mt-auto flex w-full flex-col p-6">
                       {post.category && (
                         <span
-                          className="mb-3 inline-block text-[11px] font-bold uppercase tracking-[0.18em]"
+                          className="mb-2 inline-block text-[10px] font-bold uppercase tracking-[0.15em]"
                           style={{ color: post.category.color }}
                         >
                           {post.category.name}
                         </span>
                       )}
-                      <h3 className="font-display line-clamp-2 text-lg font-black leading-snug tracking-tight text-white md:text-xl">
+                      <h3 className="font-display line-clamp-2 text-base font-bold leading-snug tracking-tight text-white md:text-lg">
                         {post.title}
                       </h3>
-                      <span className="mt-4 flex items-center gap-2 text-xs font-medium text-white/50">
+                      <span className="mt-3 flex items-center gap-1.5 text-xs font-medium text-white/60">
                         <CalendarDays className="h-3.5 w-3.5" />
                         {formatDate(post.createdAt)}
                       </span>
@@ -167,10 +167,10 @@ export function EditorialGrid({
         )}
       </div>
 
-      {/* ── Newspaper text layer — borderless, organic ───────────────────── */}
+      {/* ── Newspaper text layer — sleek editorial cards ───────────────────── */}
       {columns.length > 0 && (
         <div
-          className={`mt-16 grid gap-8 ${
+          className={`mt-6 grid gap-6 ${
             columns.length >= 4
               ? "sm:grid-cols-2 lg:grid-cols-4"
               : columns.length === 3
@@ -183,21 +183,18 @@ export function EditorialGrid({
             return (
               <motion.div
                 key={post.id}
-                initial={{ opacity: 0, y: 40 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.6, delay: i * 0.1, ease }}
+                transition={{ duration: 0.5, delay: i * 0.1, ease }}
               >
                 <Link
-                  className="group relative flex h-full flex-col rounded-[2rem] p-6 transition-all duration-500 hover:-translate-y-2 hover:bg-white/50 hover:shadow-[0_20px_60px_rgba(15,23,42,0.06)]"
+                  className="group flex h-full flex-col rounded-2xl border border-[var(--color-border)] bg-white p-6 shadow-[0_2px_12px_rgba(15,23,42,0.03)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-[0_12px_32px_rgba(15,23,42,0.08)]"
                   href={`/blog/${post.slug}`}
                 >
-                  {/* Subtle hover background effect instead of hard borders */}
-                  <div className="absolute inset-0 -z-10 rounded-[2rem] bg-gradient-to-b from-white/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                  
                   {post.category && (
                     <span
-                      className="inline-flex w-fit rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em]"
+                      className="inline-flex w-fit rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.15em]"
                       style={{
                         color: post.category.color,
                         backgroundColor: `${post.category.color}15`,
@@ -206,20 +203,18 @@ export function EditorialGrid({
                       {post.category.name}
                     </span>
                   )}
-                  <h3 className="font-display mt-5 line-clamp-3 flex-1 text-lg font-black leading-snug tracking-tight text-[var(--color-primary)] transition-colors group-hover:text-[var(--color-accent)] md:text-xl">
+                  <h3 className="font-display mt-4 line-clamp-3 flex-1 text-base font-bold leading-snug tracking-tight text-[var(--color-primary)] transition-colors group-hover:text-[var(--color-accent)] md:text-[1.1rem]">
                     {post.title}
                   </h3>
-                  <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                  <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-[var(--color-text-muted)]">
                     {excerpt}
                   </p>
-                  <div className="mt-6 flex items-center justify-between">
-                    <span className="inline-flex items-center gap-2 text-xs font-medium text-[var(--color-text-muted)] transition-colors group-hover:text-[var(--color-primary)]">
+                  <div className="mt-5 flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--color-text-muted)] transition-colors group-hover:text-[var(--color-primary)]">
                       <CalendarDays className="h-3.5 w-3.5" />
                       {formatDate(post.createdAt)}
                     </span>
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-accent)]/10 text-[var(--color-accent)] opacity-0 transition-all duration-300 group-hover:opacity-100">
-                      <ArrowRight className="h-4 w-4" />
-                    </div>
+                    <ArrowRight className="h-4 w-4 text-[var(--color-accent)] opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:opacity-100" />
                   </div>
                 </Link>
               </motion.div>
