@@ -1,9 +1,8 @@
 "use client";
 
-import useEmblaCarousel from "embla-carousel-react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { useCallback } from "react";
 
 export function CategoryStrip({
   categories,
@@ -16,95 +15,66 @@ export function CategoryStrip({
     description?: string | null;
   }[];
 }) {
-  const [emblaRef, emblaApi] = useEmblaCarousel({
-    align: "start",
-    dragFree: true,
-    containScroll: "trimSnaps",
-  });
-
-  const scrollPrev = useCallback(() => emblaApi && emblaApi.scrollPrev(), [emblaApi]);
-  const scrollNext = useCallback(() => emblaApi && emblaApi.scrollNext(), [emblaApi]);
-
   if (categories.length === 0) return null;
 
+  const visible = categories.slice(0, 5);
+
   return (
-    <section className="py-16 md:py-24">
-      <div className="section-spacing mb-10 flex items-end justify-between md:mb-16">
+    <section className="py-16 md:py-32">
+      <div className="section-spacing mb-8 flex items-end justify-between md:mb-16">
         <div>
-          <h2 className="font-display text-3xl font-black tracking-tight text-[var(--color-primary)] md:text-5xl">
+          <h2 className="font-display text-xl font-bold uppercase tracking-[0.2em] text-[var(--color-text-muted)] md:text-2xl">
             Odak Alanları
           </h2>
-          <p className="mt-4 text-sm text-[var(--color-text-muted)] md:text-base">
-            Tıbbın farklı disiplinlerindeki en güncel içerikleri keşfedin.
-          </p>
-        </div>
-        
-        {/* Navigation Buttons for Carousel */}
-        <div className="hidden items-center gap-3 md:flex">
-          <button
-            onClick={scrollPrev}
-            className="group flex h-12 w-12 items-center justify-center rounded-full border border-[var(--color-border)] bg-white text-[var(--color-primary)] shadow-sm transition-all hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] hover:shadow-md"
-            aria-label="Önceki Kategoriler"
-          >
-            <ArrowLeft className="h-5 w-5 transition-transform group-hover:-translate-x-0.5" />
-          </button>
-          <button
-            onClick={scrollNext}
-            className="group flex h-12 w-12 items-center justify-center rounded-full border border-[var(--color-border)] bg-white text-[var(--color-primary)] shadow-sm transition-all hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] hover:shadow-md"
-            aria-label="Sonraki Kategoriler"
-          >
-            <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" />
-          </button>
         </div>
       </div>
 
-      <div className="pl-4 md:pl-8 lg:pl-[max(2rem,calc((100vw-72rem)/2))]">
-        <div className="overflow-hidden" ref={emblaRef}>
-          <div className="flex touch-pan-y pr-4 md:pr-8">
-            {categories.map((category) => (
-              <div key={category.id} className="min-w-0 shrink-0 grow-0 basis-[85%] pl-4 sm:basis-[45%] md:basis-[40%] lg:basis-[30%]">
-                <Link
-                  href={`/kategori/${category.slug}`}
-                  className="group relative flex h-[280px] w-full flex-col justify-end overflow-hidden rounded-[2rem] p-8 transition-all duration-500 hover:-translate-y-2 md:h-[360px]"
-                >
-                  {/* Base Glass Background */}
-                  <div className="absolute inset-0 border border-slate-200/50 bg-slate-50/80 backdrop-blur-3xl transition-colors duration-500 group-hover:bg-white" />
+      <div className="section-spacing">
+        <div className="flex flex-col border-t border-[var(--color-border)]">
+          {visible.map((category, index) => (
+            <motion.div
+              key={category.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-20px" }}
+              transition={{ duration: 0.5, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Link
+                href={`/kategori/${category.slug}`}
+                className="group flex w-full items-center justify-between border-b border-[var(--color-border)] py-8 transition-colors duration-500 hover:bg-slate-50/50 md:py-12 lg:py-16"
+              >
+                <div className="flex items-center gap-6 md:gap-16">
+                  {/* Serial Number */}
+                  <span className="hidden font-mono text-sm font-medium tabular-nums text-[var(--color-text-muted)] transition-colors duration-300 group-hover:text-[var(--color-primary)] md:block md:text-lg">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
                   
-                  {/* Dynamic Color Blur */}
-                  <div
-                    className="absolute -right-20 -top-20 h-64 w-64 rounded-full opacity-40 mix-blend-multiply blur-[60px] transition-all duration-700 ease-out group-hover:scale-150 group-hover:opacity-60"
-                    style={{ backgroundColor: category.color }}
-                  />
-                  
-                  <div
-                    className="absolute -bottom-20 -left-20 h-48 w-48 rounded-full opacity-30 mix-blend-multiply blur-[50px] transition-all duration-700 ease-out group-hover:scale-125 group-hover:opacity-50"
-                    style={{ backgroundColor: category.color }}
-                  />
+                  {/* Category Name */}
+                  <h3 className="font-display text-4xl font-black uppercase tracking-tight text-[var(--color-primary)] transition-colors duration-500 group-hover:text-[var(--color-accent)] md:text-6xl lg:text-7xl xl:text-[5.5rem]">
+                    {category.name}
+                  </h3>
+                </div>
 
-                  {/* Content */}
-                  <div className="relative z-10 flex h-full flex-col justify-between">
-                    <div className="flex justify-end">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white/50 text-[var(--color-primary)] shadow-sm backdrop-blur-sm transition-transform duration-500 group-hover:-rotate-45 group-hover:scale-110 group-hover:bg-white group-hover:shadow-md group-hover:text-[var(--color-accent)]">
-                        <ArrowRight className="h-5 w-5" />
-                      </div>
-                    </div>
-
-                    <div>
-                      <h3 className="font-display text-3xl font-black leading-none tracking-tight text-[var(--color-primary)] transition-colors duration-300 group-hover:text-[var(--color-accent)] md:text-4xl">
-                        {category.name}
-                      </h3>
-                      {category.description && (
-                        <p className="mt-4 line-clamp-2 text-sm font-medium leading-relaxed text-[var(--color-text-muted)] opacity-80 transition-opacity duration-300 group-hover:opacity-100">
-                          {category.description}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                </Link>
-              </div>
-            ))}
-          </div>
+                {/* Arrow Icon */}
+                <div className="flex items-center justify-center text-[var(--color-text-muted)] transition-colors duration-300 group-hover:text-[var(--color-accent)]">
+                  <ArrowUpRight className="h-10 w-10 transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:translate-x-2 md:h-16 md:w-16 lg:h-20 lg:w-20" strokeWidth={1.5} />
+                </div>
+              </Link>
+            </motion.div>
+          ))}
         </div>
+
+        {categories.length > 5 && (
+          <div className="mt-12 text-center md:mt-20">
+            <Link
+              href="/blog"
+              className="group inline-flex items-center gap-3 text-sm font-bold uppercase tracking-[0.2em] text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-primary)] md:text-base"
+            >
+              Tüm Alanları Keşfet
+              <ArrowUpRight className="h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={2} />
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );
