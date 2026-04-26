@@ -9,16 +9,17 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        white: "#FDFCFA",
         brand: {
           black: "#0F172A",
           teal: "#0D9488",
           "teal-dark": "#0F766E",
           "teal-darker": "#115E59",
-          "teal-soft": "#CCFBF1",
+          "teal-soft": "#E8F5F0",
         },
         surface: {
-          DEFAULT: "#F8FAFC",
-          soft: "#F1F5F9",
+          DEFAULT: "#F4F1EC",
+          soft: "#EDEAE4",
         },
       },
       fontFamily: {
