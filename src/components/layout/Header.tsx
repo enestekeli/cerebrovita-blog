@@ -130,9 +130,10 @@ export async function Header() {
       </Container>
       
       {sessionUser && !sessionUser.isApproved && (
-        <div className="bg-amber-50 border-t border-amber-100 py-2">
+        <div className="border-t border-black/5 bg-white/50 py-2.5 backdrop-blur-md">
           <Container>
-            <p className="text-center text-[11px] font-semibold uppercase tracking-[0.1em] text-amber-800">
+            <p className="text-center text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--color-text-muted)]">
+              <span className="mr-2 inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--color-accent)]" />
               Hesabınız onay bekliyor. Onaylandıktan sonra tüm içeriklere erişebilirsiniz.
             </p>
           </Container>
