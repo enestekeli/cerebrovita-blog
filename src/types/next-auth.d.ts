@@ -9,16 +9,19 @@ declare module "next-auth" {
       name?: string | null;
       email?: string | null;
       role: Role;
+      isApproved: boolean;
     };
   }
 
   interface User {
     role: Role;
+    isApproved: boolean;
   }
 }
 
 declare module "next-auth/jwt" {
   interface JWT {
     role?: Role;
+    isApproved?: boolean;
   }
 }

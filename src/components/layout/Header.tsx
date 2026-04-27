@@ -26,6 +26,7 @@ export async function Header() {
     ? {
         name: session.user.name ?? "Kullanıcı",
         role: session.user.role,
+        isApproved: session.user.isApproved,
       }
     : null;
 
@@ -94,7 +95,7 @@ export async function Header() {
         <div className="hidden items-center gap-3 md:flex">
           {sessionUser ? (
             <>
-              {latestBulletin && (
+              {latestBulletin && sessionUser.isApproved && (
                 <HeaderBulletinTrigger bulletin={latestBulletin} />
               )}
               <UserMenu name={sessionUser.name} role={sessionUser.role} />

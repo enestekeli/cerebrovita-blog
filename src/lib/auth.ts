@@ -49,7 +49,7 @@ export const authOptions: NextAuthOptions = {
           where: { email },
         });
 
-        if (!user || !user.isApproved || !user.emailVerifiedAt) {
+        if (!user || !user.emailVerifiedAt) {
           return null;
         }
 
@@ -64,6 +64,7 @@ export const authOptions: NextAuthOptions = {
           name: user.name,
           email: user.email,
           role: user.role,
+          isApproved: user.isApproved,
         };
       },
     }),
@@ -72,6 +73,7 @@ export const authOptions: NextAuthOptions = {
     async jwt({ token, user }) {
       if (user) {
         token.role = user.role;
+        token.isApproved = user.isApproved;
       }
       return token;
     },
@@ -79,6 +81,7 @@ export const authOptions: NextAuthOptions = {
       if (session.user) {
         session.user.id = token.sub ?? "";
         session.user.role = token.role as import("@prisma/client").Role;
+        session.user.isApproved = token.isApproved as boolean;
       }
       return session;
     },
