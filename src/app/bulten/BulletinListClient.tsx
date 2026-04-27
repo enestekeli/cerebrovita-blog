@@ -37,7 +37,7 @@ export function BulletinListClient({ bulletins }: { bulletins: Bulletin[] }) {
               className="mt-auto flex items-center justify-center gap-2 rounded-xl bg-[var(--color-bg-soft)] py-2.5 text-sm font-semibold text-[var(--color-primary)] transition-colors group-hover:bg-[var(--color-accent)] group-hover:text-white"
             >
               <Eye className="h-4 w-4" />
-              PDF'i Görüntüle
+              PDF&apos;i Görüntüle
             </button>
           </div>
         ))}
