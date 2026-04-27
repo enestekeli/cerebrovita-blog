@@ -39,7 +39,7 @@ export function EditorialGrid({
         
         {/* Left Side: Sticky Image Reveal (Hidden on Mobile, Visible on lg) */}
         <div className="hidden lg:block lg:sticky lg:top-32 h-[600px]">
-          <div className="relative h-full w-full overflow-hidden rounded-[2rem] bg-slate-100 shadow-[0_20px_60px_rgba(15,23,42,0.1)]">
+          <div className="relative h-full w-full overflow-hidden rounded-[2rem] bg-[var(--color-bg-soft)] shadow-[0_20px_60px_rgba(15,23,42,0.1)]">
             <AnimatePresence mode="popLayout">
               <motion.div
                 key={activePost.id}
@@ -101,7 +101,7 @@ export function EditorialGrid({
                 <Link href={`/blog/${post.slug}`} className="block py-6 lg:py-8">
                   
                   {/* Mobile Image (Hidden on Desktop) */}
-                  <div className="mb-6 block h-[240px] w-full overflow-hidden rounded-2xl bg-slate-100 lg:hidden">
+                  <div className="mb-6 block h-[240px] w-full overflow-hidden rounded-2xl bg-[var(--color-bg-soft)] lg:hidden">
                     {post.featuredImage ? (
                       <Image
                         alt={post.title}

@@ -23,7 +23,7 @@ export function CategoryStrip({
     <section className="py-24 bg-[var(--color-bg-soft)]">
       <div className="section-spacing">
         {/* Top Header */}
-        <div className="mb-12 flex items-end justify-between border-b border-slate-200 pb-6 md:mb-16">
+        <div className="mb-12 flex items-end justify-between border-b border-[var(--color-border)] pb-6 md:mb-16">
           <h2 className="font-display text-sm font-bold tracking-[0.25em] uppercase text-slate-400">
             İçindekiler / Odak Alanları
           </h2>
@@ -49,7 +49,7 @@ export function CategoryStrip({
             >
               <Link
                 href={`/kategori/${category.slug}`}
-                className="group flex flex-col justify-between border-b border-slate-200 py-10 transition-all duration-500 hover:bg-slate-50/50 md:flex-row md:items-center md:py-12 lg:py-14"
+                className="group flex flex-col justify-between border-b border-[var(--color-border)] py-10 transition-all duration-500 hover:bg-[var(--color-bg)]/30 md:flex-row md:items-center md:py-12 lg:py-14"
               >
                 {/* Left Side: Category Title */}
                 <div className="mb-4 w-full shrink-0 pr-8 md:mb-0 md:w-1/3 lg:w-2/5">
@@ -64,7 +64,7 @@ export function CategoryStrip({
                     {category.description || `${category.name} alanındaki en güncel araştırmaları, yenilikçi yaklaşımları ve uzman analizlerini keşfedin.`}
                   </p>
                   
-                  <div className="ml-6 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-slate-50 text-slate-300 transition-all duration-500 group-hover:bg-slate-900 group-hover:text-white md:ml-10">
+                  <div className="ml-6 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--color-bg)] text-slate-400 transition-all duration-500 group-hover:bg-slate-900 group-hover:text-white md:ml-10">
                     <ArrowUpRight className="h-5 w-5 transition-transform duration-500 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={2} />
                   </div>
                 </div>
