@@ -30,8 +30,9 @@ export async function POST(request: Request) {
   const filename = `bulletins/${Date.now()}-${Math.random().toString(36).slice(2)}.pdf`;
 
   try {
-    const blob = await put(filename, file, { access: "public" });
-    return NextResponse.json({ url: blob.url });
+    const blob = await put(filename, file, { access: "private" });
+    const proxyUrl = `/api/pdf?url=${encodeURIComponent(blob.url)}`;
+    return NextResponse.json({ url: proxyUrl });
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     return NextResponse.json({ error: `Blob hatası: ${message}` }, { status: 500 });
