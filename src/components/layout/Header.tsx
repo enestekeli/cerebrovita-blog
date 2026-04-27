@@ -128,6 +128,16 @@ export async function Header() {
           sessionUser={sessionUser}
         />
       </Container>
+      
+      {sessionUser && !sessionUser.isApproved && (
+        <div className="bg-amber-50 border-t border-amber-100 py-2">
+          <Container>
+            <p className="text-center text-[11px] font-semibold uppercase tracking-[0.1em] text-amber-800">
+              Hesabınız onay bekliyor. Onaylandıktan sonra tüm içeriklere erişebilirsiniz.
+            </p>
+          </Container>
+        </div>
+      )}
     </header>
   );
 }

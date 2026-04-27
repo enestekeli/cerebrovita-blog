@@ -12,7 +12,7 @@ export function SignInForm() {
   const searchParams = useSearchParams();
   // Open redirect koruması: yalnızca aynı origin'e ait (/ ile başlayan) URL'lere izin ver
   const rawCallback = searchParams.get("callbackUrl") ?? "";
-  const callbackUrl = rawCallback.startsWith("/") && !rawCallback.startsWith("//") ? rawCallback : "/profil";
+  const callbackUrl = rawCallback.startsWith("/") && !rawCallback.startsWith("//") ? rawCallback : "/";
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
 

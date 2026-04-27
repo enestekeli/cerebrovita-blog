@@ -18,6 +18,7 @@ type MobileMenuProps = {
   sessionUser: {
     name: string;
     role: Role;
+    isApproved: boolean;
   } | null;
 };
 
