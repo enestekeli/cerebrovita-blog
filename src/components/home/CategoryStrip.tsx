@@ -20,7 +20,7 @@ export function CategoryStrip({
   const visible = categories.slice(0, 5);
 
   return (
-    <section className="py-24 bg-[var(--color-bg-soft)]">
+    <section className="py-24 bg-[var(--color-bg)]">
       <div className="section-spacing">
         {/* Top Header */}
         <div className="mb-12 flex items-end justify-between border-b border-[var(--color-border)] pb-6 md:mb-16">
