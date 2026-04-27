@@ -37,7 +37,7 @@ export function BulletinModal({ pdfUrl, title, onClose }: BulletinModalProps) {
         </div>
         <div className="flex-1 bg-gray-100">
           <iframe
-            src={`${pdfUrl}#toolbar=0&navpanes=0`}
+            src={`${pdfUrl.startsWith("http") ? `/api/pdf?url=${encodeURIComponent(pdfUrl)}` : pdfUrl}#toolbar=0&navpanes=0`}
             className="h-full w-full border-none"
             title={title}
           />
