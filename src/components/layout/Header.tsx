@@ -67,10 +67,13 @@ export async function Header() {
           />
 
           <Link
-            className="group relative inline-flex items-center gap-1.5 leading-none text-xs font-medium uppercase tracking-[0.16em] text-[var(--color-text-muted)] transition hover:text-[var(--color-primary)]"
+            className="group relative inline-flex items-center gap-2 leading-none text-[13px] font-bold uppercase tracking-[0.12em] text-[var(--color-text-muted)] transition hover:text-[var(--color-primary)]"
             href="/videolar"
           >
-            <PlayCircle className="h-3.5 w-3.5" />
+            <div className="relative flex h-4 w-4 items-center justify-center">
+              <PlayCircle className="relative z-10 h-4 w-4 transition-transform group-hover:scale-110" />
+              <span className="absolute h-full w-full animate-ping rounded-full bg-[var(--color-accent)] opacity-20" />
+            </div>
             Canlı Yayınlar
             <span className="absolute -bottom-2.5 left-1/2 h-[2px] w-0 -translate-x-1/2 rounded-full bg-[var(--color-accent)] transition-all duration-300 group-hover:w-full" />
           </Link>
@@ -130,7 +133,7 @@ export async function Header() {
       </Container>
       
       {sessionUser && !sessionUser.isApproved && (
-        <div className="border-t border-black/5 bg-white/50 py-2.5 backdrop-blur-md">
+        <div className="border-t border-black/5 bg-transparent py-2.5">
           <Container>
             <p className="text-center text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--color-text-muted)]">
               <span className="mr-2 inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--color-accent)]" />
