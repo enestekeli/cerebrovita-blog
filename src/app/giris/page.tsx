@@ -20,7 +20,7 @@ export default async function SignInPage() {
 
   return (
     <Container className="section-spacing">
-      <div className="mx-auto grid max-w-5xl gap-8 rounded-[32px] border border-[var(--color-border)] bg-white p-8 shadow-[0_24px_80px_rgba(15,23,42,0.08)] md:grid-cols-[1.1fr_0.9fr] md:p-10">
+      <div className="mx-auto grid max-w-5xl gap-8 rounded-[32px] border border-[var(--color-border)] bg-[var(--color-bg-soft)] p-8 shadow-[0_24px_80px_rgba(15,23,42,0.08)] md:grid-cols-[1.1fr_0.9fr] md:p-10">
         <div className="space-y-5">
           <p className="eyebrow">Giriş</p>
           <h1 className="section-title max-w-xl">Hesabınıza giriş yapın ve profil alanınıza geçin.</h1>

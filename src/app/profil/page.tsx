@@ -44,7 +44,7 @@ export default async function ProfilePage() {
           <p className="eyebrow">Hesap Merkezi</p>
           <h1 className="section-title max-w-xl">Profil, güvenlik ve üyelik durumunuz tek yerde.</h1>
         </div>
-        <div className="grid gap-3 rounded-[28px] border border-[var(--color-border)] bg-white p-5 text-sm">
+        <div className="grid gap-3 rounded-[28px] border border-[var(--color-border)] bg-[var(--color-bg-soft)] p-5 text-sm">
           <div className="flex items-center justify-between rounded-2xl bg-[var(--color-bg-soft)] px-4 py-3">
             <span className="text-[var(--color-text-muted)]">Rol</span>
             <strong className="text-[var(--color-primary)]">{user.role}</strong>

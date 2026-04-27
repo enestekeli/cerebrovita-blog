@@ -104,7 +104,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                           </Link>
                           <Link
-                            className="rounded-full border border-white/20 bg-white/5 px-6 py-2.5 text-sm font-medium transition-all hover:border-white/40 hover:bg-white/10"
+                            className="rounded-full border border-white/20 bg-[var(--color-bg-soft)]/5 px-6 py-2.5 text-sm font-medium transition-all hover:border-white/40 hover:bg-[var(--color-bg-soft)]/10"
                             href="/blog"
                           >
                             Tüm Yazılar
@@ -145,7 +145,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
         <div className="flex items-center gap-2">
           <button
             aria-label="Önceki slide"
-            className="group inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--color-border)] bg-white text-[var(--color-primary)] shadow-sm transition-all hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] hover:shadow"
+            className="group inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-bg-soft)] text-[var(--color-primary)] shadow-sm transition-all hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] hover:shadow"
             onClick={() => emblaApi?.scrollPrev()}
             type="button"
           >
@@ -153,7 +153,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
           </button>
           <button
             aria-label="Sonraki slide"
-            className="group inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--color-border)] bg-white text-[var(--color-primary)] shadow-sm transition-all hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] hover:shadow"
+            className="group inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-bg-soft)] text-[var(--color-primary)] shadow-sm transition-all hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] hover:shadow"
             onClick={() => emblaApi?.scrollNext()}
             type="button"
           >

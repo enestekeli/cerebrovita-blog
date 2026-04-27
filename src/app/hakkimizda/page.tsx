@@ -70,7 +70,7 @@ export default function AboutPage() {
         {stats.map(({ icon: Icon, value, label }) => (
           <div
             key={label}
-            className="flex flex-col items-center gap-3 rounded-2xl border border-[var(--color-border)] bg-white py-8 px-6 text-center shadow-[0_2px_12px_rgba(15,23,42,0.05)]"
+            className="flex flex-col items-center gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-soft)] py-8 px-6 text-center shadow-[0_2px_12px_rgba(15,23,42,0.05)]"
           >
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-accent)]/10">
               <Icon className="h-5 w-5 text-[var(--color-accent)]" />

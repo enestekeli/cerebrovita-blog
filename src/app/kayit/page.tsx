@@ -20,7 +20,7 @@ export default async function RegisterPage() {
 
   return (
     <Container className="section-spacing">
-      <div className="mx-auto grid max-w-6xl gap-8 rounded-[32px] border border-[var(--color-border)] bg-white p-8 shadow-[0_24px_80px_rgba(15,23,42,0.08)] md:grid-cols-[0.95fr_1.05fr] md:p-10">
+      <div className="mx-auto grid max-w-6xl gap-8 rounded-[32px] border border-[var(--color-border)] bg-[var(--color-bg-soft)] p-8 shadow-[0_24px_80px_rgba(15,23,42,0.08)] md:grid-cols-[0.95fr_1.05fr] md:p-10">
         <div className="space-y-5">
           <p className="eyebrow">Üyelik</p>
           <h1 className="section-title max-w-xl">Cerebrovita topluluğuna katılın.</h1>

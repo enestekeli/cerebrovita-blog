@@ -74,7 +74,7 @@ export default async function BlogPage({
           {categories.map((cat) => (
             <Link
               key={cat.id}
-              className="group inline-flex items-center rounded-full border border-black/5 bg-white px-5 py-2 text-xs font-semibold shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
+              className="group inline-flex items-center rounded-full border border-black/5 bg-[var(--color-bg-soft)] px-5 py-2 text-xs font-semibold shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
               href={`/kategori/${cat.slug}`}
               style={{
                 color: cat.color,

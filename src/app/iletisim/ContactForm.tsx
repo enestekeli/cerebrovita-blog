@@ -25,7 +25,7 @@ export function ContactForm() {
 
   if (state.success) {
     return (
-      <div className="flex min-h-[400px] flex-col items-center justify-center gap-6 rounded-2xl border border-[var(--color-border)] bg-white p-10 shadow-[0_4px_24px_rgba(15,23,42,0.06)] text-center">
+      <div className="flex min-h-[400px] flex-col items-center justify-center gap-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-soft)] p-10 shadow-[0_4px_24px_rgba(15,23,42,0.06)] text-center">
         <CheckCircle2 className="h-14 w-14 text-[var(--color-accent-dark)]" />
         <div className="space-y-2">
           <h2 className="font-display text-2xl font-bold">Mesajınız iletildi</h2>
@@ -44,7 +44,7 @@ export function ContactForm() {
   return (
     <form
       action={action}
-      className="space-y-5 rounded-2xl border border-[var(--color-border)] bg-white p-6 shadow-[0_4px_24px_rgba(15,23,42,0.06)] md:p-8"
+      className="space-y-5 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-soft)] p-6 shadow-[0_4px_24px_rgba(15,23,42,0.06)] md:p-8"
     >
       <div className="grid gap-5 md:grid-cols-2">
         <label className="space-y-2">
