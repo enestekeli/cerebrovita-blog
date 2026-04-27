@@ -1,16 +1,26 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getServerSession } from "next-auth";
-import { PlayCircle, BookOpen } from "lucide-react";
+import { PlayCircle } from "lucide-react";
 import { UserMenu } from "@/components/auth/UserMenu";
 import { Container } from "@/components/layout/Container";
 import { CategoriesDropdown } from "@/components/layout/CategoriesDropdown";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { authOptions } from "@/lib/auth";
 import { getCategories } from "@/lib/content";
+import { prismaAdmin } from "@/lib/prisma";
+import { HeaderBulletinTrigger } from "./HeaderBulletinTrigger";
 
 export async function Header() {
-  const [categories, session] = await Promise.all([getCategories(), getServerSession(authOptions)]);
+  const [categories, session, latestBulletin] = await Promise.all([
+    getCategories(),
+    getServerSession(authOptions),
+    prismaAdmin.monthlyBulletin.findFirst({
+      where: { isActive: true },
+      orderBy: [{ year: "desc" }, { month: "desc" }],
+      select: { title: true, pdfUrl: true },
+    })
+  ]);
 
   const sessionUser = session?.user
     ? {
@@ -84,13 +94,9 @@ export async function Header() {
         <div className="hidden items-center gap-3 md:flex">
           {sessionUser ? (
             <>
-              <Link
-                className="group relative inline-flex items-center gap-1.5 rounded-full border border-[var(--color-accent)]/30 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-accent-dark)] transition hover:border-[var(--color-accent)] hover:bg-[var(--color-accent)]/5"
-                href="/bulten"
-              >
-                <BookOpen className="h-3.5 w-3.5" />
-                Aylık Bülten
-              </Link>
+              {latestBulletin && (
+                <HeaderBulletinTrigger bulletin={latestBulletin} />
+              )}
               <UserMenu name={sessionUser.name} role={sessionUser.role} />
             </>
           ) : (
