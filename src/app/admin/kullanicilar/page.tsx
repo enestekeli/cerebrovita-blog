@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { prismaAdmin } from "@/lib/prisma";
 import { Container } from "@/components/layout/Container";
 import { UserList } from "./UserList";

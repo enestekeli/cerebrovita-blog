@@ -5,12 +5,10 @@ import { Role, VerificationTokenType } from "@prisma/client";
 import { getServerSession } from "next-auth";
 import { headers } from "next/headers";
 import { authOptions } from "@/lib/auth";
-import { env } from "@/lib/env";
 import {
   buildResetPasswordUrl,
   buildVerificationUrl,
   generatePlainToken,
-  hashDoctorAccessCode,
   hashToken,
 } from "@/lib/auth-tokens";
 import { sendPasswordResetEmail, sendVerificationEmail } from "@/lib/email";

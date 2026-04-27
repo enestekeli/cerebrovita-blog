@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
 import { createBulletinAction, deleteBulletinAction } from "@/lib/bulletin-actions";
 
 type Bulletin = {
