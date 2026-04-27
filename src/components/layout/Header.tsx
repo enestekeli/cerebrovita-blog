@@ -31,7 +31,7 @@ export async function Header() {
     : null;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-black/5 bg-white/80 backdrop-blur-lg">
+    <header className="sticky top-0 z-40 border-b border-black/5 bg-[var(--color-bg)]/80 backdrop-blur-lg">
       <Container className="flex h-16 items-center justify-between gap-6">
         <Link
           aria-label="Cerebrovita ana sayfa"

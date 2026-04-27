@@ -25,7 +25,7 @@ export function BulletinModal({ pdfUrl, title, onClose }: BulletinModalProps) {
 
   return createPortal(
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative flex h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl animate-in zoom-in-95 duration-200">
+      <div className="relative flex h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-[var(--color-bg)] shadow-2xl animate-in zoom-in-95 duration-200">
         <div className="flex items-center justify-between border-b border-[var(--color-border)] bg-[var(--color-bg-soft)] px-6 py-4">
           <h2 className="font-semibold text-[var(--color-primary)]">{title}</h2>
           <button

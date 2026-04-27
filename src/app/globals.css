@@ -26,7 +26,7 @@
   --color-accent: #0D9488;
   --color-accent-dark: #0F766E;
   --color-accent-darker: #115E59;
-  --color-bg: #FFFFFF;
+  --color-bg: #F1F5F9;
   --color-bg-soft: #F8FAFC;
   --color-text: #0F172A;
   --color-text-muted: #64748B;
@@ -42,7 +42,7 @@ html {
 body {
   min-height: 100%;
   overflow-x: clip;
-  background: #ffffff;
+  background: var(--color-bg);
   color: var(--color-text);
   font-feature-settings: "liga" 1;
   -webkit-font-smoothing: antialiased;
@@ -71,7 +71,7 @@ a {
   }
 
   .editorial-panel {
-    @apply rounded-[2rem] border border-[var(--color-border)] bg-white/80 shadow-[0_18px_54px_rgba(15,23,42,0.06)] backdrop-blur-sm;
+    @apply rounded-[2rem] border border-[var(--color-border)] bg-[var(--color-bg)]/80 shadow-[0_18px_54px_rgba(15,23,42,0.06)] backdrop-blur-sm;
   }
 
   .eyebrow {
