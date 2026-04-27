@@ -111,9 +111,16 @@ function ApproveToggle({ user }: { user: User }) {
 }
 
 export function UserList({ users }: { users: User[] }) {
+  // Onay bekleyenleri (emailVerifiedAt var ama isApproved false) en üste al
+  const sortedUsers = [...users].sort((a, b) => {
+    const aPending = !a.isApproved && a.emailVerifiedAt ? 1 : 0;
+    const bPending = !b.isApproved && b.emailVerifiedAt ? 1 : 0;
+    return bPending - aPending;
+  });
+
   return (
     <div className="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white">
-      {users.length === 0 ? (
+      {sortedUsers.length === 0 ? (
         <p className="px-6 py-8 text-sm text-[var(--color-text-muted)]">Henüz kullanıcı yok.</p>
       ) : (
         <div className="overflow-x-auto">
@@ -130,7 +137,7 @@ export function UserList({ users }: { users: User[] }) {
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--color-border)]">
-              {users.map((user) => (
+              {sortedUsers.map((user) => (
                 <tr key={user.id} className="transition-colors hover:bg-[var(--color-bg-soft)]">
                   <td className="px-6 py-4 font-medium text-[var(--color-primary)]">{user.name}</td>
                   <td className="px-6 py-4 text-[var(--color-text-muted)]">{user.email}</td>

@@ -35,10 +35,6 @@ export const registerSchema = z.object({
   email: z.string().email("Geçerli bir e-posta girin."),
   password: passwordSchema,
   specialty: z.string().trim().max(100).optional().or(z.literal("")),
-  doctorAccessCode: z
-    .string()
-    .trim()
-    .regex(/^\d{7}$/, "Erişim kodu 7 haneli rakamdan oluşmalıdır."),
 });
 
 export const forgotPasswordSchema = z.object({

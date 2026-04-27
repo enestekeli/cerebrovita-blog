@@ -25,9 +25,8 @@ export default async function RegisterPage() {
           <p className="eyebrow">Üyelik</p>
           <h1 className="section-title max-w-xl">Cerebrovita topluluğuna katılın.</h1>
           <div className="grid gap-3 rounded-[28px] bg-[var(--color-bg-soft)] p-5 text-sm leading-7 text-[var(--color-text-muted)]">
-            <p>Erişim kodu olmadan kayıt yapılamaz.</p>
-            <p>Kayıt sonrası otomatik giriş yapılmaz.</p>
-            <p>E-posta doğrulaması tamamlanmadan giriş yapılamaz.</p>
+            <p>Kayıt sonrası hesabınızın onaylanması gerekmektedir.</p>
+            <p>E-posta doğrulaması ve admin onayı tamamlanmadan giriş yapılamaz.</p>
             <p>
               Hesabınız varsa{" "}
               <Link className="font-medium text-[var(--color-primary)] hover:underline" href="/giris">

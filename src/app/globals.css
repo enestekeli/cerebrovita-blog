@@ -5,7 +5,7 @@
 /* Thin scrollbar for dropdowns */
 .scrollbar-thin {
   scrollbar-width: thin;
-  scrollbar-color: rgba(15, 23, 42, 0.10) transparent;
+  scrollbar-color: rgba(15, 23, 42, 0.12) transparent;
 }
 .scrollbar-thin::-webkit-scrollbar {
   width: 4px;
@@ -26,11 +26,11 @@
   --color-accent: #0D9488;
   --color-accent-dark: #0F766E;
   --color-accent-darker: #115E59;
-  --color-bg: #FAF9F6;
-  --color-bg-soft: #F4F1EC;
-  --color-text: #1A1A1A;
-  --color-text-muted: #6B6560;
-  --color-border: #E2DED6;
+  --color-bg: #FFFFFF;
+  --color-bg-soft: #F8FAFC;
+  --color-text: #0F172A;
+  --color-text-muted: #64748B;
+  --color-border: #E2E8F0;
 }
 
 html {
@@ -42,7 +42,7 @@ html {
 body {
   min-height: 100%;
   overflow-x: clip;
-  background: var(--color-bg);
+  background: #ffffff;
   color: var(--color-text);
   font-feature-settings: "liga" 1;
   -webkit-font-smoothing: antialiased;

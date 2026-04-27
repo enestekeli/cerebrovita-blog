@@ -6,7 +6,7 @@ import { FileText, Video, Tag, Users, KeyRound, LayoutDashboard, ShieldCheck, Ho
 
 const links = [
   { href: "/admin/anasayfa", label: "Anasayfa", icon: Home },
-  { href: "/admin/kullanicilar/erisim-kodlari", label: "Erişim Kodları", icon: KeyRound },
+  { href: "/admin/bultenler", label: "Bültenler", icon: FileText },
   { href: "/admin/yazilar", label: "Yazılar", icon: FileText },
   { href: "/admin/videolar", label: "Videolar", icon: Video },
   { href: "/admin/kategoriler", label: "Kategoriler", icon: Tag },

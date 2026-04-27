@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getServerSession } from "next-auth";
-import { PlayCircle } from "lucide-react";
+import { PlayCircle, BookOpen } from "lucide-react";
 import { UserMenu } from "@/components/auth/UserMenu";
 import { Container } from "@/components/layout/Container";
 import { CategoriesDropdown } from "@/components/layout/CategoriesDropdown";
@@ -39,7 +39,7 @@ export async function Header() {
 
         <nav className="hidden items-center gap-6 md:flex">
           <Link
-            className="group relative inline-flex items-center leading-none text-xs font-medium uppercase tracking-[0.16em] text-[var(--color-text-muted)] transition hover:text-[var(--color-primary)]"
+            className="group relative inline-flex items-center gap-1.5 leading-none text-xs font-medium uppercase tracking-[0.16em] text-[var(--color-text-muted)] transition hover:text-[var(--color-primary)]"
             href="/blog"
           >
             Blog
@@ -83,7 +83,16 @@ export async function Header() {
 
         <div className="hidden items-center gap-3 md:flex">
           {sessionUser ? (
-            <UserMenu name={sessionUser.name} role={sessionUser.role} />
+            <>
+              <Link
+                className="group relative inline-flex items-center gap-1.5 rounded-full border border-[var(--color-accent)]/30 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-accent-dark)] transition hover:border-[var(--color-accent)] hover:bg-[var(--color-accent)]/5"
+                href="/bulten"
+              >
+                <BookOpen className="h-3.5 w-3.5" />
+                Aylık Bülten
+              </Link>
+              <UserMenu name={sessionUser.name} role={sessionUser.role} />
+            </>
           ) : (
             <>
               <Link

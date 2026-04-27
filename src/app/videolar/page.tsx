@@ -30,7 +30,29 @@ export default async function VideosPage({
   const session = await getServerSession(authOptions);
   const user = session?.user;
 
-  const hasAccess = user && (user.role === "DOCTOR" || user.role === "ADMIN");
+  // Videolara erişim için hem giriş yapmış hem de admin onayı (isApproved) alınmış olmalı
+  // Not: next-auth session'da isApproved yoksa DB'den kontrol etmek daha güvenli olabilir
+  // ama isApproved auth.ts'de girişi engellediği için (return null) 
+  // user objesi varsa zaten isApproved'dır.
+  // Yine de emin olmak için db'den çekelim çünkü rolü var ama onaylanmamış olabilir (örneğin session süresi).
+  
+  let isApprovedUser = false;
+  let hasAccessRole = false;
+
+  if (user) {
+    hasAccessRole = user.role === "DOCTOR" || user.role === "ADMIN";
+    
+    // Check DB for approval status directly to be safe
+    const dbUser = await import("@/lib/prisma").then(m => 
+      m.prismaAdmin.user.findUnique({
+        where: { id: Number(user.id) },
+        select: { isApproved: true }
+      })
+    );
+    isApprovedUser = !!dbUser?.isApproved;
+  }
+
+  const hasAccess = user && hasAccessRole && isApprovedUser;
 
   if (!hasAccess) {
     return (
@@ -39,11 +61,11 @@ export default async function VideosPage({
           <div className="mx-auto mb-8 flex h-20 w-20 items-center justify-center rounded-full bg-[var(--color-accent-soft)] text-[var(--color-accent-dark)]">
           </div>
           <p className="eyebrow">Doktorlara Özel</p>
-          <h1 className="section-title">Canlı yayın arşivi yalnızca üye hekimlere açıktır.</h1>
+          <h1 className="section-title">Canlı yayın arşivi yalnızca onaylı hekimlere açıktır.</h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-[var(--color-text-muted)]">
             {!user
               ? "Canlı yayın geçmişine erişmek için hekim hesabınızla giriş yapın."
-              : "Bu içeriğe erişim için hekim üyeliği gerekmektedir. Hesabınızla ilgili destek almak için bizimle iletişime geçin."}
+              : "Hesabınız şu anda onay beklemektedir. Admin onayı tamamlandıktan sonra arşiv içeriğine erişebileceksiniz."}
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             {!user ? (

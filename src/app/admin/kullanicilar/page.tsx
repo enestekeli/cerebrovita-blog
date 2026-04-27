@@ -25,6 +25,7 @@ export default async function AdminKullanicilarPage() {
     total: users.length,
     admin: users.filter((user) => user.role === "ADMIN").length,
     doctor: users.filter((user) => user.role === "DOCTOR").length,
+    pending: users.filter((user) => !user.isApproved && user.emailVerifiedAt).length,
   };
 
   return (
@@ -35,8 +36,14 @@ export default async function AdminKullanicilarPage() {
           <h1 className="text-2xl font-bold text-[var(--color-primary)]">Kullanıcılar</h1>
           <p className="mt-1 text-sm text-[var(--color-text-muted)]">
             {counts.total} kullanıcı · {counts.admin} admin · {counts.doctor} doktor
+            {counts.pending > 0 && (
+              <span className="ml-2 font-semibold text-amber-600">
+                · {counts.pending} onay bekliyor
+              </span>
+            )}
           </p>
         </div>
+        {/* Erişim kodları menüsü şimdilik gizlendi
         <div className="flex justify-end">
           <Link
             href="/admin/kullanicilar/erisim-kodlari"
@@ -45,6 +52,7 @@ export default async function AdminKullanicilarPage() {
             Doktor erişim kodlarını yönet
           </Link>
         </div>
+        */}
         <UserList users={users} />
       </div>
     </Container>

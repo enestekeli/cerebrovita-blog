@@ -103,7 +103,6 @@ export async function registerUser(formData: FormData) {
     email: formData.get("email"),
     password: formData.get("password"),
     specialty: formData.get("specialty"),
-    doctorAccessCode: formData.get("doctorAccessCode"),
   });
 
   if (!parsed.success) {
@@ -116,7 +115,6 @@ export async function registerUser(formData: FormData) {
 
   const ip = await getRequestIp();
   const email = parsed.data.email.trim().toLowerCase();
-  const accessCode = parsed.data.doctorAccessCode.trim();
 
   const registerLimit = await enforceRateLimit({
     key: `register:${ip}`,
@@ -128,20 +126,6 @@ export async function registerUser(formData: FormData) {
     return {
       ok: false as const,
       message: "Çok fazla kayıt denemesi yaptınız. Lütfen daha sonra tekrar deneyin.",
-    };
-  }
-
-  // Erişim kodu deneme limiti — admin kodu için de uygulanır
-  const codeLimit = await enforceRateLimit({
-    key: `access-code:${ip}:${email}`,
-    limit: 5,
-    windowSeconds: 15 * 60,
-  });
-
-  if (!codeLimit.success) {
-    return {
-      ok: false as const,
-      message: "Erişim kodu deneme limiti aşıldı. Lütfen daha sonra tekrar deneyin.",
     };
   }
 
@@ -168,73 +152,17 @@ export async function registerUser(formData: FormData) {
       }
     | undefined;
 
-  // Admin kodu kontrolü — veritabanı sorgusu gerekmez
-  const isAdminCode = accessCode === env.adminAccessCode;
-
-  try {
-    createdUser = await prismaAdmin.$transaction(async (tx) => {
-      if (isAdminCode) {
-        return tx.user.create({
-          data: {
-            name: parsed.data.name.trim(),
-            email,
-            passwordHash,
-            specialty: parsed.data.specialty?.trim() || null,
-            role: Role.ADMIN,
-            emailVerifiedAt: null,
-          },
-          select: { id: true, name: true, email: true },
-        });
-      }
-
-      // Doktor kodu — veritabanında arama yap
-      const code = await tx.doctorAccessCode.findUnique({
-        where: { codeHash: hashDoctorAccessCode(accessCode) },
-      });
-
-      const isCodeValid =
-        code &&
-        code.isActive &&
-        !code.usedAt &&
-        (!code.expiresAt || code.expiresAt > new Date());
-
-      if (!isCodeValid) {
-        throw new Error("INVALID_CODE");
-      }
-
-      const user = await tx.user.create({
-        data: {
-          name: parsed.data.name.trim(),
-          email,
-          passwordHash,
-          specialty: parsed.data.specialty?.trim() || null,
-          role: Role.DOCTOR,
-          emailVerifiedAt: null,
-        },
-        select: { id: true, name: true, email: true },
-      });
-
-      await tx.doctorAccessCode.update({
-        where: { id: code.id },
-        data: {
-          isActive: false,
-          usedAt: new Date(),
-          usedById: user.id,
-        },
-      });
-
-      return user;
-    });
-  } catch (error) {
-    if (error instanceof Error && error.message === "INVALID_CODE") {
-      return {
-        ok: false as const,
-        message: "Erişim kodu geçersiz, süresi dolmuş veya daha önce kullanılmış.",
-      };
-    }
-
-    throw error;
-  }
+  createdUser = await prismaAdmin.user.create({
+    data: {
+      name: parsed.data.name.trim(),
+      email,
+      passwordHash,
+      specialty: parsed.data.specialty?.trim() || null,
+      role: Role.DOCTOR,
+      emailVerifiedAt: null,
+    },
+    select: { id: true, name: true, email: true },
+  });
 
   await issueVerificationToken({
     userId: createdUser.id,
@@ -245,7 +173,7 @@ export async function registerUser(formData: FormData) {
 
   return {
     ok: true as const,
-    message: "Hesabınız oluşturuldu. Devam etmek için e-posta doğrulama bağlantısını kontrol edin.",
+    message: "Hesabınız oluşturuldu. E-postanızı doğruladıktan sonra admin onayı beklemeniz gerekmektedir.",
   };
 }
 
