@@ -43,7 +43,7 @@ export function UserMenu({ name, role }: UserMenuProps) {
       </button>
 
       {open ? (
-        <div className="absolute right-0 top-full z-50 mt-2 min-w-[220px] rounded-2xl border border-[var(--color-border)] bg-white p-2 shadow-[0_20px_80px_rgba(15,23,42,0.12)]">
+        <div className="absolute right-0 top-full z-50 mt-2 min-w-[220px] rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-soft)] p-2 shadow-[0_20px_80px_rgba(15,23,42,0.12)]">
           <div className="border-b border-[var(--color-border)] px-3 py-2">
             <p className="text-sm font-semibold text-[var(--color-primary)]">{name}</p>
             <p className="text-xs uppercase tracking-[0.14em] text-[var(--color-text-muted)]">{role}</p>

@@ -74,7 +74,7 @@ export function MobileMenu({ categories, sessionUser }: MobileMenuProps) {
         <aside
           aria-hidden={!open}
           className={cn(
-            "absolute right-0 top-0 h-full w-full max-w-sm translate-x-full overflow-y-auto bg-white px-6 py-6 shadow-2xl transition-[transform,visibility] duration-300 invisible",
+            "absolute right-0 top-0 h-full w-full max-w-sm translate-x-full overflow-y-auto bg-[var(--color-bg)] px-6 py-6 shadow-2xl transition-[transform,visibility] duration-300 invisible",
             open && "translate-x-0 visible",
           )}
         >
@@ -111,7 +111,7 @@ export function MobileMenu({ categories, sessionUser }: MobileMenuProps) {
             </p>
             <div className="mt-4 grid gap-2">
               <Link
-                className="rounded-2xl border border-[var(--color-border)] bg-white px-4 py-3 text-sm font-medium transition hover:border-[var(--color-accent)]"
+                className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-3 text-sm font-medium transition hover:border-[var(--color-accent)]"
                 href="/profil"
                 onClick={() => setOpen(false)}
               >
@@ -119,7 +119,7 @@ export function MobileMenu({ categories, sessionUser }: MobileMenuProps) {
               </Link>
               {sessionUser.role === "ADMIN" ? (
                 <Link
-                  className="rounded-2xl border border-[var(--color-border)] bg-white px-4 py-3 text-sm font-medium transition hover:border-[var(--color-accent)]"
+                  className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-3 text-sm font-medium transition hover:border-[var(--color-accent)]"
                   href="/admin"
                   onClick={() => setOpen(false)}
                 >
@@ -127,7 +127,7 @@ export function MobileMenu({ categories, sessionUser }: MobileMenuProps) {
                 </Link>
               ) : null}
               <button
-                className="rounded-2xl border border-[var(--color-border)] bg-white px-4 py-3 text-left text-sm font-medium transition hover:border-[var(--color-accent)]"
+                className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-3 text-left text-sm font-medium transition hover:border-[var(--color-accent)]"
                 onClick={() => signOut({ callbackUrl: "/" })}
                 type="button"
               >

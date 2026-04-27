@@ -24,7 +24,7 @@ export function AuthField({
       <span className="font-medium">{label}</span>
       <input
         autoComplete={autoComplete}
-        className="rounded-2xl border border-[var(--color-border)] bg-white px-4 py-3 outline-none transition placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-accent)]"
+        className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-soft)] px-4 py-3 outline-none transition placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-accent)]"
         defaultValue={defaultValue}
         name={name}
         placeholder={placeholder}

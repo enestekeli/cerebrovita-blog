@@ -42,7 +42,7 @@ export function CategoriesDropdown({ categories }: { categories: Category[] }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.97 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute left-0 top-full z-50 mt-3 w-64 rounded-2xl border border-[var(--color-border)] bg-white shadow-[0_12px_40px_rgba(15,23,42,0.13)] overflow-hidden"
+            className="absolute left-0 top-full z-50 mt-3 w-64 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-soft)] shadow-[0_12px_40px_rgba(15,23,42,0.13)] overflow-hidden"
           >
             {/* Header */}
             <div className="flex items-center gap-2 border-b border-[var(--color-border)] px-4 py-3">

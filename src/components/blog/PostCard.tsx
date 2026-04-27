@@ -90,7 +90,7 @@ export function PostCard({
 
   return (
     <Link
-      className="group block overflow-hidden rounded-[1.5rem] border border-[var(--color-border)] bg-white shadow-[0_2px_16px_rgba(15,23,42,0.06)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_8px_32px_rgba(15,23,42,0.11)]"
+      className="group block overflow-hidden rounded-[1.5rem] border border-[var(--color-border)] bg-[var(--color-bg-soft)] shadow-[0_2px_16px_rgba(15,23,42,0.06)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_8px_32px_rgba(15,23,42,0.11)]"
       href={`/blog/${post.slug}`}
     >
       <div className="relative aspect-[16/10] overflow-hidden bg-[var(--color-bg-soft)]">
