@@ -17,61 +17,64 @@ export function VideoCard({ video, onClick, userRole }: VideoCardProps) {
 
   return (
     <div
-      className="group cursor-pointer overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)] transition-all hover:-translate-y-1 hover:shadow-lg"
+      className="group cursor-pointer overflow-hidden rounded-[24px] border border-[var(--color-border)] bg-[var(--color-bg)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_20px_50px_rgba(0,0,0,0.3)]"
       onClick={() => onClick(video)}
     >
-      <div className="relative aspect-video w-full overflow-hidden">
+      {/* Thumbnail Section */}
+      <div className="relative aspect-[16/10] w-full overflow-hidden">
         <Image
           alt={video.title}
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          className="object-cover transition-transform duration-700 group-hover:scale-110"
           fill
           src={thumbnailUrl}
         />
-        <div className="absolute inset-0 bg-black/20 transition-colors group-hover:bg-black/40" />
-        <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 text-[var(--color-accent-dark)] shadow-xl backdrop-blur-sm">
-            <Play className="ml-1 h-6 w-6 fill-current" />
+        
+        {/* Gradient Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-80" />
+        
+        {/* Play Button Overlay */}
+        <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-all duration-500 scale-75 group-hover:opacity-100 group-hover:scale-100">
+          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[var(--color-accent)] text-black shadow-2xl backdrop-blur-sm">
+            <Play className="ml-1 h-7 w-7 fill-current" />
           </div>
         </div>
 
+        {/* Badges */}
         <div className="absolute left-4 top-4 flex flex-col gap-2">
           {video.category ? (
-            <span className="w-fit rounded-full bg-black/60 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-md">
+            <span className="w-fit rounded-full bg-white/20 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white backdrop-blur-md border border-white/10">
               {video.category}
             </span>
           ) : null}
           {isAdmin ? (
-            <span className="w-fit rounded-full border border-white/20 bg-[var(--color-accent)] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-black">
-              {video.views || 0} izlenme
+            <span className="w-fit rounded-full border border-black/5 bg-[var(--color-accent)] px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-black shadow-lg">
+              {video.views || 0} İzlenme
             </span>
           ) : null}
         </div>
       </div>
 
-      <div className="p-5">
-        <h3 className="font-display line-clamp-2 text-lg font-semibold leading-tight text-[var(--color-text)] transition-colors group-hover:text-[var(--color-accent-dark)]">
+      {/* Content Section */}
+      <div className="p-6">
+        <div className="mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-[var(--color-accent-dark)]">
+          <span>{video.speaker || "Uzman Konuşmacı"}</span>
+          <span className="h-1 w-1 rounded-full bg-[var(--color-border)]" />
+          <span className="text-[var(--color-text-muted)] font-medium">
+            {video.broadcastDate
+              ? format(new Date(video.broadcastDate), "d MMM yyyy", { locale: tr })
+              : "Yeni"}
+          </span>
+        </div>
+
+        <h3 className="font-display line-clamp-2 text-xl font-bold leading-snug text-[var(--color-text)] transition-colors group-hover:text-[var(--color-accent-dark)]">
           {video.title}
         </h3>
 
-        <div className="mt-4 flex flex-col gap-2 text-sm text-[var(--color-text-muted)]">
-          <div className="flex items-center gap-2">
-            <span className="font-medium text-[var(--color-accent-dark)]">
-              {video.speaker || "Uzman konuşmacı"}
-            </span>
-          </div>
-          <div className="mt-1 flex items-center justify-between">
-            <div className="flex items-center gap-1.5 opacity-80">
-              <span>
-                {video.broadcastDate
-                  ? format(new Date(video.broadcastDate), "d MMMM yyyy", { locale: tr })
-                  : "Tarih belirtilmedi"}
-              </span>
-            </div>
-            <div className="flex items-center gap-1 font-semibold text-[var(--color-accent-dark)] transition-transform group-hover:translate-x-1">
-              <span>İzle</span>
-              <Play className="h-3 w-3 fill-current" />
-            </div>
-          </div>
+        <div className="mt-6 flex items-center justify-between border-t border-[var(--color-border)] pt-4 opacity-0 transition-all duration-500 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0">
+           <span className="text-xs font-bold uppercase tracking-tighter text-[var(--color-text-muted)]">Hemen İzle</span>
+           <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-bg-soft)] text-[var(--color-accent-dark)] transition-colors group-hover:bg-[var(--color-accent)] group-hover:text-black">
+             <Play className="h-3 w-3 fill-current ml-0.5" />
+           </div>
         </div>
       </div>
     </div>
