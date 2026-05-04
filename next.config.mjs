@@ -14,11 +14,12 @@ const nextConfig = {
       "object-src 'self'",
       "frame-ancestors 'self'",
       "form-action 'self'",
-      "img-src 'self' data: blob: https://img.youtube.com https://images.unsplash.com https://res.cloudinary.com https://cdn.myikas.com https://lh3.googleusercontent.com https://*.blob.vercel-storage.com",
+      "frame-src https://www.youtube-nocookie.com https://www.youtube.com",
+      "img-src 'self' data: blob: https://img.youtube.com https://i.ytimg.com https://images.unsplash.com https://res.cloudinary.com https://cdn.myikas.com https://lh3.googleusercontent.com https://*.blob.vercel-storage.com",
       "font-src 'self' data:",
       "style-src 'self' 'unsafe-inline'",
       `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
-      "connect-src 'self'",
+      "connect-src 'self' https://www.youtube-nocookie.com https://www.youtube.com",
       "upgrade-insecure-requests",
     ].join("; ");
 
