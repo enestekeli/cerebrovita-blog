@@ -32,15 +32,15 @@ export function VideoCard({ video, onClick, userRole }: VideoCardProps) {
         {/* Gradient Overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-80" />
         
-        {/* Play Button Overlay */}
-        <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-all duration-500 scale-75 group-hover:opacity-100 group-hover:scale-100">
-          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[var(--color-accent)] text-black shadow-2xl backdrop-blur-sm">
+        {/* Play Button Overlay - Artık her zaman görünür */}
+        <div className="absolute inset-0 flex items-center justify-center transition-all duration-500 scale-100">
+          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[var(--color-accent)] text-black shadow-2xl backdrop-blur-sm group-hover:scale-110 transition-transform">
             <Play className="ml-1 h-7 w-7 fill-current" />
           </div>
         </div>
 
         {/* Badges */}
-        <div className="absolute left-4 top-4 flex flex-col gap-2">
+        <div className="absolute left-4 top-4 flex flex-col gap-2 z-20">
           {video.category ? (
             <span className="w-fit rounded-full bg-white/20 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white backdrop-blur-md border border-white/10">
               {video.category}
@@ -70,9 +70,10 @@ export function VideoCard({ video, onClick, userRole }: VideoCardProps) {
           {video.title}
         </h3>
 
-        <div className="mt-6 flex items-center justify-between border-t border-[var(--color-border)] pt-4 opacity-0 transition-all duration-500 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0">
-           <span className="text-xs font-bold uppercase tracking-tighter text-[var(--color-text-muted)]">Hemen İzle</span>
-           <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-bg-soft)] text-[var(--color-accent-dark)] transition-colors group-hover:bg-[var(--color-accent)] group-hover:text-black">
+        {/* Hemen İzle Çubuğu - Artık her zaman görünür */}
+        <div className="mt-6 flex items-center justify-between border-t border-[var(--color-border)] pt-4 transition-all duration-500">
+           <span className="text-xs font-bold uppercase tracking-tighter text-[var(--color-accent-dark)]">Hemen İzle</span>
+           <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-accent)] text-black transition-all group-hover:scale-110">
              <Play className="h-3 w-3 fill-current ml-0.5" />
            </div>
         </div>
