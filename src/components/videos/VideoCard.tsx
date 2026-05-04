@@ -17,7 +17,7 @@ export function VideoCard({ video, onClick, userRole }: VideoCardProps) {
 
   return (
     <div
-      className="group cursor-pointer overflow-hidden rounded-[24px] border border-[var(--color-border)] bg-[var(--color-bg)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_20px_50px_rgba(0,0,0,0.3)]"
+      className="group cursor-pointer overflow-hidden rounded-[24px] border border-[var(--color-border)] bg-white transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_30px_60px_rgba(0,0,0,0.08)]"
       onClick={() => onClick(video)}
     >
       {/* Thumbnail Section */}
