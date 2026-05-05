@@ -72,7 +72,7 @@ export async function Footer() {
               <img
                 alt="Bilişsel Rehber"
                 className="h-20 w-auto object-contain brightness-0 invert"
-                src="/bilisselrehberlogo1.png"
+                src="/logo.png"
               />
             </Link>
             {/* Sosyal medya */}

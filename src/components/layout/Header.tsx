@@ -41,7 +41,7 @@ export async function Header() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             alt="Bilişsel Rehber"
-            src="/bilisselrehberlogo1.png"
+            src="/logo.png"
             className="h-16 w-auto object-contain scale-[1.2] origin-left"
           />
         </Link>

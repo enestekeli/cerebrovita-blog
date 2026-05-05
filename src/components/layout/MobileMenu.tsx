@@ -77,7 +77,7 @@ export function MobileMenu({ categories, sessionUser, latestBulletin }: MobileMe
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               alt="Bilişsel Rehber"
-              src="/bilisselrehberlogo1.png"
+              src="/logo.png"
               className="h-12 w-auto object-contain"
             />
           </Link>
