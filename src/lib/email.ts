@@ -10,17 +10,29 @@ async function deliverEmail(subject: string, html: string, to: string) {
     if (env.isStrictProduction) {
       throw new Error("[Mail Error] Resend is not configured in production.");
     }
-    console.warn(`[Mail Disabled] ${subject} -> ${to}`);
-    console.warn(html);
+    console.warn(`[Mail Disabled - Dev Mode]
+Subject: ${subject}
+To: ${to}
+Content: ${html.substring(0, 100)}...`);
     return;
   }
 
-  await resend.emails.send({
-    from: sender,
-    to,
-    subject,
-    html,
-  });
+  try {
+    const { data, error } = await resend.emails.send({
+      from: sender,
+      to,
+      subject,
+      html,
+    });
+
+    if (error) {
+      console.error("[Mail Error] Resend API Error:", error);
+      return;
+    }
+    console.log("[Mail Success] Email sent successfully:", data?.id);
+  } catch (err) {
+    console.error("[Mail Error] Unexpected Error:", err);
+  }
 }
 
 export async function sendVerificationEmail(params: {

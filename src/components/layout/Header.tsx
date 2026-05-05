@@ -32,7 +32,7 @@ export async function Header() {
 
   return (
     <header className="sticky top-0 z-[100] border-b border-black/5 bg-[var(--color-bg)]/80 backdrop-blur-xl">
-      <Container className="flex h-28 items-center justify-between gap-8">
+      <Container className="relative flex h-28 items-center justify-between gap-8">
         <Link
           aria-label="Bilişsel Rehber ana sayfa"
           className="flex h-28 items-center shrink-0 overflow-visible"
@@ -46,7 +46,7 @@ export async function Header() {
           />
         </Link>
 
-        <nav className="hidden items-center gap-6 md:flex">
+        <nav className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-10 md:flex">
           <Link
             className="group relative inline-flex items-center gap-1.5 leading-none text-xs font-medium uppercase tracking-[0.16em] text-[var(--color-text-muted)] transition hover:text-[var(--color-primary)]"
             href="/blog"
@@ -94,7 +94,7 @@ export async function Header() {
                 Giriş Yap
               </Link>
               <Link
-                className="rounded-full bg-[var(--color-accent)] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-primary)] transition hover:bg-[var(--color-accent-dark)]"
+                className="rounded-full bg-[var(--color-accent)] px-6 py-2 text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-primary)] transition hover:bg-[var(--color-accent-dark)] shadow-lg shadow-[var(--color-accent)]/20"
                 href="/kayit"
               >
                 Üye Ol

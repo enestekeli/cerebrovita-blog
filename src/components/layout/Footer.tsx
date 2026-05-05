@@ -60,12 +60,11 @@ export async function Footer() {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Marka */}
           <div className="space-y-5">
-            <Link href="/" aria-label="Bilişsel Rehber Ana Sayfa" className="relative block h-7 w-[140px]">
-              <Image
+            <Link href="/" aria-label="Bilişsel Rehber Ana Sayfa" className="relative block overflow-visible">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
                 alt="Bilişsel Rehber"
-                className="object-contain object-left brightness-0 invert"
-                fill
-                sizes="140px"
+                className="h-20 w-auto object-contain brightness-0 invert"
                 src="/logo.png"
               />
             </Link>
