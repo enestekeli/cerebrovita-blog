@@ -70,16 +70,17 @@ export function MobileMenu({ categories, sessionUser }: MobileMenuProps) {
         <div className="flex items-center justify-between border-b border-[var(--color-border)] p-5 shrink-0">
           <Link
             aria-label="Bilişsel Rehber ana sayfa"
-            className="relative block h-10 w-[220px]"
+            className="block"
             href="/"
             onClick={() => setOpen(false)}
           >
             <Image
               alt="Bilişsel Rehber"
-              className="object-contain object-left"
-              fill
-              sizes="220px"
               src="/logo.png"
+              width={240}
+              height={50}
+              className="h-12 w-auto object-contain"
+              priority
             />
           </Link>
           <button
