@@ -7,6 +7,7 @@ import { Menu, X } from "lucide-react";
 import { signOut } from "next-auth/react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { createPortal } from "react-dom";
 
 type MobileMenuProps = {
   categories: {
@@ -24,17 +25,21 @@ type MobileMenuProps = {
 
 const primaryLinks = [
   { href: "/blog", label: "Blog" },
-  { href: "/videolar", label: "Videolar" },
+  { href: "/videolar", label: "Canlı Yayınlar" },
   { href: "/hakkimizda", label: "Hakkımızda" },
   { href: "/iletisim", label: "İletişim" },
 ];
 
 export function MobileMenu({ categories, sessionUser }: MobileMenuProps) {
+  const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    if (!open) return;
+    setMounted(true);
+  }, []);
 
+  useEffect(() => {
+    if (!open) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
@@ -42,46 +47,30 @@ export function MobileMenu({ categories, sessionUser }: MobileMenuProps) {
     };
   }, [open]);
 
-  return (
-    <>
-      <button
-        aria-expanded={open}
-        aria-label="Mobil menüyü aç"
-        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-border)] text-[var(--color-primary)] transition hover:border-[var(--color-accent)] md:hidden"
-        onClick={() => setOpen(true)}
-        type="button"
-      >
-        <Menu className="h-5 w-5" />
-      </button>
+  if (!mounted) return null;
 
+  const menuContent = (
+    <div
+      className={cn(
+        "fixed inset-0 z-[99999] md:hidden transition-all duration-300",
+        open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+      )}
+    >
       <div
+        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        onClick={() => setOpen(false)}
+      />
+
+      <aside
         className={cn(
-          "pointer-events-none fixed inset-0 z-[100] overflow-hidden md:hidden",
-          open && "pointer-events-auto",
+          "absolute right-0 top-0 h-[100dvh] w-full max-w-[320px] bg-[var(--color-bg)] shadow-2xl transition-transform duration-300 ease-out flex flex-col",
+          open ? "translate-x-0" : "translate-x-full"
         )}
       >
-        <button
-          aria-label="Mobil menüyü kapat"
-          className={cn(
-            "absolute inset-0 h-full w-full bg-black/40 opacity-0 transition-opacity",
-            open && "opacity-100",
-          )}
-          onClick={() => setOpen(false)}
-          tabIndex={open ? 0 : -1}
-          type="button"
-        />
-
-        <aside
-          aria-hidden={!open}
-          className={cn(
-            "absolute right-0 top-0 h-[100dvh] w-full max-w-sm translate-x-full overflow-y-auto bg-[var(--color-bg)] px-6 py-6 shadow-2xl transition-[transform,visibility] duration-300 invisible flex flex-col",
-            open && "translate-x-0 visible",
-          )}
-        >
-        <div className="mb-8 flex items-center justify-between shrink-0">
+        <div className="flex items-center justify-between border-b border-[var(--color-border)] p-5 shrink-0">
           <Link
             aria-label="Bilişsel Rehber ana sayfa"
-            className="relative block h-16 w-[320px]"
+            className="relative block h-10 w-[220px]"
             href="/"
             onClick={() => setOpen(false)}
           >
@@ -89,111 +78,110 @@ export function MobileMenu({ categories, sessionUser }: MobileMenuProps) {
               alt="Bilişsel Rehber"
               className="object-contain object-left"
               fill
-              sizes="320px"
+              sizes="220px"
               src="/logo.png"
             />
           </Link>
           <button
-            aria-label="Mobil menüyü kapat"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-border)]"
             onClick={() => setOpen(false)}
-            type="button"
+            className="rounded-full p-2 text-[var(--color-text-muted)] hover:bg-black/5"
           >
-            <X className="h-5 w-5" />
+            <X className="h-6 w-6" />
           </button>
         </div>
 
-        {sessionUser ? (
-          <div className="mb-8 rounded-[28px] border border-[var(--color-border)] bg-[var(--color-bg-soft)] p-5">
-            <p className="text-base font-semibold text-[var(--color-primary)]">{sessionUser.name}</p>
-            <p className="mt-1 text-xs uppercase tracking-[0.16em] text-[var(--color-text-muted)]">
-              {sessionUser.role}
-            </p>
-            <div className="mt-4 grid gap-2">
-              <Link
-                className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-3 text-sm font-medium transition hover:border-[var(--color-accent)]"
-                href="/profil"
-                onClick={() => setOpen(false)}
-              >
-                Profil
-              </Link>
-              {sessionUser.role === "ADMIN" ? (
-                <Link
-                  className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-3 text-sm font-medium transition hover:border-[var(--color-accent)]"
-                  href="/admin"
-                  onClick={() => setOpen(false)}
+        <div className="flex-1 overflow-y-auto custom-scrollbar p-6">
+          {sessionUser ? (
+            <div className="mb-8 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-soft)] p-5">
+              <p className="text-base font-bold text-[var(--color-primary)]">{sessionUser.name}</p>
+              <p className="mt-1 text-[10px] uppercase tracking-widest text-[var(--color-text-muted)]">
+                {sessionUser.role === "ADMIN" ? "Yönetici" : "Üye"}
+              </p>
+              <div className="mt-4 grid gap-2">
+                {sessionUser.role === "ADMIN" && (
+                  <Link
+                    href="/admin"
+                    onClick={() => setOpen(false)}
+                    className="flex h-10 items-center justify-center rounded-xl bg-[var(--color-primary)] text-xs font-bold text-white transition hover:bg-[var(--color-primary)]/90"
+                  >
+                    Admin Paneli
+                  </Link>
+                )}
+                <button
+                  onClick={() => signOut({ callbackUrl: "/" })}
+                  className="flex h-10 items-center justify-center rounded-xl border border-[var(--color-border)] text-xs font-bold text-red-500 transition hover:bg-red-50"
                 >
-                  Admin
-                </Link>
-              ) : null}
-              <button
-                className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-3 text-left text-sm font-medium transition hover:border-[var(--color-accent)]"
-                onClick={() => signOut({ callbackUrl: "/" })}
-                type="button"
-              >
-                Çıkış Yap
-              </button>
+                  Çıkış Yap
+                </button>
+              </div>
             </div>
-          </div>
-        ) : (
-          <div className="mb-8 grid grid-cols-2 gap-3">
-            <Link
-              className="rounded-full border border-[var(--color-border)] px-4 py-3 text-center text-sm font-medium transition hover:border-[var(--color-accent)]"
-              href="/giris"
-              onClick={() => setOpen(false)}
-            >
-              Giriş Yap
-            </Link>
-            <Link
-              className="rounded-full bg-[var(--color-accent)] px-4 py-3 text-center text-sm font-semibold text-[var(--color-primary)] transition hover:bg-[var(--color-accent-dark)]"
-              href="/kayit"
-              onClick={() => setOpen(false)}
-            >
-              Kayıt Ol
-            </Link>
-          </div>
-        )}
+          ) : (
+            <div className="mb-8 grid grid-cols-2 gap-3">
+              <Link
+                href="/giris"
+                onClick={() => setOpen(false)}
+                className="flex h-11 items-center justify-center rounded-full border border-[var(--color-border)] text-sm font-bold text-[var(--color-primary)]"
+              >
+                Giriş Yap
+              </Link>
+              <Link
+                href="/kayit"
+                onClick={() => setOpen(false)}
+                className="flex h-11 items-center justify-center rounded-full bg-[var(--color-accent)] text-sm font-bold text-black"
+              >
+                Üye Ol
+              </Link>
+            </div>
+          )}
 
-        <nav className="space-y-3">
-          {primaryLinks.map((link) => (
-            <Link
-              key={link.href}
-              className="block rounded-2xl border border-[var(--color-border)] px-4 py-3 text-sm font-medium transition hover:border-[var(--color-accent)] hover:bg-[var(--color-bg-soft)]"
-              href={link.href}
-              onClick={() => setOpen(false)}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+          <nav className="space-y-1 mb-8">
+            {primaryLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="flex h-12 items-center rounded-xl px-4 text-sm font-bold text-[var(--color-primary)] transition hover:bg-[var(--color-bg-soft)]"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
 
-        <div className="mt-8 border-t border-[var(--color-border)] pt-6">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-text-muted)]">
-            Kategoriler
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {categories.length > 0 ? (
-              categories.map((category) => (
+          <div className="pt-6 border-t border-[var(--color-border)]">
+            <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--color-text-muted)]">Kategoriler</p>
+            <div className="grid grid-cols-1 gap-2">
+              {categories.map((category) => (
                 <Link
                   key={category.id}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] px-3 py-2 text-xs font-medium transition hover:border-[var(--color-accent)] hover:bg-[var(--color-bg-soft)]"
                   href={`/kategori/${category.slug}`}
                   onClick={() => setOpen(false)}
+                  className="flex items-center gap-3 rounded-xl border border-[var(--color-border)] p-3 text-xs font-bold transition hover:border-[var(--color-accent)]"
                 >
                   <span
-                    className="h-2 w-2 shrink-0 rounded-full"
+                    className="h-2.5 w-2.5 shrink-0 rounded-full"
                     style={{ backgroundColor: category.color }}
                   />
                   {category.name}
                 </Link>
-              ))
-            ) : (
-              <span className="text-sm text-[var(--color-text-muted)]">Kategori listesi yakında burada görünecek.</span>
-            )}
+              ))}
+            </div>
           </div>
         </div>
-        </aside>
-      </div>
+      </aside>
+    </div>
+  );
+
+  return (
+    <>
+      <button
+        aria-label="Mobil menüyü aç"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-border)] text-[var(--color-primary)] md:hidden"
+        onClick={() => setOpen(true)}
+      >
+        <Menu className="h-5 w-5" />
+      </button>
+
+      {createPortal(menuContent, document.body)}
     </>
   );
 }

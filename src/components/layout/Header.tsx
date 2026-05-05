@@ -31,11 +31,11 @@ export async function Header() {
     : null;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-black/5 bg-[var(--color-bg)]/80 backdrop-blur-lg">
-      <Container className="flex h-16 items-center justify-between gap-6">
+    <header className="sticky top-0 z-[100] border-b border-black/5 bg-[var(--color-bg)]/80 backdrop-blur-lg">
+      <Container className="flex h-20 items-center justify-between gap-6">
         <Link
           aria-label="Bilişsel Rehber ana sayfa"
-          className="relative block h-12 w-[280px] shrink-0"
+          className="relative block h-16 w-[300px] shrink-0"
           href="/"
         >
           <Image
@@ -43,7 +43,7 @@ export async function Header() {
             className="object-contain object-left"
             fill
             priority
-            sizes="280px"
+            sizes="300px"
             src="/logo.png"
           />
         </Link>
