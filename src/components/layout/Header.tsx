@@ -35,7 +35,7 @@ export async function Header() {
       <Container className="flex h-16 items-center justify-between gap-6">
         <Link
           aria-label="Bilişsel Rehber ana sayfa"
-          className="relative block h-10 w-[200px] shrink-0"
+          className="relative block h-12 w-[280px] shrink-0"
           href="/"
         >
           <Image
@@ -43,7 +43,7 @@ export async function Header() {
             className="object-contain object-left"
             fill
             priority
-            sizes="200px"
+            sizes="280px"
             src="/logo.png"
           />
         </Link>

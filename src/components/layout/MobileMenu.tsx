@@ -81,7 +81,7 @@ export function MobileMenu({ categories, sessionUser }: MobileMenuProps) {
         <div className="mb-8 flex items-center justify-between shrink-0">
           <Link
             aria-label="Bilişsel Rehber ana sayfa"
-            className="relative block h-12 w-[240px]"
+            className="relative block h-16 w-[320px]"
             href="/"
             onClick={() => setOpen(false)}
           >
@@ -89,7 +89,7 @@ export function MobileMenu({ categories, sessionUser }: MobileMenuProps) {
               alt="Bilişsel Rehber"
               className="object-contain object-left"
               fill
-              sizes="240px"
+              sizes="320px"
               src="/logo.png"
             />
           </Link>
