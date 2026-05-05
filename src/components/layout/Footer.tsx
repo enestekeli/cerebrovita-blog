@@ -71,7 +71,7 @@ export async function Footer() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 alt="Bilişsel Rehber"
-                className="h-10 w-auto object-contain brightness-0 invert opacity-60 transition hover:opacity-100"
+                className="h-14 w-auto object-contain brightness-0 invert opacity-60 transition hover:opacity-100"
                 src="/logo.png"
               />
             </Link>

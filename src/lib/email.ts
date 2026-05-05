@@ -2,11 +2,11 @@ import { Resend } from "resend";
 import { env } from "@/lib/env";
 import { escapeHtml } from "@/lib/utils";
 
-const sender = env.resendFromEmail ?? "Bilişsel Rehber <onboarding@resend.dev>";
+const sender = env.resendFromEmail ?? "Bilissel Rehber <onboarding@resend.dev>";
 const resend = env.resendApiKey ? new Resend(env.resendApiKey) : null;
 
 async function deliverEmail(subject: string, html: string, to: string) {
-  console.log(`[Mail Attempt] Sending email to: ${to}, Subject: ${subject}`);
+  console.log(`[Mail Attempt] Sending email to: ${to}, Subject: ${subject}, From: ${sender}`);
   
   if (!resend) {
     if (env.isStrictProduction) {
