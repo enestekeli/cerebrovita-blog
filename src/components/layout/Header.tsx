@@ -35,14 +35,14 @@ export async function Header() {
       <Container className="relative flex h-24 items-center justify-between gap-4">
         <Link
           aria-label="Bilişsel Rehber ana sayfa"
-          className="flex h-24 items-center shrink-0 overflow-visible min-w-[280px] ml-4"
+          className="flex h-24 items-center shrink-0 overflow-visible min-w-[450px]"
           href="/"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             alt="Bilişsel Rehber"
             src="/logo.png"
-            className="h-16 w-auto object-contain scale-[2.2] origin-left"
+            className="h-64 w-auto object-contain origin-left"
           />
         </Link>
 
