@@ -32,7 +32,7 @@ const primaryLinks = [
   { href: "/iletisim", label: "İletişim" },
 ];
 
-export function MobileMenu({ categories, sessionUser }: MobileMenuProps) {
+export function MobileMenu({ categories, sessionUser, latestBulletin }: MobileMenuProps) {
   const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
 
