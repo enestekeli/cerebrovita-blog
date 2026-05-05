@@ -10,11 +10,10 @@ import { jsonLdScriptContent } from "@/lib/utils";
 export const revalidate = 60;
 
 export default async function Home() {
-  const [featuredPosts, latestPosts, categories, heroSlides] = await Promise.all([
+  const [featuredPosts, latestPosts, categories] = await Promise.all([
     getFeaturedPosts(),
     getLatestPosts(7),
     getCategories(),
-    getHeroSlides(),
   ]);
 
   const websiteSchema = {
@@ -51,7 +50,7 @@ export default async function Home() {
       <script dangerouslySetInnerHTML={{ __html: jsonLdScriptContent(websiteSchema) }} type="application/ld+json" />
       <script dangerouslySetInnerHTML={{ __html: jsonLdScriptContent(organizationSchema) }} type="application/ld+json" />
 
-      <HeroSlider slides={heroSlides} />
+      <HeroSlider posts={featuredPosts} />
 
       <EditorialGrid featured={featuredPosts} latest={latestPosts} />
 

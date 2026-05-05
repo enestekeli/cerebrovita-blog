@@ -42,7 +42,7 @@ export async function Header() {
           <img
             alt="Bilişsel Rehber"
             src="/logo.png"
-            className="h-24 md:h-64 w-auto object-contain origin-left"
+            className="h-40 md:h-64 w-auto object-contain origin-left"
           />
         </Link>
 
