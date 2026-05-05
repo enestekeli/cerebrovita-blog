@@ -30,7 +30,7 @@ export async function generateMetadata({
     description,
     alternates: { canonical: `/kategori/${slug}` },
     openGraph: {
-      title: `${result.category.name} | Cerebrovita`,
+      title: `${result.category.name} | Bilişsel Rehber`,
       description,
       url: absoluteUrl(`/kategori/${slug}`),
       type: "website",
@@ -57,7 +57,7 @@ export default async function CategoryPage({
   const categorySchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: `${result.category.name} | Cerebrovita`,
+    name: `${result.category.name} | Bilişsel Rehber`,
     description: result.category.description || `${result.category.name} kategorisindeki yazılar.`,
     url: absoluteUrl(`/kategori/${result.category.slug}`),
     mainEntity: {

@@ -9,7 +9,7 @@ import { prismaAdmin } from "@/lib/prisma";
 
 export const metadata: Metadata = {
   title: "Profil",
-  description: "Cerebrovita profil bilgilerinizi ve güvenlik ayarlarınızı yönetin.",
+  description: "Bilişsel Rehber profil bilgilerinizi ve güvenlik ayarlarınızı yönetin.",
 };
 
 export default async function ProfilePage() {

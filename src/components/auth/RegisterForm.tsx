@@ -7,6 +7,22 @@ import { AuthSubmitButton } from "@/components/auth/AuthSubmitButton";
 import { idleActionState } from "@/lib/action-state";
 import { registerAction } from "@/lib/auth-actions";
 
+const specialtyOptions = [
+  { label: "Nöroloji", value: "Nöroloji" },
+  { label: "Psikiyatri", value: "Psikiyatri" },
+  { label: "Beslenme ve Diyetetik", value: "Beslenme ve Diyetetik" },
+  { label: "Dahiliye", value: "Dahiliye" },
+  { label: "Kardiyoloji", value: "Kardiyoloji" },
+  { label: "Endokrinoloji", value: "Endokrinoloji" },
+  { label: "Geriatri", value: "Geriatri" },
+  { label: "Fizik Tedavi ve Rehabilitasyon", value: "Fizik Tedavi ve Rehabilitasyon" },
+  { label: "Aile Hekimliği", value: "Aile Hekimliği" },
+  { label: "Halk Sağlığı", value: "Halk Sağlığı" },
+  { label: "Farmakoloji", value: "Farmakoloji" },
+  { label: "Genetik", value: "Genetik" },
+  { label: "Diğer", value: "Diğer" },
+];
+
 export function RegisterForm() {
   const [state, formAction] = useFormState(registerAction, idleActionState);
 
@@ -26,7 +42,7 @@ export function RegisterForm() {
           error={state.fieldErrors?.email?.[0]}
           label="E-posta"
           name="email"
-          placeholder="ornek@cerebrovita.com"
+          placeholder="ornek@bilisselrehber.com"
           required
           type="email"
         />
@@ -42,11 +58,12 @@ export function RegisterForm() {
           type="password"
         />
         <AuthField
-          autoComplete="organization-title"
           error={state.fieldErrors?.specialty?.[0]}
           label="Uzmanlık"
           name="specialty"
-          placeholder="Nöroloji, Diyetetik..."
+          placeholder="Uzmanlık Seçiniz"
+          options={specialtyOptions}
+          required
         />
       </div>
 

@@ -7,11 +7,11 @@ export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Hakkımızda",
-  description: "Cerebrovita marka hikayesi ve blogun editör yaklaşımı.",
+  description: "Bilişsel Rehber marka hikayesi ve blogun editör yaklaşımı.",
   alternates: { canonical: "/hakkimizda" },
   openGraph: {
-    title: "Hakkımızda | Cerebrovita",
-    description: "Cerebrovita marka hikayesi ve blogun editör yaklaşımı.",
+    title: "Hakkımızda | Bilişsel Rehber",
+    description: "Bilişsel Rehber marka hikayesi ve blogun editör yaklaşımı.",
     url: absoluteUrl("/hakkimizda"),
     type: "website",
   },
@@ -47,7 +47,7 @@ export default function AboutPage() {
         <div className="space-y-6">
           <p className="eyebrow">Marka Hikayesi</p>
           <h1 className="section-title">
-            Cerebrovita blogu bilimsel içeriği daha okunur hale getirmek için tasarlandı.
+            Bilişsel Rehber blogu bilimsel içeriği daha okunur hale getirmek için tasarlandı.
           </h1>
         </div>
 

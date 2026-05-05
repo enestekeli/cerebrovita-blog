@@ -17,7 +17,7 @@ export function ForgotPasswordForm() {
         error={state.fieldErrors?.email?.[0]}
         label="E-posta"
         name="email"
-        placeholder="ornek@cerebrovita.com"
+        placeholder="ornek@bilisselrehber.com"
         required
         type="email"
       />

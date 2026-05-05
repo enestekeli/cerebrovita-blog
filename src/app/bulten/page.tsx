@@ -8,7 +8,7 @@ import { BulletinListClient } from "./BulletinListClient";
 
 export const metadata: Metadata = {
   title: "Aylık Bülten",
-  description: "Cerebrovita üyelerine özel aylık bülten arşivi.",
+  description: "Bilişsel Rehber üyelerine özel aylık bülten arşivi.",
 };
 
 export default async function BulletinsPage() {

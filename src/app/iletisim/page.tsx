@@ -8,11 +8,11 @@ export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: "İletişim",
-  description: "Cerebrovita ile iletişime geçin. Sorularınız ve iş birlikleriniz için formu doldurun.",
+  description: "Bilişsel Rehber ile iletişime geçin. Sorularınız ve iş birlikleriniz için formu doldurun.",
   alternates: { canonical: "/iletisim" },
   openGraph: {
-    title: "İletişim | Cerebrovita",
-    description: "Cerebrovita ile iletişime geçin. Sorularınız ve iş birlikleriniz için formu doldurun.",
+    title: "İletişim | Bilişsel Rehber",
+    description: "Bilişsel Rehber ile iletişime geçin. Sorularınız ve iş birlikleriniz için formu doldurun.",
     url: absoluteUrl("/iletisim"),
     type: "website",
   },
@@ -29,7 +29,7 @@ export default function ContactPage() {
           <div className="space-y-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-soft)] p-6">
             <p className="inline-flex items-center gap-3 text-sm text-[var(--color-text-muted)]">
               <Mail className="h-4 w-4 shrink-0 text-[var(--color-accent-dark)]" />
-              info@cerebrovita.com
+              info@bilisselrehber.com
             </p>
             <p className="inline-flex items-center gap-3 text-sm text-[var(--color-text-muted)]">
               <Phone className="h-4 w-4 shrink-0 text-[var(--color-accent-dark)]" />

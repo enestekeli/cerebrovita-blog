@@ -8,7 +8,7 @@ import { authOptions } from "@/lib/auth";
 
 export const metadata: Metadata = {
   title: "Üye Ol",
-  description: "Cerebrovita üyeliği oluşturun ve e-posta doğrulaması ile hesabınızı aktifleştirin.",
+  description: "Bilişsel Rehber üyeliği oluşturun ve e-posta doğrulaması ile hesabınızı aktifleştirin.",
 };
 
 export default async function RegisterPage() {
@@ -23,7 +23,7 @@ export default async function RegisterPage() {
       <div className="mx-auto grid max-w-6xl gap-8 rounded-[32px] border border-[var(--color-border)] bg-[var(--color-bg-soft)] p-8 shadow-[0_24px_80px_rgba(15,23,42,0.08)] md:grid-cols-[0.95fr_1.05fr] md:p-10">
         <div className="space-y-5">
           <p className="eyebrow">Üyelik</p>
-          <h1 className="section-title max-w-xl">Cerebrovita topluluğuna katılın.</h1>
+          <h1 className="section-title max-w-xl">Bilişsel Rehber topluluğuna katılın.</h1>
           <div className="grid gap-3 rounded-[28px] bg-[var(--color-bg-soft)] p-5 text-sm leading-7 text-[var(--color-text-muted)]">
             <p>Kayıt sonrası hesabınızın onaylanması gerekmektedir.</p>
             <p>E-posta doğrulaması ve admin onayı tamamlanmadan giriş yapılamaz.</p>

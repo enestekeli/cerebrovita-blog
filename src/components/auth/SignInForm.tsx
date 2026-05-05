@@ -60,7 +60,7 @@ export function SignInForm() {
         autoComplete="email"
         label="E-posta"
         name="email"
-        placeholder="ornek@cerebrovita.com"
+        placeholder="ornek@bilisselrehber.com"
         required
         type="email"
       />

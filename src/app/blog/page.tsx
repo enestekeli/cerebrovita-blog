@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description: "Nöroloji, beslenme ve bağışıklık konularında güncel bilimsel makaleler, uzman görüşleri ve sağlıklı yaşam rehberleri.",
   alternates: { canonical: "/blog" },
   openGraph: {
-    title: "Cerebrovita Bilgi Merkezi",
+    title: "Bilişsel Rehber Bilgi Merkezi",
     description: "Sağlık profesyonelleri için editoryal blog akışı.",
     url: absoluteUrl("/blog"),
     type: "website",
@@ -38,7 +38,7 @@ export default async function BlogPage({
   const collectionSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Cerebrovita Bilgi Merkezi",
+    name: "Bilişsel Rehber Bilgi Merkezi",
     description: "Nöroloji, beslenme ve bağışıklık konularında güncel bilimsel makaleler.",
     url: absoluteUrl("/blog"),
     mainEntity: {

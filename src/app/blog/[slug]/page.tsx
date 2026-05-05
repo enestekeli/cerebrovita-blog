@@ -69,15 +69,15 @@ export default async function BlogDetailPage({
     dateModified: post.updatedAt.toISOString(),
     author: {
       "@type": "Organization",
-      name: "Cerebrovita",
+      name: "Bilişsel Rehber",
       url: absoluteUrl("/"),
     },
     publisher: {
       "@type": "Organization",
-      name: "Cerebrovita",
+      name: "Bilişsel Rehber",
       logo: {
         "@type": "ImageObject",
-        url: absoluteUrl("/image_540.webp"),
+        url: absoluteUrl("/logo.png"),
       },
     },
   };
@@ -142,15 +142,15 @@ export default async function BlogDetailPage({
             <div className="flex items-center gap-3">
               <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full bg-[var(--color-accent-soft)]">
                 <Image
-                  alt="Cerebrovita"
+                  alt="Bilişsel Rehber"
                   className="object-contain p-1"
                   fill
                   sizes="36px"
-                  src="/image_540.webp"
+                  src="/logo.png"
                 />
               </div>
               <div className="flex flex-col">
-                <span className="text-sm font-semibold text-[var(--color-primary)]">Cerebrovita</span>
+                <span className="text-sm font-semibold text-[var(--color-primary)]">Bilişsel Rehber</span>
                 <span className="text-xs text-[var(--color-text-muted)]">Editöryal Ekip</span>
               </div>
             </div>

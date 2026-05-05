@@ -5,7 +5,7 @@ import { Container } from "@/components/layout/Container";
 
 export const metadata: Metadata = {
   title: "E-posta Doğrulama",
-  description: "Cerebrovita hesabınızın e-posta doğrulamasını tamamlayın.",
+  description: "Bilişsel Rehber hesabınızın e-posta doğrulamasını tamamlayın.",
 };
 
 type VerifyEmailPageProps = {

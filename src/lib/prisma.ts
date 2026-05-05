@@ -2,17 +2,17 @@ import { PrismaClient } from "@prisma/client";
 
 declare global {
   // eslint-disable-next-line no-var
-  var __cerebrovitaPrisma__: PrismaClient | undefined;
+  var __bilisselrehberPrisma__: PrismaClient | undefined;
 }
 
 const prismaBase =
-  global.__cerebrovitaPrisma__ ??
+  global.__bilisselrehberPrisma__ ??
   new PrismaClient({
     log: process.env.NODE_ENV === "development" ? ["error", "warn"] : ["error"],
   });
 
 if (process.env.NODE_ENV !== "production") {
-  global.__cerebrovitaPrisma__ = prismaBase;
+  global.__bilisselrehberPrisma__ = prismaBase;
 }
 
 export const prisma = prismaBase.$extends({

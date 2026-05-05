@@ -24,7 +24,7 @@ function placeholderImageResponse() {
       <circle cx="600" cy="320" r="72" fill="#0d9488" opacity="0.14"/>
       <path d="M560 342c38-98 117-121 192-108-17 77-74 138-192 108Z" fill="#0d9488" opacity="0.45"/>
       <path d="M442 347c48-75 115-81 174-55-32 60-90 98-174 55Z" fill="#0f766e" opacity="0.34"/>
-      <text x="600" y="470" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#0f172a">Cerebrovita</text>
+      <text x="600" y="470" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#0f172a">Bilişsel Rehber</text>
       <text x="600" y="516" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#64748b">Gorsel gecici olarak yuklenemedi</text>
     </svg>
   `.trim();

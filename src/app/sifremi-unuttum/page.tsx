@@ -4,7 +4,7 @@ import { Container } from "@/components/layout/Container";
 
 export const metadata: Metadata = {
   title: "Şifremi Unuttum",
-  description: "Cerebrovita hesabınız için şifre sıfırlama bağlantısı talep edin.",
+  description: "Bilişsel Rehber hesabınız için şifre sıfırlama bağlantısı talep edin.",
 };
 
 export default function ForgotPasswordPage() {
