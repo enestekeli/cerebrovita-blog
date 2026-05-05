@@ -55,18 +55,6 @@ export async function Header() {
             <span className="absolute -bottom-2.5 left-1/2 h-[2px] w-0 -translate-x-1/2 rounded-full bg-[var(--color-accent)] transition-all duration-300 group-hover:w-full" />
           </Link>
 
-          <Link
-            className="group relative inline-flex items-center gap-2 leading-none text-[13px] font-bold uppercase tracking-[0.12em] text-[var(--color-text-muted)] transition hover:text-[var(--color-primary)]"
-            href="/videolar"
-          >
-            <div className="relative flex h-4 w-4 items-center justify-center">
-              <PlayCircle className="relative z-10 h-4 w-4 transition-transform group-hover:scale-110" />
-              <span className="absolute h-full w-full animate-ping rounded-full bg-[var(--color-accent)] opacity-20" />
-            </div>
-            Canlı Yayınlar
-            <span className="absolute -bottom-2.5 left-1/2 h-[2px] w-0 -translate-x-1/2 rounded-full bg-[var(--color-accent)] transition-all duration-300 group-hover:w-full" />
-          </Link>
-
           <CategoriesDropdown
             categories={categories.map((category) => ({
               id: category.id,
@@ -103,20 +91,35 @@ export async function Header() {
           )}
         </div>
 
-        <div className="flex items-center gap-3 md:hidden">
-          {latestBulletin && sessionUser?.isApproved && (
-            <HeaderBulletinTrigger bulletin={latestBulletin} />
-          )}
-          <MobileMenu
-            categories={categories.map((category) => ({
-              id: category.id,
-              name: category.name,
-              slug: category.slug,
-              color: category.color,
-            }))}
-            latestBulletin={latestBulletin}
-            sessionUser={sessionUser}
-          />
+        <div className="flex items-center gap-6">
+          <Link
+            className="group relative flex items-center gap-2 leading-none text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-text-muted)] transition hover:text-[var(--color-primary)] md:text-[13px]"
+            href="/videolar"
+          >
+            <div className="relative flex h-4 w-4 items-center justify-center">
+              <PlayCircle className="relative z-10 h-4 w-4 transition-transform group-hover:scale-110" />
+              <span className="absolute h-full w-full animate-ping rounded-full bg-[var(--color-accent)] opacity-20" />
+            </div>
+            <span className="hidden sm:inline">Canlı Yayınlar</span>
+            <span className="sm:hidden">Canlı</span>
+            <span className="absolute -bottom-2.5 left-1/2 h-[2px] w-0 -translate-x-1/2 rounded-full bg-[var(--color-accent)] transition-all duration-300 group-hover:w-full" />
+          </Link>
+
+          <div className="flex items-center gap-3">
+            {latestBulletin && sessionUser?.isApproved && (
+              <HeaderBulletinTrigger bulletin={latestBulletin} />
+            )}
+            <MobileMenu
+              categories={categories.map((category) => ({
+                id: category.id,
+                name: category.name,
+                slug: category.slug,
+                color: category.color,
+              }))}
+              latestBulletin={latestBulletin}
+              sessionUser={sessionUser}
+            />
+          </div>
         </div>
       </Container>
       
