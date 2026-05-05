@@ -52,7 +52,7 @@ export default async function Home() {
 
       <HeroSlider posts={featuredPosts} />
 
-      <EditorialGrid featured={featuredPosts} latest={latestPosts} />
+      {/* <EditorialGrid featured={featuredPosts} latest={latestPosts} /> */}
 
       <VideoTeaser />
 
