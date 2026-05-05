@@ -32,17 +32,17 @@ export async function Header() {
 
   return (
     <header className="sticky top-0 z-[100] border-b border-black/5 bg-[var(--color-bg)]/80 backdrop-blur-xl">
-      <Container className="flex h-24 items-center justify-between gap-8">
+      <Container className="flex h-28 items-center justify-between gap-8">
         <Link
           aria-label="Bilişsel Rehber ana sayfa"
-          className="flex h-24 items-center shrink-0 overflow-visible"
+          className="flex h-28 items-center shrink-0 overflow-visible"
           href="/"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             alt="Bilişsel Rehber"
             src="/logo.png"
-            className="h-28 w-auto object-contain scale-[1.6] origin-left"
+            className="h-24 w-auto object-contain scale-[2.2] origin-left"
           />
         </Link>
 
@@ -54,15 +54,6 @@ export async function Header() {
             Blog
             <span className="absolute -bottom-2.5 left-1/2 h-[2px] w-0 -translate-x-1/2 rounded-full bg-[var(--color-accent)] transition-all duration-300 group-hover:w-full" />
           </Link>
-
-          <CategoriesDropdown
-            categories={categories.map((category) => ({
-              id: category.id,
-              name: category.name,
-              slug: category.slug,
-              color: category.color,
-            }))}
-          />
 
           <Link
             className="group relative inline-flex items-center gap-2 leading-none text-[13px] font-bold uppercase tracking-[0.12em] text-[var(--color-text-muted)] transition hover:text-[var(--color-primary)]"
@@ -76,9 +67,14 @@ export async function Header() {
             <span className="absolute -bottom-2.5 left-1/2 h-[2px] w-0 -translate-x-1/2 rounded-full bg-[var(--color-accent)] transition-all duration-300 group-hover:w-full" />
           </Link>
 
-
-
-
+          <CategoriesDropdown
+            categories={categories.map((category) => ({
+              id: category.id,
+              name: category.name,
+              slug: category.slug,
+              color: category.color,
+            }))}
+          />
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
