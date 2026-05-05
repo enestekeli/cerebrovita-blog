@@ -35,17 +35,14 @@ export async function Header() {
       <Container className="flex h-24 items-center justify-between gap-8">
         <Link
           aria-label="Bilişsel Rehber ana sayfa"
-          className="flex h-20 items-center shrink-0"
+          className="flex h-24 items-center shrink-0 overflow-visible"
           href="/"
         >
-          <Image
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
             alt="Bilişsel Rehber"
             src="/logo.png"
-            width={400}
-            height={100}
-            className="h-20 w-auto object-contain"
-            priority
-            unoptimized
+            className="h-28 w-auto object-contain scale-[1.6] origin-left"
           />
         </Link>
 
@@ -79,21 +76,9 @@ export async function Header() {
             <span className="absolute -bottom-2.5 left-1/2 h-[2px] w-0 -translate-x-1/2 rounded-full bg-[var(--color-accent)] transition-all duration-300 group-hover:w-full" />
           </Link>
 
-          <Link
-            className="group relative inline-flex items-center leading-none text-xs font-medium uppercase tracking-[0.16em] text-[var(--color-text-muted)] transition hover:text-[var(--color-primary)]"
-            href="/hakkimizda"
-          >
-            Hakkımızda
-            <span className="absolute -bottom-2.5 left-1/2 h-[2px] w-0 -translate-x-1/2 rounded-full bg-[var(--color-accent)] transition-all duration-300 group-hover:w-full" />
-          </Link>
 
-          <Link
-            className="group relative inline-flex items-center leading-none text-xs font-medium uppercase tracking-[0.16em] text-[var(--color-text-muted)] transition hover:text-[var(--color-primary)]"
-            href="/iletisim"
-          >
-            İletişim
-            <span className="absolute -bottom-2.5 left-1/2 h-[2px] w-0 -translate-x-1/2 rounded-full bg-[var(--color-accent)] transition-all duration-300 group-hover:w-full" />
-          </Link>
+
+
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">

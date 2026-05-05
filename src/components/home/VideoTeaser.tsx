@@ -17,11 +17,6 @@ const features = [
     title: "Kod ile Kontrollü Erişim",
     text: "Doktor üyelikleri yalnızca admin tarafından üretilen tek kullanımlık erişim koduyla açılır.",
   },
-  {
-    icon: ShieldCheck,
-    title: "Korumalı İzleme Alanı",
-    text: "Yetkili kullanıcıya açık, ayrı doğrulama katmanlarıyla korunan güvenli bir yüzey.",
-  },
 ];
 
 export function VideoTeaser() {
@@ -65,11 +60,9 @@ export function VideoTeaser() {
                 Özel Video Arşivi
               </span>
               <h2 className="font-display max-w-2xl text-4xl font-black leading-[1.1] tracking-tight text-white md:text-5xl lg:text-[3.5rem]">
-                Sadece <span className="text-[var(--color-accent)]">Hekimlere Özel</span> İçerik Havuzu.
+                <span className="text-[var(--color-accent)]">Hekimlere Özel</span> İçerik Havuzu.
               </h2>
-              <p className="max-w-lg text-base leading-relaxed text-white/70 md:text-lg">
-                Haftalık ritimle büyüyen, kategorik olarak gruplanmış derinlemesine tıp içerikleri. Güvenli erişim ve akıcı video deneyimi.
-              </p>
+
             </motion.div>
 
             <motion.div

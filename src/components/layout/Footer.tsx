@@ -92,8 +92,6 @@ export async function Footer() {
             {[
               { label: "Blog", href: "/blog" },
               { label: "Canlı Yayınlar", href: "/videolar" },
-              { label: "Hakkımızda", href: "/hakkimizda" },
-              { label: "İletişim", href: "/iletisim" },
             ].map((link) => (
               <Link
                 key={link.href}
@@ -124,24 +122,6 @@ export async function Footer() {
           </div>
         </div>
 
-        {/* İletişim */}
-        <div className="space-y-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">İletişim</p>
-          <div className="space-y-4 text-sm text-white/60">
-            <p className="flex min-w-0 items-start gap-3 leading-7">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-accent)]" />
-              <span className="break-words min-w-0">İstanbul merkezli editoryal altyapı</span>
-            </p>
-            <p className="flex min-w-0 items-start gap-3 leading-7">
-              <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-accent)]" />
-              <span className="break-all min-w-0">info@bilisselrehber.com</span>
-            </p>
-            <p className="flex min-w-0 items-start gap-3 leading-7">
-              <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-accent)]" />
-              <span className="min-w-0">+90 212 000 00 00</span>
-            </p>
-          </div>
-        </div>
         </div>
       </Container>
 

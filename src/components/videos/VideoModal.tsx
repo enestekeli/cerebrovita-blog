@@ -65,27 +65,19 @@ export function VideoModal({ video, onClose }: VideoModalProps) {
           />
         </div>
 
-        {/* Bilgi Alanı - Mobilde daha az yer kaplasın */}
-        <div className="custom-scrollbar h-auto md:max-h-[30%] overflow-y-auto border-t border-[var(--color-border)] bg-[var(--color-bg)] p-4 md:p-6">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6 items-start">
-            <div className="md:col-span-3">
-              <h4 className="text-[9px] md:text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--color-accent-dark)] mb-1 md:mb-2">Eğitim Detayı</h4>
-              <p className="text-xs md:text-sm text-gray-600 leading-relaxed line-clamp-4 md:line-clamp-none">
-                {video.description || "Video içeriği hakkında detaylı bilgi bulunmuyor."}
-              </p>
+        {/* Bilgi Alanı Yerine Bülten Banner'ı */}
+        <div className="border-t border-[var(--color-border)] bg-[var(--color-bg-soft)] p-4 md:p-6 shrink-0">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+            <div>
+              <h4 className="text-sm md:text-base font-bold text-[var(--color-primary)]">Haftalık Medikal Bültenimize Katılın</h4>
+              <p className="text-[10px] md:text-xs text-[var(--color-text-muted)] mt-1">En güncel bilimsel içerikleri ve canlı yayın duyurularını kaçırmayın.</p>
             </div>
-            <div className="md:col-span-1 md:border-l md:border-[var(--color-border)] md:pl-6 pt-2 md:pt-0">
-              <h4 className="text-[9px] md:text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--color-text-muted)] mb-1 md:mb-2">Eğitmen</h4>
-              <div className="flex items-center gap-3">
-                <div className="h-8 w-8 md:h-10 md:w-10 shrink-0 rounded-full bg-[var(--color-accent)] flex items-center justify-center text-white text-xs md:text-sm font-bold">
-                  {video.speaker?.charAt(0) || "U"}
-                </div>
-                <div className="overflow-hidden">
-                  <div className="text-xs md:text-sm font-bold text-[var(--color-text)] truncate">{video.speaker || "Uzman"}</div>
-                  <div className="text-[9px] md:text-[10px] text-[var(--color-text-muted)] font-medium">Panelist</div>
-                </div>
-              </div>
-            </div>
+            <a 
+              href="/bulten" 
+              className="inline-flex h-10 items-center px-6 rounded-full bg-[var(--color-accent)] text-xs font-bold text-black transition hover:scale-105 active:scale-95"
+            >
+              Şimdi Katıl
+            </a>
           </div>
         </div>
       </div>

@@ -46,6 +46,11 @@ export function VideoCard({ video, onClick, userRole }: VideoCardProps) {
               {video.category}
             </span>
           ) : null}
+          <span className="w-fit rounded-full bg-black/40 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white backdrop-blur-md border border-white/5">
+            {video.broadcastDate
+              ? format(new Date(video.broadcastDate), "d MMM yyyy", { locale: tr })
+              : "Yeni"}
+          </span>
           {isAdmin ? (
             <span className="w-fit rounded-full border border-black/5 bg-[var(--color-accent)] px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-black shadow-lg">
               {video.views || 0} İzlenme
@@ -54,16 +59,9 @@ export function VideoCard({ video, onClick, userRole }: VideoCardProps) {
         </div>
       </div>
 
-      {/* Content Section */}
       <div className="p-6">
         <div className="mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-[var(--color-accent-dark)]">
           <span>{video.speaker || "Uzman Konuşmacı"}</span>
-          <span className="h-1 w-1 rounded-full bg-[var(--color-border)]" />
-          <span className="text-[var(--color-text-muted)] font-medium">
-            {video.broadcastDate
-              ? format(new Date(video.broadcastDate), "d MMM yyyy", { locale: tr })
-              : "Yeni"}
-          </span>
         </div>
 
         <h3 className="font-display line-clamp-2 text-xl font-bold leading-snug text-[var(--color-text)] transition-colors group-hover:text-[var(--color-accent-dark)]">

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description: "Doktor üyelerine özel video arşivi ve canlı yayın kayıtları.",
   alternates: { canonical: "/videolar" },
   openGraph: {
-    title: "Canlı Yayın Arşivi | Cerebrovita",
+    title: "Canlı Yayın Arşivi | Bilişsel Rehber",
     description: "Doktor üyelerine özel video arşivi ve canlı yayın kayıtları.",
     url: absoluteUrl("/videolar"),
     type: "website",

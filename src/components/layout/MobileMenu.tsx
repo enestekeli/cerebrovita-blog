@@ -28,8 +28,6 @@ type MobileMenuProps = {
 const primaryLinks = [
   { href: "/blog", label: "Blog" },
   { href: "/videolar", label: "Canlı Yayınlar" },
-  { href: "/hakkimizda", label: "Hakkımızda" },
-  { href: "/iletisim", label: "İletişim" },
 ];
 
 export function MobileMenu({ categories, sessionUser, latestBulletin }: MobileMenuProps) {
@@ -72,18 +70,15 @@ export function MobileMenu({ categories, sessionUser, latestBulletin }: MobileMe
         <div className="flex items-center justify-between border-b border-[var(--color-border)] p-5 shrink-0">
           <Link
             aria-label="Bilişsel Rehber ana sayfa"
-            className="block"
+            className="block overflow-visible"
             href="/"
             onClick={() => setOpen(false)}
           >
-            <Image
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
               alt="Bilişsel Rehber"
               src="/logo.png"
-              width={320}
-              height={80}
-              className="h-16 w-auto object-contain"
-              priority
-              unoptimized
+              className="h-16 w-auto object-contain scale-125 origin-left"
             />
           </Link>
           <button
