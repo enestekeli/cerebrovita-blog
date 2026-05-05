@@ -79,8 +79,7 @@ export function VideoModal({ video, onClose }: VideoModalProps) {
             </a>
           </div>
         </div>
-      </div>
-    </div>,
+      </div>,
     document.body
   );
 }
