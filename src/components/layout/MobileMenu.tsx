@@ -74,14 +74,14 @@ export function MobileMenu({ categories, sessionUser }: MobileMenuProps) {
         <aside
           aria-hidden={!open}
           className={cn(
-            "absolute right-0 top-0 h-full w-full max-w-sm translate-x-full overflow-y-auto bg-[var(--color-bg)] px-6 py-6 shadow-2xl transition-[transform,visibility] duration-300 invisible",
+            "absolute right-0 top-0 h-[100dvh] w-full max-w-sm translate-x-full overflow-y-auto bg-[var(--color-bg)] px-6 py-6 shadow-2xl transition-[transform,visibility] duration-300 invisible flex flex-col",
             open && "translate-x-0 visible",
           )}
         >
-        <div className="mb-8 flex items-center justify-between">
+        <div className="mb-8 flex items-center justify-between shrink-0">
           <Link
             aria-label="Bilişsel Rehber ana sayfa"
-            className="relative block h-10 w-[190px]"
+            className="relative block h-12 w-[240px]"
             href="/"
             onClick={() => setOpen(false)}
           >
@@ -89,7 +89,7 @@ export function MobileMenu({ categories, sessionUser }: MobileMenuProps) {
               alt="Bilişsel Rehber"
               className="object-contain object-left"
               fill
-              sizes="190px"
+              sizes="240px"
               src="/logo.png"
             />
           </Link>
