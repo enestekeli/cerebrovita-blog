@@ -52,14 +52,14 @@ export function CategoryStrip({
               >
                 {/* Left Side: Category Title */}
                 <div className="mb-4 w-full shrink-0 pr-8 md:mb-0 md:w-1/3 lg:w-2/5">
-                  <h3 className="font-display text-3xl font-black tracking-tight text-slate-300 md:text-4xl lg:text-5xl">
+                  <h3 className="font-display text-3xl font-black tracking-tight text-slate-900 md:text-4xl lg:text-5xl">
                     {category.name}
                   </h3>
                 </div>
                 
                 {/* Right Side: Coming Soon Message */}
                 <div className="flex w-full items-center justify-between pr-4 md:w-2/3 lg:w-3/5">
-                  <p className="text-2xl font-black uppercase tracking-[0.2em] text-[var(--color-accent)] opacity-50 md:text-3xl lg:text-4xl">
+                  <p className="text-4xl font-black uppercase tracking-[0.3em] text-[var(--color-accent)] md:text-5xl lg:text-6xl">
                     YAKINDA
                   </p>
                   
