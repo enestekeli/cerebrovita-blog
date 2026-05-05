@@ -79,9 +79,9 @@ export function MobileMenu({ categories, sessionUser, latestBulletin }: MobileMe
             <Image
               alt="Bilişsel Rehber"
               src="/logo.png"
-              width={280}
-              height={60}
-              className="h-14 w-auto object-contain"
+              width={320}
+              height={80}
+              className="h-16 w-auto object-contain"
               priority
               unoptimized
             />
