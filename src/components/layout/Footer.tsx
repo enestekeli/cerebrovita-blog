@@ -57,34 +57,33 @@ export async function Footer() {
           </div>
           <NewsletterForm />
         </div>
-
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-        {/* Marka */}
-        <div className="space-y-5">
-          <Link href="/" aria-label="Bilişsel Rehber Ana Sayfa" className="relative block h-7 w-[140px]">
-            <Image
-              alt="Bilişsel Rehber"
-              className="object-contain object-left brightness-0 invert"
-              fill
-              sizes="140px"
-              src="/logo.png"
-            />
-          </Link>
-          {/* Sosyal medya */}
-          <div className="flex items-center gap-3">
-            {socialLinks.map((s) => (
-              <a
-                key={s.label}
-                aria-label={s.label}
-                className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-white/60 transition hover:bg-[var(--color-accent)] hover:text-white"
-                href={s.href.replace("cerebrovita", "bilisselrehber")}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                {s.icon}
-              </a>
-            ))}
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Marka */}
+          <div className="space-y-5">
+            <Link href="/" aria-label="Bilişsel Rehber Ana Sayfa" className="relative block h-7 w-[140px]">
+              <Image
+                alt="Bilişsel Rehber"
+                className="object-contain object-left brightness-0 invert"
+                fill
+                sizes="140px"
+                src="/logo.png"
+              />
+            </Link>
+            {/* Sosyal medya */}
+            <div className="flex items-center gap-3">
+              {socialLinks.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-[var(--color-accent)]"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {s.icon}
+                </a>
+              ))}
+            </div>
           </div>
-        </div>
 
         {/* Hızlı Linkler */}
         <div className="space-y-4">
