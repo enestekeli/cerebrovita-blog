@@ -6,14 +6,16 @@ const sender = env.resendFromEmail ?? "Bilişsel Rehber <onboarding@resend.dev>"
 const resend = env.resendApiKey ? new Resend(env.resendApiKey) : null;
 
 async function deliverEmail(subject: string, html: string, to: string) {
+  console.log(`[Mail Attempt] Sending email to: ${to}, Subject: ${subject}`);
+  
   if (!resend) {
     if (env.isStrictProduction) {
       throw new Error("[Mail Error] Resend is not configured in production.");
     }
-    console.warn(`[Mail Disabled - Dev Mode]
+    console.warn(`[Mail Disabled - Dev Mode] Terminale bak kanka, mail buraya düşüyor:
 Subject: ${subject}
 To: ${to}
-Content: ${html.substring(0, 100)}...`);
+Content: ${html.substring(0, 200)}...`);
     return;
   }
 
@@ -26,12 +28,12 @@ Content: ${html.substring(0, 100)}...`);
     });
 
     if (error) {
-      console.error("[Mail Error] Resend API Error:", error);
+      console.error("[Mail Error] Resend API hatası verdi kanka! Detay:", JSON.stringify(error, null, 2));
       return;
     }
-    console.log("[Mail Success] Email sent successfully:", data?.id);
+    console.log("[Mail Success] Mail başarıyla gönderildi, Resend ID:", data?.id);
   } catch (err) {
-    console.error("[Mail Error] Unexpected Error:", err);
+    console.error("[Mail Error] Beklenmedik bir hata oluştu kanka:", err);
   }
 }
 
