@@ -53,7 +53,7 @@ export async function Footer() {
         {/* Newsletter Banner */}
         <div className="mb-14 grid gap-6 rounded-2xl border border-[var(--color-accent)]/20 bg-[var(--color-accent)]/10 p-8 md:flex md:items-center md:justify-between md:p-12">
           <div className="max-w-xl">
-            <h3 className="mb-2 font-display text-2xl font-bold text-white">Haftalık Medikal Bültenimize Katılın</h3>
+            <h3 className="mb-2 font-display text-2xl font-bold text-white">Aylık Bültene Abone Ol</h3>
           </div>
           <NewsletterForm />
         </div>
@@ -64,8 +64,8 @@ export async function Footer() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 alt="Bilişsel Rehber"
-                className="h-40 w-auto object-contain brightness-0 invert"
-                src="/logo.png"
+                className="h-20 w-auto object-contain brightness-0 invert"
+                src="/bilisselrehberlogo1.png"
               />
             </Link>
             {/* Sosyal medya */}

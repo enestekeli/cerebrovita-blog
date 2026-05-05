@@ -77,8 +77,8 @@ export function MobileMenu({ categories, sessionUser, latestBulletin }: MobileMe
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               alt="Bilişsel Rehber"
-              src="/logo.png"
-              className="h-16 w-auto object-contain scale-125 origin-left"
+              src="/bilisselrehberlogo1.png"
+              className="h-12 w-auto object-contain"
             />
           </Link>
           <button
@@ -155,21 +155,9 @@ export function MobileMenu({ categories, sessionUser, latestBulletin }: MobileMe
 
           <div className="pt-6 border-t border-[var(--color-border)]">
             <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--color-text-muted)]">Kategoriler</p>
-            <div className="grid grid-cols-1 gap-2">
-              {categories.map((category) => (
-                <Link
-                  key={category.id}
-                  href={`/kategori/${category.slug}`}
-                  onClick={() => setOpen(false)}
-                  className="flex items-center gap-3 rounded-xl border border-[var(--color-border)] p-3 text-xs font-bold transition hover:border-[var(--color-accent)]"
-                >
-                  <span
-                    className="h-2.5 w-2.5 shrink-0 rounded-full"
-                    style={{ backgroundColor: category.color }}
-                  />
-                  {category.name}
-                </Link>
-              ))}
+            <div className="rounded-2xl border border-dashed border-[var(--color-border)] bg-[var(--color-bg-soft)] p-6 text-center">
+              <p className="text-xs font-bold text-[var(--color-primary)]">Çok Yakında</p>
+              <p className="mt-1 text-[10px] text-[var(--color-text-muted)]">Yeni kategoriler ekleniyor.</p>
             </div>
           </div>
         </div>
