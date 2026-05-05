@@ -24,11 +24,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
     default: siteConfig.title,
-    template: "%s | Cerebrovita",
+    template: "%s | Bilişsel Rehber",
   },
   description: siteConfig.description,
   keywords: ["sağlık", "nöroloji", "beslenme", "doktor", "canlı yayın", "bağışıklık"],
-  authors: [{ name: "Cerebrovita Team" }],
+  authors: [{ name: "Bilişsel Rehber Ekibi" }],
   alternates: {
     canonical: "/",
   },
@@ -62,7 +62,7 @@ export default function RootLayout({
     url: absoluteUrl("/"),
     email: siteConfig.email,
     telephone: siteConfig.phone,
-    logo: absoluteUrl("/image_540.webp"),
+    logo: absoluteUrl("/logo.png"),
   };
 
   const websiteSchema = {

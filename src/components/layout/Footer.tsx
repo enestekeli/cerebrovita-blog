@@ -58,16 +58,15 @@ export async function Footer() {
           <NewsletterForm />
         </div>
 
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-        {/* Marka */}
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-        {/* Marka */}
         <div className="space-y-5">
-          <Link href="/" aria-label="Cerebrovita Ana Sayfa" className="relative block h-7 w-[140px]">
+          <Link href="/" aria-label="Bilişsel Rehber Ana Sayfa" className="relative block h-7 w-[140px]">
             <Image
-              alt="Cerebrovita"
+              alt="Bilişsel Rehber"
               className="object-contain object-left brightness-0 invert"
               fill
               sizes="140px"
-              src="/image_540.webp"
+              src="/logo.png"
             />
           </Link>
           {/* Sosyal medya */}
@@ -77,7 +76,7 @@ export async function Footer() {
                 key={s.label}
                 aria-label={s.label}
                 className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-white/60 transition hover:bg-[var(--color-accent)] hover:text-white"
-                href={s.href}
+                href={s.href.replace("cerebrovita", "bilisselrehber")}
                 rel="noopener noreferrer"
                 target="_blank"
               >
@@ -136,7 +135,7 @@ export async function Footer() {
             </p>
             <p className="flex min-w-0 items-start gap-3 leading-7">
               <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-accent)]" />
-              <span className="break-all min-w-0">info@cerebrovita.com</span>
+              <span className="break-all min-w-0">info@bilisselrehber.com</span>
             </p>
             <p className="flex min-w-0 items-start gap-3 leading-7">
               <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-accent)]" />
@@ -149,7 +148,7 @@ export async function Footer() {
 
       <div className="border-t border-white/10">
         <Container className="flex flex-col gap-3 py-5 text-sm text-white/40 md:flex-row md:items-center md:justify-between">
-          <p>© 2026 Cerebrovita Blog. Tüm hakları saklıdır.</p>
+          <p>© 2026 Bilişsel Rehber. Tüm hakları saklıdır.</p>
           <div className="flex gap-5">
             <Link className="transition hover:text-white/70" href="#">Gizlilik</Link>
             <Link className="transition hover:text-white/70" href="#">Kullanım Koşulları</Link>

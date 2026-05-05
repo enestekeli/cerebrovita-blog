@@ -10,11 +10,11 @@ export function absoluteUrl(path = "/") {
 }
 
 export const siteConfig = {
-  name: "Cerebrovita",
-  title: "Cerebrovita | Saglik Profesyonelleri ve Bilincli Gelecek",
+  name: "Bilişsel Rehber",
+  title: "Bilişsel Rehber | Sağlık Profesyonelleri ve Bilinçli Gelecek",
   description:
-    "Noroloji, beslenme ve bagisiklik odakli bilimsel blog ve doktorlara ozel canli yayin arsivi.",
+    "Nöroloji, beslenme ve bağışıklık odaklı bilimsel blog ve doktorlara özel canlı yayın arşivi.",
   locale: "tr_TR",
-  email: "info@cerebrovita.com",
+  email: "info@bilisselrehber.com",
   phone: "+90 212 000 00 00",
 };

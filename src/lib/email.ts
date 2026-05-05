@@ -2,7 +2,7 @@ import { Resend } from "resend";
 import { env } from "@/lib/env";
 import { escapeHtml } from "@/lib/utils";
 
-const sender = env.resendFromEmail ?? "Cerebrovita <onboarding@resend.dev>";
+const sender = env.resendFromEmail ?? "Bilişsel Rehber <onboarding@resend.dev>";
 const resend = env.resendApiKey ? new Resend(env.resendApiKey) : null;
 
 async function deliverEmail(subject: string, html: string, to: string) {
@@ -32,11 +32,11 @@ export async function sendVerificationEmail(params: {
   const verificationUrl = escapeHtml(params.verificationUrl);
 
   await deliverEmail(
-    "Cerebrovita hesabınızı doğrulayın",
+    "Bilişsel Rehber hesabınızı doğrulayın",
     `
       <div style="font-family:Arial,sans-serif;line-height:1.6;color:#1f2937">
         <h2 style="margin-bottom:12px">Merhaba ${name},</h2>
-        <p>Cerebrovita hesabınızı aktif etmek için aşağıdaki bağlantıya tıklayın:</p>
+        <p>Bilişsel Rehber hesabınızı aktif etmek için aşağıdaki bağlantıya tıklayın:</p>
         <p><a href="${verificationUrl}">${verificationUrl}</a></p>
         <p>Bu bağlantı 24 saat boyunca geçerlidir.</p>
       </div>
@@ -68,22 +68,22 @@ export async function sendContactEmail(params: {
         <p style="white-space:pre-wrap">${message}</p>
       </div>
     `,
-    env.resendFromEmail ?? "info@cerebrovita.com",
+    env.resendFromEmail ?? "info@bilisselrehber.com",
   );
 }
 
 export async function sendNewsletterConfirmationEmail(email: string) {
-  const adminEmail = env.resendFromEmail ?? "info@cerebrovita.com";
+  const adminEmail = env.resendFromEmail ?? "info@bilisselrehber.com";
   const escapedEmail = escapeHtml(email);
 
   await Promise.all([
     deliverEmail(
-      "Cerebrovita bültenine hoş geldiniz!",
+      "Bilişsel Rehber bültenine hoş geldiniz!",
       `
         <div style="font-family:Arial,sans-serif;line-height:1.6;color:#1f2937">
           <h2 style="margin-bottom:12px">Bültenimize kaydoldunuz!</h2>
           <p>Merhaba,</p>
-          <p>Cerebrovita bültenine başarıyla kayıt oldunuz. Beyin sağlığı, beslenme ve yaşam kalitesi üzerine bilimsel içerikleri doğrudan e-posta kutunuzda bulacaksınız.</p>
+          <p>Bilişsel Rehber bültenine başarıyla kayıt oldunuz. Beyin sağlığı, beslenme ve yaşam kalitesi üzerine bilimsel içerikleri doğrudan e-posta kutunuzda bulacaksınız.</p>
           <p style="margin-top:24px;font-size:12px;color:#6b7280">Abonelikten çıkmak istiyorsanız bu e-postayı yanıtlayabilirsiniz.</p>
         </div>
       `,
@@ -110,7 +110,7 @@ export async function sendPasswordResetEmail(params: {
   const resetUrl = escapeHtml(params.resetUrl);
 
   await deliverEmail(
-    "Cerebrovita şifre sıfırlama bağlantınız",
+    "Bilişsel Rehber şifre sıfırlama bağlantınız",
     `
       <div style="font-family:Arial,sans-serif;line-height:1.6;color:#1f2937">
         <h2 style="margin-bottom:12px">Merhaba ${name},</h2>
