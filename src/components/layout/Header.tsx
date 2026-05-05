@@ -35,15 +35,15 @@ export async function Header() {
       <Container className="flex h-20 items-center justify-between gap-6">
         <Link
           aria-label="Bilişsel Rehber ana sayfa"
-          className="flex items-center shrink-0"
+          className="relative flex h-16 w-[280px] shrink-0 items-center"
           href="/"
         >
           <Image
             alt="Bilişsel Rehber"
             src="/logo.png"
             width={280}
-            height={60}
-            className="h-14 w-auto object-contain"
+            height={64}
+            className="h-12 w-auto object-contain"
             priority
           />
         </Link>
@@ -121,15 +121,21 @@ export async function Header() {
           )}
         </div>
 
-        <MobileMenu
-          categories={categories.map((category) => ({
-            id: category.id,
-            name: category.name,
-            slug: category.slug,
-            color: category.color,
-          }))}
-          sessionUser={sessionUser}
-        />
+        <div className="flex items-center gap-3 md:hidden">
+          {latestBulletin && sessionUser?.isApproved && (
+            <HeaderBulletinTrigger bulletin={latestBulletin} />
+          )}
+          <MobileMenu
+            categories={categories.map((category) => ({
+              id: category.id,
+              name: category.name,
+              slug: category.slug,
+              color: category.color,
+            }))}
+            latestBulletin={latestBulletin}
+            sessionUser={sessionUser}
+          />
+        </div>
       </Container>
       
       {sessionUser && !sessionUser.isApproved && (

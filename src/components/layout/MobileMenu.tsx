@@ -8,6 +8,7 @@ import { signOut } from "next-auth/react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { createPortal } from "react-dom";
+import { HeaderBulletinTrigger } from "./HeaderBulletinTrigger";
 
 type MobileMenuProps = {
   categories: {
@@ -21,6 +22,7 @@ type MobileMenuProps = {
     role: Role;
     isApproved: boolean;
   } | null;
+  latestBulletin: any; // Bülten verisi
 };
 
 const primaryLinks = [
@@ -92,6 +94,13 @@ export function MobileMenu({ categories, sessionUser }: MobileMenuProps) {
         </div>
 
         <div className="flex-1 overflow-y-auto custom-scrollbar p-6">
+          {latestBulletin && sessionUser?.isApproved && (
+            <div className="mb-6">
+              <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--color-accent)]">Aylık Bülten</p>
+              <HeaderBulletinTrigger bulletin={latestBulletin} />
+            </div>
+          )}
+
           {sessionUser ? (
             <div className="mb-8 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-soft)] p-5">
               <p className="text-base font-bold text-[var(--color-primary)]">{sessionUser.name}</p>
