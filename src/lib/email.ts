@@ -6,7 +6,12 @@ const sender = env.resendFromEmail ?? "Bilissel Rehber <onboarding@resend.dev>";
 const resend = env.resendApiKey ? new Resend(env.resendApiKey) : null;
 
 async function deliverEmail(subject: string, html: string, to: string) {
-  console.log(`[Mail Attempt] Sending email to: ${to}, Subject: ${subject}, From: ${sender}`);
+  const apiKeyStatus = env.resendApiKey ? `Yüklü (${env.resendApiKey.substring(0, 5)}...)` : "Eksik!";
+  const fromStatus = env.resendFromEmail ? env.resendFromEmail : "Eksik (Varsayılan onboarding kullanılacak)";
+  
+  console.log(`[Mail Debug] API Key: ${apiKeyStatus}`);
+  console.log(`[Mail Debug] From: ${fromStatus}`);
+  console.log(`[Mail Attempt] Sending email to: ${to}, Subject: ${subject}`);
   
   if (!resend) {
     if (env.isStrictProduction) {

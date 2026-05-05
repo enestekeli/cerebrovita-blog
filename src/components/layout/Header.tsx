@@ -32,17 +32,17 @@ export async function Header() {
 
   return (
     <header className="sticky top-0 z-[100] border-b border-black/5 bg-[var(--color-bg)]/80 backdrop-blur-xl">
-      <Container className="relative flex h-24 items-center justify-between gap-4">
+      <Container className="relative flex h-28 items-center justify-between gap-4">
         <Link
           aria-label="Bilişsel Rehber ana sayfa"
-          className="flex h-24 items-center shrink-0 overflow-visible md:min-w-[450px]"
+          className="flex h-28 items-center shrink-0 overflow-visible"
           href="/"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             alt="Bilişsel Rehber"
             src="/logo.png"
-            className="h-12 md:h-18 w-auto object-contain"
+            className="h-[70px] md:h-[120px] w-auto object-contain"
           />
         </Link>
 
