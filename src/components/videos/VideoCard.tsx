@@ -46,11 +46,6 @@ export function VideoCard({ video, onClick, userRole }: VideoCardProps) {
               {video.category}
             </span>
           ) : null}
-          <span className="w-fit rounded-full bg-black/40 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white backdrop-blur-md border border-white/5">
-            {video.broadcastDate
-              ? format(new Date(video.broadcastDate), "d MMM yyyy", { locale: tr })
-              : "Yeni"}
-          </span>
           {isAdmin ? (
             <span className="w-fit rounded-full border border-black/5 bg-[var(--color-accent)] px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-black shadow-lg">
               {video.views || 0} İzlenme
@@ -68,9 +63,16 @@ export function VideoCard({ video, onClick, userRole }: VideoCardProps) {
           {video.title}
         </h3>
 
-        {/* Hemen İzle Çubuğu - Artık her zaman görünür */}
+        {/* Hemen İzle Çubuğu */}
         <div className="mt-6 flex items-center justify-between border-t border-[var(--color-border)] pt-4 transition-all duration-500">
-           <span className="text-xs font-bold uppercase tracking-tighter text-[var(--color-accent-dark)]">Hemen İzle</span>
+           <div className="flex flex-col">
+             <span className="text-[10px] font-bold text-[var(--color-text-muted)] uppercase tracking-wider">
+               {video.broadcastDate
+                 ? format(new Date(video.broadcastDate), "d MMM yyyy", { locale: tr })
+                 : "Yeni Yayın"}
+             </span>
+             <span className="text-xs font-black uppercase tracking-tighter text-[var(--color-accent-dark)]">Hemen İzle</span>
+           </div>
            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-accent)] text-black transition-all group-hover:scale-110">
              <Play className="h-3 w-3 fill-current ml-0.5" />
            </div>
