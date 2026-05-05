@@ -126,7 +126,7 @@ export function EditorialGrid({
                     <div className="w-full shrink-0 lg:w-32">
                       <span
                         className="inline-flex text-[11px] font-bold uppercase tracking-[0.2em] transition-colors"
-                        style={{ color: isActive ? post.category?.color || 'var(--color-accent)' : 'var(--color-text-muted)' }}
+                        style={{ color: isActive ? post.category?.color || 'var(--color-accent)' : 'var(--color-accent-dark)' }}
                       >
                         {post.category?.name || "Genel"}
                       </span>
@@ -136,7 +136,7 @@ export function EditorialGrid({
                     <h3
                       className={cn(
                         "font-display flex-1 text-xl font-bold leading-snug tracking-tight transition-all duration-300 md:text-2xl lg:text-3xl",
-                        isActive ? "text-[var(--color-primary)] lg:translate-x-2" : "text-[var(--color-text-muted)] group-hover:text-[var(--color-primary)]"
+                        isActive ? "text-[var(--color-primary)] lg:translate-x-2" : "text-[var(--color-primary)] lg:text-[var(--color-text-muted)] group-hover:text-[var(--color-primary)]"
                       )}
                     >
                       {post.title}

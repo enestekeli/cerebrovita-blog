@@ -56,7 +56,7 @@ export function MobileMenu({ categories, sessionUser }: MobileMenuProps) {
 
       <div
         className={cn(
-          "pointer-events-none fixed inset-0 z-50 overflow-hidden md:hidden",
+          "pointer-events-none fixed inset-0 z-[100] overflow-hidden md:hidden",
           open && "pointer-events-auto",
         )}
       >
@@ -80,17 +80,17 @@ export function MobileMenu({ categories, sessionUser }: MobileMenuProps) {
         >
         <div className="mb-8 flex items-center justify-between">
           <Link
-            aria-label="Cerebrovita ana sayfa"
+            aria-label="Bilişsel Rehber ana sayfa"
             className="relative block h-10 w-[190px]"
             href="/"
             onClick={() => setOpen(false)}
           >
             <Image
-              alt="Cerebrovita"
+              alt="Bilişsel Rehber"
               className="object-contain object-left"
               fill
               sizes="190px"
-              src="/image_540.webp"
+              src="/logo.png"
             />
           </Link>
           <button

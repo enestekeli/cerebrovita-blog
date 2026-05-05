@@ -32,7 +32,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
   if (slides.length === 0) return null;
 
   return (
-    <section className="section-spacing pt-8">
+    <section className="section-spacing pt-4 md:pt-8">
       <div
         className="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-primary)] shadow-[0_8px_30px_rgba(15,23,42,0.08)]"
         ref={emblaRef}
@@ -40,7 +40,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
         <div className="flex">
           {slides.map((slide, slideIndex) => (
             <div key={slide.id} className="relative min-w-0 flex-[0_0_100%]">
-              <div className="relative min-h-[460px] overflow-hidden lg:min-h-[540px]">
+              <div className="relative min-h-[400px] overflow-hidden md:min-h-[460px] lg:min-h-[540px]">
                 <Image
                   alt={slide.title}
                   className="animate-ken-burns object-cover"
@@ -55,13 +55,13 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
 
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute right-8 top-1/2 -translate-y-1/2 font-display text-[140px] font-black leading-none text-white/[0.03] select-none lg:text-[200px]"
+                  className="pointer-events-none absolute right-8 top-1/2 -translate-y-1/2 font-display text-[140px] font-black leading-none text-white/[0.03] select-none hidden lg:block lg:text-[200px]"
                 >
                   {String(slideIndex + 1).padStart(2, "0")}
                 </div>
 
                 {/* Animated text content */}
-                <div className="relative z-10 flex h-full min-h-[460px] flex-col justify-end p-8 text-white md:p-12 lg:min-h-[540px]">
+                <div className="relative z-10 flex h-full min-h-[400px] flex-col justify-end p-6 md:p-12 lg:min-h-[540px]">
                   <AnimatePresence mode="wait">
                     {selectedIndex === slideIndex && (
                       <motion.div
