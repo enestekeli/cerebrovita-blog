@@ -67,10 +67,9 @@ export function VideoModal({ video, onClose }: VideoModalProps) {
 
         {/* Bilgi Alanı Yerine Bülten Banner'ı */}
         <div className="border-t border-[var(--color-border)] bg-[var(--color-bg-soft)] p-4 md:p-6 shrink-0">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <div>
-              <h4 className="text-sm md:text-base font-bold text-[var(--color-primary)]">Haftalık Medikal Bültenimize Katılın</h4>
-              <p className="text-[10px] md:text-xs text-[var(--color-text-muted)] mt-1">En güncel bilimsel içerikleri ve canlı yayın duyurularını kaçırmayın.</p>
+            <div className="flex flex-col items-center justify-center p-8 text-center">
+              <h3 className="mb-2 text-xl font-bold text-white">Aylık Bültenimize Katılın</h3>
+              <p className="mb-6 text-sm text-white/70">Yeni yayınlardan ve medikal içeriklerden ilk siz haberdar olun.</p>
             </div>
             <a 
               href="/bulten" 

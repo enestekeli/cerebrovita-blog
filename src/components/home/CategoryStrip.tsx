@@ -47,28 +47,27 @@ export function CategoryStrip({
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.5, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
             >
-              <Link
-                href={`/kategori/${category.slug}`}
-                className="group flex flex-col justify-between border-b border-[var(--color-border)] py-10 transition-all duration-500 hover:bg-[var(--color-bg)]/30 md:flex-row md:items-center md:py-12 lg:py-14"
+              <div
+                className="group flex flex-col justify-between border-b border-[var(--color-border)] py-10 transition-all duration-500 md:flex-row md:items-center md:py-12 lg:py-14"
               >
                 {/* Left Side: Category Title */}
                 <div className="mb-4 w-full shrink-0 pr-8 md:mb-0 md:w-1/3 lg:w-2/5">
-                  <h3 className="font-display text-3xl font-black tracking-tight text-slate-900 transition-colors duration-500 group-hover:text-[var(--color-accent)] md:text-4xl lg:text-5xl">
+                  <h3 className="font-display text-3xl font-black tracking-tight text-slate-300 md:text-4xl lg:text-5xl">
                     {category.name}
                   </h3>
                 </div>
                 
-                {/* Right Side: Description and Icon */}
+                {/* Right Side: Coming Soon Message */}
                 <div className="flex w-full items-center justify-between pr-4 md:w-2/3 lg:w-3/5">
-                  <p className="max-w-xl text-base font-medium leading-relaxed text-slate-500 transition-colors duration-500 group-hover:text-slate-800 md:text-lg">
-                    {category.description || `${category.name} alanındaki en güncel araştırmaları, yenilikçi yaklaşımları ve uzman analizlerini keşfedin.`}
+                  <p className="text-2xl font-black uppercase tracking-[0.2em] text-[var(--color-accent)] opacity-50 md:text-3xl lg:text-4xl">
+                    YAKINDA
                   </p>
                   
-                  <div className="ml-6 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--color-bg)] text-slate-400 transition-all duration-500 group-hover:bg-slate-900 group-hover:text-white md:ml-10">
-                    <ArrowUpRight className="h-5 w-5 transition-transform duration-500 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={2} />
+                  <div className="ml-6 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-slate-50 text-slate-200 md:ml-10">
+                    <ArrowUpRight className="h-5 w-5" strokeWidth={2} />
                   </div>
                 </div>
-              </Link>
+              </div>
             </motion.div>
           ))}
         </div>

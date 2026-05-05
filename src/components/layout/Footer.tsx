@@ -64,7 +64,7 @@ export async function Footer() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 alt="Bilişsel Rehber"
-                className="h-32 w-auto object-contain brightness-0 invert"
+                className="h-40 w-auto object-contain brightness-0 invert"
                 src="/logo.png"
               />
             </Link>
@@ -120,6 +120,21 @@ export async function Footer() {
               : <p className="text-white/40">Kategoriler yükleniyor…</p>}
           </div>
         </div>
+
+          {/* Bülten */}
+          <div className="space-y-6">
+            <h4 className="text-sm font-bold uppercase tracking-widest text-white">Aylık Bülten</h4>
+            <p className="text-sm leading-relaxed text-gray-400">
+              Aylık Medikal Bültenimize Katılın. En güncel içerikleri e-postanıza gönderelim.
+            </p>
+            <Link 
+              href="/bulten"
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--color-accent)] px-6 py-3 text-xs font-bold text-black transition hover:bg-[var(--color-accent-dark)] shadow-lg shadow-[var(--color-accent)]/20"
+            >
+              Bültene Abone Ol
+              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-black/10">→</span>
+            </Link>
+          </div>
 
         </div>
       </Container>
