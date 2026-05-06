@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { getServerSession } from "next-auth";
 import { PlayCircle } from "lucide-react";
@@ -32,21 +31,21 @@ export async function Header() {
 
   return (
     <header className="sticky top-0 z-[100] border-b border-black/5 bg-[var(--color-bg)]/80 backdrop-blur-xl">
-      <Container className="relative flex h-20 items-center justify-between gap-4">
+      <Container className="relative flex h-16 items-center justify-between gap-4 md:h-20">
         <Link
           aria-label="Bilişsel Rehber ana sayfa"
-          className="flex h-20 items-center shrink-0"
+          className="flex h-16 items-center shrink-0 md:h-20"
           href="/"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             alt="Bilişsel Rehber"
             src="/logo.png"
-            className="h-[90px] md:h-[150px] w-auto object-contain transition-transform hover:scale-105"
+            className="h-[72px] w-auto object-contain transition-transform hover:scale-105 md:h-[96px]"
           />
         </Link>
 
-        <nav className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-10 md:flex">
+        <nav className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-10 lg:flex">
           <Link
             className="group relative inline-flex items-center gap-1.5 leading-none text-xs font-medium uppercase tracking-[0.16em] text-[var(--color-text-muted)] transition hover:text-[var(--color-primary)]"
             href="/blog"
@@ -65,7 +64,7 @@ export async function Header() {
           />
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           {sessionUser ? (
             <>
               {latestBulletin && sessionUser.isApproved && (
