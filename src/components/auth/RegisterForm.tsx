@@ -10,6 +10,7 @@ import { registerAction } from "@/lib/auth-actions";
 const specialtyOptions = [
   { label: "Nöroloji", value: "Nöroloji" },
   { label: "Psikiyatri", value: "Psikiyatri" },
+  { label: "Çocuk Ergen Psikiyatri", value: "Çocuk Ergen Psikiyatri" },
   { label: "Beslenme ve Diyetetik", value: "Beslenme ve Diyetetik" },
   { label: "Dahiliye", value: "Dahiliye" },
   { label: "Kardiyoloji", value: "Kardiyoloji" },

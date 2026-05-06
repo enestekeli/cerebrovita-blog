@@ -106,9 +106,6 @@ export async function Header() {
           </Link>
 
           <div className="flex items-center gap-3">
-            {latestBulletin && sessionUser?.isApproved && (
-              <HeaderBulletinTrigger bulletin={latestBulletin} />
-            )}
             <MobileMenu
               categories={categories.map((category) => ({
                 id: category.id,
