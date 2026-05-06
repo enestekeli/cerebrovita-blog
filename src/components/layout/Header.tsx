@@ -31,21 +31,21 @@ export async function Header() {
 
   return (
     <header className="sticky top-0 z-[100] border-b border-black/5 bg-[var(--color-bg)]/80 backdrop-blur-xl">
-      <Container className="relative flex h-16 items-center justify-between gap-4 md:h-20">
+      <Container className="relative flex h-20 items-center gap-4">
         <Link
           aria-label="Bilişsel Rehber ana sayfa"
-          className="flex h-16 items-center shrink-0 md:h-20"
+          className="flex h-20 shrink-0 items-center"
           href="/"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             alt="Bilişsel Rehber"
             src="/logo.png"
-            className="h-[72px] w-auto object-contain transition-transform hover:scale-105 md:h-[96px]"
+            className="h-[90px] w-auto object-contain transition-transform hover:scale-105 md:h-[150px]"
           />
         </Link>
 
-        <nav className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-10 lg:flex">
+        <nav className="hidden flex-1 items-center justify-center gap-10 lg:flex">
           <Link
             className="group relative inline-flex items-center gap-1.5 leading-none text-xs font-medium uppercase tracking-[0.16em] text-[var(--color-text-muted)] transition hover:text-[var(--color-primary)]"
             href="/blog"
@@ -64,33 +64,7 @@ export async function Header() {
           />
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
-          {sessionUser ? (
-            <>
-              {latestBulletin && sessionUser.isApproved && (
-                <HeaderBulletinTrigger bulletin={latestBulletin} />
-              )}
-              <UserMenu name={sessionUser.name} role={sessionUser.role} />
-            </>
-          ) : (
-            <>
-              <Link
-                className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--color-text-muted)] transition hover:text-[var(--color-primary)]"
-                href="/giris"
-              >
-                Giriş Yap
-              </Link>
-              <Link
-                className="rounded-full bg-[var(--color-accent)] px-6 py-2 text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-primary)] transition hover:bg-[var(--color-accent-dark)] shadow-lg shadow-[var(--color-accent)]/20"
-                href="/kayit"
-              >
-                Üye Ol
-              </Link>
-            </>
-          )}
-        </div>
-
-        <div className="flex items-center gap-6">
+        <div className="ml-auto flex items-center gap-3">
           <Link
             className="group relative flex items-center gap-2 leading-none text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-text-muted)] transition hover:text-[var(--color-primary)] md:text-[13px]"
             href="/videolar"
@@ -104,18 +78,42 @@ export async function Header() {
             <span className="absolute -bottom-2.5 left-1/2 h-[2px] w-0 -translate-x-1/2 rounded-full bg-[var(--color-accent)] transition-all duration-300 group-hover:w-full" />
           </Link>
 
-          <div className="flex items-center gap-3">
-            <MobileMenu
-              categories={categories.map((category) => ({
-                id: category.id,
-                name: category.name,
-                slug: category.slug,
-                color: category.color,
-              }))}
-              latestBulletin={latestBulletin}
-              sessionUser={sessionUser}
-            />
+          <div className="hidden items-center gap-3 lg:flex">
+            {sessionUser ? (
+              <>
+                {latestBulletin && sessionUser.isApproved && (
+                  <HeaderBulletinTrigger bulletin={latestBulletin} />
+                )}
+                <UserMenu name={sessionUser.name} role={sessionUser.role} />
+              </>
+            ) : (
+              <>
+                <Link
+                  className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--color-text-muted)] transition hover:text-[var(--color-primary)]"
+                  href="/giris"
+                >
+                  Giriş Yap
+                </Link>
+                <Link
+                  className="rounded-full bg-[var(--color-accent)] px-6 py-2 text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-primary)] transition hover:bg-[var(--color-accent-dark)] shadow-lg shadow-[var(--color-accent)]/20"
+                  href="/kayit"
+                >
+                  Üye Ol
+                </Link>
+              </>
+            )}
           </div>
+
+          <MobileMenu
+            categories={categories.map((category) => ({
+              id: category.id,
+              name: category.name,
+              slug: category.slug,
+              color: category.color,
+            }))}
+            latestBulletin={latestBulletin}
+            sessionUser={sessionUser}
+          />
         </div>
       </Container>
       
