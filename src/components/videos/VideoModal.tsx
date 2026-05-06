@@ -1,18 +1,20 @@
 "use client";
- 
+
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { X } from "lucide-react";
+import { CalendarDays, Tag, UserRound, X } from "lucide-react";
+import { format } from "date-fns";
+import { tr } from "date-fns/locale";
 import type { Video } from "@prisma/client";
- 
+
 interface VideoModalProps {
   video: Video | null;
   onClose: () => void;
 }
- 
+
 export function VideoModal({ video, onClose }: VideoModalProps) {
   const [mounted, setMounted] = useState(false);
- 
+
   useEffect(() => {
     setMounted(true);
     if (video) {
@@ -22,26 +24,22 @@ export function VideoModal({ video, onClose }: VideoModalProps) {
       document.body.style.overflow = "unset";
     };
   }, [video]);
- 
+
   if (!mounted || !video) return null;
- 
+
   return createPortal(
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 md:bg-black/80 md:p-4 md:backdrop-blur-md animate-in fade-in duration-300">
-      <div 
-        className="absolute inset-0 z-0" 
-        onClick={onClose} 
-      />
-      
-      <div className="relative z-10 flex h-full w-full md:h-[90vh] md:max-w-5xl flex-col overflow-hidden md:rounded-[24px] bg-[var(--color-bg)] shadow-2xl animate-in zoom-in-95 duration-300">
-        {/* Modal Header */}
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 animate-in fade-in duration-300 md:bg-black/80 md:p-4 md:backdrop-blur-md">
+      <div className="absolute inset-0 z-0" onClick={onClose} />
+
+      <div className="relative z-10 flex h-full w-full flex-col overflow-hidden bg-[var(--color-bg)] shadow-2xl animate-in zoom-in-95 duration-300 md:h-[90vh] md:max-w-5xl md:rounded-[24px]">
         <div className="flex items-center justify-between border-b border-[var(--color-border)] bg-[var(--color-bg-soft)] px-4 py-3 md:px-6 md:py-4">
           <div className="flex items-center gap-2 md:gap-3">
-             {video.category && (
-               <span className="rounded-full bg-[var(--color-accent)] px-2.5 py-0.5 text-[9px] md:text-[10px] font-bold uppercase tracking-widest text-black">
-                 {video.category}
-               </span>
-             )}
-             <h2 className="font-semibold text-[var(--color-primary)] text-sm md:text-base line-clamp-1">{video.title}</h2>
+            {video.category && (
+              <span className="rounded-full bg-[var(--color-accent)] px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-widest text-black md:text-[10px]">
+                {video.category}
+              </span>
+            )}
+            <h2 className="line-clamp-1 text-sm font-semibold text-[var(--color-primary)] md:text-base">{video.title}</h2>
           </div>
           <button
             onClick={onClose}
@@ -51,11 +49,9 @@ export function VideoModal({ video, onClose }: VideoModalProps) {
           </button>
         </div>
 
-        {/* Video Alanı - Mobilde daha esnek */}
-        <div className="relative flex-1 bg-black flex items-center justify-center overflow-hidden min-h-[30vh]">
-          {/* Ambient Glow */}
+        <div className="relative flex min-h-[30vh] flex-1 items-center justify-center overflow-hidden bg-black">
           <div className="absolute inset-0 bg-[var(--color-accent)] opacity-5 blur-[120px]" />
-          
+
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3`}
             title={video.title}
@@ -65,21 +61,41 @@ export function VideoModal({ video, onClose }: VideoModalProps) {
           />
         </div>
 
-        {/* Bilgi Alanı Yerine Bülten Banner'ı */}
-        <div className="border-t border-[var(--color-border)] bg-[var(--color-bg-soft)] p-4 md:p-6 shrink-0">
-            <div className="flex flex-col items-center justify-center p-8 text-center">
-              <h3 className="mb-2 text-xl font-bold text-white">Aylık Bültenimize Katılın</h3>
-              <p className="mb-6 text-sm text-white/70">Yeni yayınlardan ve medikal içeriklerden ilk siz haberdar olun.</p>
+        <div className="shrink-0 border-t border-[var(--color-border)] bg-[var(--color-bg-soft)] p-4 md:p-6">
+          <div className="grid gap-3 md:grid-cols-3">
+            <div className="rounded-2xl border border-[var(--color-border)] bg-white px-4 py-3">
+              <p className="mb-1 flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
+                <UserRound className="h-3.5 w-3.5" />
+                Konusmaci
+              </p>
+              <p className="line-clamp-1 text-sm font-semibold text-[var(--color-text)]">
+                {video.speaker || "Uzman Konusmaci"}
+              </p>
             </div>
-            <a 
-              href="/bulten" 
-              className="inline-flex h-10 items-center px-6 rounded-full bg-[var(--color-accent)] text-xs font-bold text-black transition hover:scale-105 active:scale-95"
-            >
-              Şimdi Katıl
-            </a>
+
+            <div className="rounded-2xl border border-[var(--color-border)] bg-white px-4 py-3">
+              <p className="mb-1 flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
+                <CalendarDays className="h-3.5 w-3.5" />
+                Yayin Tarihi
+              </p>
+              <p className="text-sm font-semibold text-[var(--color-text)]">
+                {video.broadcastDate
+                  ? format(new Date(video.broadcastDate), "d MMMM yyyy", { locale: tr })
+                  : "Tarih bilgisi yok"}
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-[var(--color-border)] bg-white px-4 py-3">
+              <p className="mb-1 flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
+                <Tag className="h-3.5 w-3.5" />
+                Kategori
+              </p>
+              <p className="line-clamp-1 text-sm font-semibold text-[var(--color-text)]">{video.category || "Genel"}</p>
+            </div>
           </div>
         </div>
-      </div>,
-    document.body
+      </div>
+    </div>,
+    document.body,
   );
 }
